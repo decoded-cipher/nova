@@ -8,8 +8,8 @@
                 {{#if primary_tag}}<a class="pill" href="{{primary_tag.url}}">{{primary_tag.name}}</a>{{/if}}
                 <span class="pill pill-outline pill-ml" lang="ml" hidden>മലയാളം</span>
             </div>
-            <h1 class="post-title">{{title}}</h1>
-            {{#if custom_excerpt}}<p class="post-dek">{{custom_excerpt}}</p>{{/if}}
+            <h1 class="post-title"{{#has tag="malayalam"}} lang="ml"{{/has}}>{{title}}</h1>
+            {{#if custom_excerpt}}<p class="post-dek"{{#has tag="malayalam"}} lang="ml"{{/has}}>{{custom_excerpt}}</p>{{/if}}
             <div class="post-byline">
                 <span class="avatars avatars-lg">
                     {{#foreach authors}}
@@ -34,7 +34,7 @@
     </div>
 
     <div class="post-body">
-        <div class="post-content gh-content">
+        <div class="post-content gh-content"{{#has tag="malayalam"}} lang="ml"{{/has}}>
             {{content}}
         </div>
 
