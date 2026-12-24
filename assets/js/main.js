@@ -5,6 +5,12 @@
     // on the post page); an untagged post still counts when its title is in Malayalam script.
     var MALAYALAM = /[\u0D00-\u0D7F]/;
 
+    // From {{asset}} in default.hbs, so prism.js carries its own ?v= and a rebuilt copy isn't served from cache.
+    var PRISM_URL = document.currentScript.getAttribute('data-prism');
+    // Some older posts load their own Prism in code injection. This stops it colouring code by itself; Nova's does it.
+    window.Prism = window.Prism || {};
+    window.Prism.manual = true;
+
     function fillInitials(root) {
         root.querySelectorAll('[data-initials]').forEach(function (el) {
             if (el.textContent.trim()) return;
@@ -480,6 +486,11 @@
         });
     }
 
+    // The language set on a code block in Ghost's editor, as written there: "CSS", "Dockerfile", "c++".
+    function codeLanguage(code) {
+        return ((code.className.match(/language-([\w+#-]+)/) || [])[1] || '').toLowerCase();
+    }
+
     // Each code block gets a bar on top with its language and a Copy button, so the button never covers code.
     function codeBlocks() {
         if (!navigator.clipboard) return;
@@ -489,11 +500,11 @@
             block.className = 'code-block';
             var bar = document.createElement('div');
             bar.className = 'code-bar';
-            var lang = (code.className.match(/language-([\w+#-]+)/) || [])[1];
+            var lang = codeLanguage(code);
             if (lang) {
                 var label = document.createElement('span');
                 label.className = 'code-lang';
-                label.textContent = lang.toLowerCase();
+                label.textContent = lang;
                 bar.appendChild(label);
             }
             var button = document.createElement('button');
@@ -519,6 +530,35 @@
                 });
             });
         });
+    }
+
+    // Names writers use that Prism knows by another name. Prism's own aliases (js, ts, sh, yml, py, html…) need no entry.
+    var CODE_ALIASES = {
+        'c++': 'cpp', 'c#': 'csharp', golang: 'go', zsh: 'bash', console: 'shell-session', terminal: 'shell-session',
+        ps1: 'powershell', pwsh: 'powershell', bat: 'batch', cmd: 'batch', jsonc: 'json', conf: 'ini', env: 'properties'
+    };
+    var PLAIN_CODE = ['text', 'txt', 'plain', 'plaintext', 'none', 'output', 'log', 'mermaid'];
+
+    // Code with a language set is coloured by Prism, fetched only on pages that have some.
+    // A language Prism doesn't know stays as plain text, with its label.
+    function highlightCode() {
+        var blocks = Array.prototype.filter.call(document.querySelectorAll('.gh-content pre > code'), function (code) {
+            var lang = codeLanguage(code);
+            return lang && PLAIN_CODE.indexOf(lang) === -1;
+        });
+        if (!blocks.length) return;
+        var script = document.createElement('script');
+        script.src = PRISM_URL;
+        script.onload = function () {
+            blocks.forEach(function (code) {
+                var lang = codeLanguage(code);
+                lang = CODE_ALIASES[lang] || lang;
+                var grammar = window.Prism.languages[lang];
+                // Not highlightElement: it would add the language class to <pre> too, and a post's own Prism theme styles that.
+                if (grammar) code.innerHTML = window.Prism.highlight(code.textContent, grammar, lang);
+            });
+        };
+        document.head.appendChild(script);
     }
 
     // Sign in and subscribe open Nova's popup. Without it (signed in, or an old browser) the links fall back to Portal.
@@ -1077,6 +1117,7 @@
     lightbox();
     videoEmbeds();
     codeBlocks();
+    highlightCode();
     membersModal();
     shareModal();
     search();

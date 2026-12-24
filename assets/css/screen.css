@@ -1089,8 +1089,25 @@ html:not([data-theme]) .theme-btn { display: none; }
     line-height: 1.6;
 }
 
-/* The browser gives code its own monospace font, so without this a block's code skips Red Hat Mono. */
-.gh-content pre code { font-family: inherit; font-size: inherit; }
+/* The browser gives code its own monospace font, so without this a block's code skips Red Hat Mono.
+   Colour and line height are set here too, over a post's own Prism theme in its code injection. */
+.gh-content pre code { color: #E8E9E4; font-family: inherit; font-size: inherit; line-height: inherit; }
+
+/* Prism marks some code (batch labels, loop labels) with the class .label too; Nova's label style is kept off it. */
+.gh-content pre .label { color: inherit; font: inherit; letter-spacing: normal; text-transform: none; }
+
+/* Code colours, from Prism's tokens. Blocks are dark in both themes, so one set serves both.
+   Scoped to .gh-content so they win over a post's own Prism theme. */
+.gh-content .token:is(.comment, .prolog, .doctype, .cdata) { color: #8E9098; font-style: italic; }
+.gh-content .token.punctuation { color: #A9ACA6; }
+.gh-content .token:is(.keyword, .atrule, .rule, .important, .builtin, .property, .attr-name) { color: var(--sky); }
+.gh-content .token:is(.string, .char, .attr-value, .regex, .url, .inserted) { color: var(--sage); }
+.gh-content .token:is(.number, .boolean, .constant, .symbol, .unit, .variable) { color: var(--sand); }
+.gh-content .token:is(.function, .class-name, .tag, .selector, .section, .deleted) { color: var(--rose); }
+.gh-content .token:is(.operator, .entity) { color: #E8E9E4; background: none; }
+.gh-content .token.namespace { opacity: 0.75; }
+.gh-content .token:is(.important, .bold) { font-weight: 700; }
+.gh-content .token.italic { font-style: italic; }
 
 /* Added by main.js: a bar with the language and a Copy button above each code block. */
 .gh-content .code-block {
