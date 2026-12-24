@@ -15,7 +15,9 @@
                     <a class="btn btn-light" href="#/portal/account" data-portal="account">Account</a>
                 {{else}}
                     <a class="btn btn-light" href="#/portal/signin" data-members-modal="signin">Sign in</a>
-                    <a class="btn btn-dark" href="#/portal/signup" data-members-modal="signup">Subscribe</a>
+                    {{#unless @site.members_invite_only}}
+                        <a class="btn btn-dark" href="#/portal/signup" data-members-modal="signup">Subscribe</a>
+                    {{/unless}}
                 {{/if}}
             </div>
             {{/if}}
@@ -28,7 +30,9 @@
                     <a class="header-link" href="#/portal/account" data-portal="account">Account</a>
                 {{else}}
                     <a class="header-link" href="#/portal/signin" data-members-modal="signin">Sign in</a>
-                    <a class="btn btn-dark header-subscribe" href="#/portal/signup" data-members-modal="signup">Subscribe</a>
+                    {{#unless @site.members_invite_only}}
+                        <a class="btn btn-dark header-subscribe" href="#/portal/signup" data-members-modal="signup">Subscribe</a>
+                    {{/unless}}
                 {{/if}}
             {{/if}}
             <button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false" data-menu-toggle>
