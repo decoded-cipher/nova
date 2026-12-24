@@ -16,9 +16,9 @@
 
 <section class="wrap">
     <div class="post-grid" data-feed>
-        {{#foreach posts}}{{> post-card}}{{/foreach}}
+        {{!-- All the posts at once, up to the 100 Ghost hands out to one request. --}}
+        {{#tag}}{{#get "posts" filter="tags:{{slug}}" limit="100" include="tags,authors" as |all|}}{{#foreach all}}{{> post-card}}{{/foreach}}{{/get}}{{/tag}}
     </div>
 </section>
 
-{{> load-more}}
 {{> subscribe}}

@@ -19,7 +19,7 @@ Shared pieces (header, footer, cards, icons, fonts, the Subscribe and Sign in po
 
 ## How content shows up
 
-- **Post lists** on the home, topic and writer pages open with 15 posts, and each "Load more" adds 12. On the home page that is the three up top and three rows of four, then three more rows each time. The page size is `posts_per_page` in `package.json`; the 12 is in `loadMore()` in `main.js`. Without scripts, "Load more" goes to the next page of 15.
+- **Post lists:** topic and writer pages show all their posts at once, up to 100. The home page opens with 15 posts, and each "Load more" adds 12: the three up top and three rows of four, then three more rows each time. The page size is `posts_per_page` in `package.json`; the 12 is in `loadMore()` in `main.js`. Without scripts, "Load more" goes to the next page of 15.
 - **Featured posts** get a "Featured" badge on their cards. Use Ghost's Featured switch on a post for this.
 - **A post's topic** is its primary tag, the first tag on the post. Its pill takes the tag's accent colour, set in Ghost under Tags.
 - **Projects, Tutorials and Malayalam** (slugs `project`, `tutorials`, `malayalam`) are labels, not topics: they cut across topics and are never a post's first tag. The Topics page lists them separately under "More ways to browse".
