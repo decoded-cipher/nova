@@ -126,43 +126,57 @@
 
         showCount();
 
-        button.addEventListener('click', function (e) {
-            e.preventDefault();
-            if (wrap.classList.contains('is-loading')) return;
-            wrap.classList.add('is-loading');
+        // Ghost serves 15 posts a page, which on the home page fill the top three and three rows of four.
+        // Each click adds 12, three more rows; the rest of a fetched page waits for the next click.
+        var BATCH = 12;
+        var waiting = [];
+        var nextUrl = button.href;
 
-            fetch(button.href, { headers: { Accept: 'text/html' } })
+        function fetchUntilFull() {
+            if (waiting.length >= BATCH || !nextUrl) return Promise.resolve();
+            return fetch(nextUrl, { headers: { Accept: 'text/html' } })
                 .then(function (res) {
                     if (!res.ok) throw new Error('HTTP ' + res.status);
                     return res.text();
                 })
                 .then(function (html) {
                     var doc = new DOMParser().parseFromString(html, 'text/html');
-                    var cards = Array.prototype.slice.call(doc.querySelectorAll('[data-feed] [data-card]'));
-                    var firstNew = null;
-
-                    cards.forEach(function (card) {
-                        var node = document.adoptNode(card);
-                        feed.appendChild(node);
-                        fillInitials(node);
-                        markCards(node);
-                        if (!firstNew) firstNew = node;
-                    });
-
                     var next = doc.querySelector('[data-load-more]');
-                    if (next) {
-                        button.href = new URL(next.getAttribute('href'), button.href).href;
-                    } else {
-                        button.remove();
-                    }
-                    showCount();
+                    waiting = waiting.concat(Array.prototype.slice.call(doc.querySelectorAll('[data-feed] [data-card]')));
+                    nextUrl = next ? new URL(next.getAttribute('href'), nextUrl).href : null;
+                    if (nextUrl) button.href = nextUrl;
+                    return fetchUntilFull();
+                });
+        }
 
-                    // Keyboard and screen reader users continue from the first new post.
-                    var link = firstNew && firstNew.querySelector('a');
-                    if (link) link.focus({ preventScroll: true });
-                })
+        function showWaiting() {
+            var firstNew = null;
+            waiting.splice(0, BATCH).forEach(function (card) {
+                var node = document.adoptNode(card);
+                feed.appendChild(node);
+                fillInitials(node);
+                markCards(node);
+                if (!firstNew) firstNew = node;
+            });
+            if (!waiting.length && !nextUrl) button.remove();
+            showCount();
+
+            // Keyboard and screen reader users continue from the first new post.
+            var link = firstNew && firstNew.querySelector('a');
+            if (link) link.focus({ preventScroll: true });
+        }
+
+        button.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (wrap.classList.contains('is-loading')) return;
+            wrap.classList.add('is-loading');
+
+            fetchUntilFull()
+                .then(showWaiting)
                 .catch(function () {
-                    window.location.href = button.href;
+                    // Going to the next page would skip the posts still waiting, so those show first.
+                    if (waiting.length) showWaiting();
+                    else window.location.href = nextUrl;
                 })
                 .finally(function () {
                     wrap.classList.remove('is-loading');
