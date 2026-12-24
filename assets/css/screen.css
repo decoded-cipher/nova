@@ -1970,6 +1970,39 @@ html:has(.members-modal[open], .share-modal[open]) { overflow: hidden; }
 
 @media print { .member-button { display: none; } }
 
+/* ---------- Announcement bar ---------- */
+
+/* Ghost's bar, set under Settings → Announcement bar. Its script unsets every style inside the bar,
+   so these rules go through the root's id to win. Light, dark and accent follow the background picked there. */
+#announcement-bar-root .gh-announcement-bar {
+    min-height: 0;
+    padding: 10px 52px;
+    font-family: var(--font-text);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#announcement-bar-root .gh-announcement-bar.dark { background: var(--night); color: var(--on-night); }
+#announcement-bar-root .gh-announcement-bar.light { background: var(--line-soft); color: var(--ink); border-bottom: 1px solid var(--line); }
+#announcement-bar-root .gh-announcement-bar :is(strong, b) { font-weight: 700; }
+
+#announcement-bar-root .gh-announcement-bar a,
+#announcement-bar-root .gh-announcement-bar.light a {
+    color: inherit !important;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+#announcement-bar-root .gh-announcement-bar button { right: 12px; width: 32px; height: 32px; border-radius: 50%; color: inherit; opacity: 0.7; }
+#announcement-bar-root .gh-announcement-bar button:hover { opacity: 1; }
+#announcement-bar-root .gh-announcement-bar svg { width: 11px; height: 11px; }
+
+@media (max-width: 759px) {
+    #announcement-bar-root .gh-announcement-bar { padding: 10px 44px 10px 16px; text-align: left; justify-content: flex-start; }
+    #announcement-bar-root .gh-announcement-bar button { right: 6px; }
+}
+
 /* ---------- Search popup ---------- */
 
 html:has(.search-modal[open]) { overflow: hidden; }
