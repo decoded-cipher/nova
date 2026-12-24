@@ -24,6 +24,18 @@
       "l": { "width": 1200 },
       "xl": { "width": 2000 }
     },
-    "card_assets": true
+    "card_assets": true,
+    "custom": {
+      "subscribe_heading": {
+        "type": "text",
+        "default": "Join the conversation",
+        "description": "The heading of the subscribe box at the bottom of pages."
+      },
+      "subscribe_text": {
+        "type": "text",
+        "default": "Subscribe for free to comment on posts and talk with their writers.",
+        "description": "The line under that heading."
+      }
+    }
   }
 }

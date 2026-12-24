@@ -7,8 +7,9 @@
         <div class="subscribe-copy">
             {{> logo}}
             <div>
-                <h2>Join the conversation</h2>
-                <p>Subscribe for free to comment on posts and talk with their writers.</p>
+                {{!-- Set in Ghost Admin → Settings → Design & branding → Customize. An emptied field falls back to the default. --}}
+                <h2>{{#if @custom.subscribe_heading}}{{@custom.subscribe_heading}}{{else}}Join the conversation{{/if}}</h2>
+                <p>{{#if @custom.subscribe_text}}{{@custom.subscribe_text}}{{else}}Subscribe for free to comment on posts and talk with their writers.{{/if}}</p>
             </div>
         </div>
         <form class="subscribe-form" data-members-form="subscribe">
