@@ -77,7 +77,8 @@ const importFile = {
         meta: { exported_on: Date.now(), version: settings.version ? `${settings.version}.0` : '6.0.0' },
         data: {
             posts: items,
-            tags: [...allTags.values()].map((t) => pick(t, ['id', 'name', 'slug', 'description', 'feature_image', 'accent_color', 'visibility', 'meta_title', 'meta_description'])),
+            tags: [...allTags.values()].map((t) => pick(t, ['id', 'name', 'slug', 'description', 'feature_image', 'accent_color', 'visibility', 'meta_title', 'meta_description',
+                'og_image', 'og_title', 'og_description', 'twitter_image', 'twitter_title', 'twitter_description'])),
             posts_tags: postsTags,
             users: authors.map((a) => ({ id: a.id, email: `${a.slug}@example.com`, status: 'active', ...pick(a, USER_FIELDS) })),
             posts_authors: postsAuthors,
