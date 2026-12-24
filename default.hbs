@@ -36,9 +36,13 @@
     {{#unless meta_description}}{{#unless bio}}
     <meta name="description" content="Posts by {{name}} on {{@site.title}}.">
     {{/unless}}{{/unless}}
+    {{!-- Ghost doesn't fall back to the site's share image on writer pages. --}}
     {{#unless cover_image}}{{#if profile_image}}
     <meta property="og:image" content="{{img_url profile_image absolute="true"}}">
     <meta name="twitter:image" content="{{img_url profile_image absolute="true"}}">
+    {{else if @site.og_image}}
+    <meta property="og:image" content="{{img_url @site.og_image absolute="true"}}">
+    <meta name="twitter:image" content="{{#if @site.twitter_image}}{{img_url @site.twitter_image absolute="true"}}{{else}}{{img_url @site.og_image absolute="true"}}{{/if}}">
     {{/if}}{{/unless}}
     {{/with}}{{/is}}
     {{!-- Ghost writes no author tag that LinkedIn's Post Inspector picks up. --}}

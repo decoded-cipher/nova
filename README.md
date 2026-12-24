@@ -51,7 +51,7 @@ Shared pieces (header, footer, cards, icons, fonts, the Subscribe and Sign in po
 - **Search** opens Nova's own popup from the search button, ⌘K (Ctrl+K on Windows and Linux) or a `#/search` link. It searches post titles, excerpts and writers, lists matching topics and writers too, and loads everything from Ghost's Content API the first time it opens.
 - **The footer** shows the site description, the primary and secondary navigation and the site's social profiles from Ghost's settings, with a Back to top button at the bottom.
 - **Social icons** exist for every network Ghost's settings and writer profiles offer: X, LinkedIn, Instagram, Bluesky, Facebook, YouTube, Threads, Mastodon and TikTok. Adding one in Ghost Admin shows it in the footer or on the writer's page, with no theme update.
-- **Search and sharing tags** come from Ghost, and Nova fills the gaps Ghost leaves. A post with no excerpt or meta description gets the start of its text as its description, and a writer with no bio gets "Posts by {name} on {site title}". A writer with no cover image is shared with their profile photo.
+- **Search and sharing tags** come from Ghost, and Nova fills the gaps Ghost leaves. A post with no excerpt or meta description gets the start of its text as its description, and a writer with no bio gets "Posts by {name} on {site title}". A writer with no cover image is shared with their profile photo, and one with neither uses the site's Facebook card image from Ghost Admin.
 
 ## Working on it locally
 
