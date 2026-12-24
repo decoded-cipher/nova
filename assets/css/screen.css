@@ -949,12 +949,41 @@ html:not([data-theme]) .theme-btn { display: none; }
     color: var(--body);
 }
 
-.writer-box-more {
-    display: inline-block;
-    margin-top: 10px;
-    font-size: 13px;
-    font-weight: 600;
+.writer-box-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line-soft);
 }
+
+.writer-box-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    font-family: var(--font-text);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.writer-box-stats > span { display: inline-flex; align-items: center; gap: 6px; }
+.writer-box-stats svg { width: 14px; height: 14px; flex-shrink: 0; }
+.writer-box-stats strong { color: var(--ink); font-weight: 600; }
+
+.writer-box-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.writer-box-cta svg { width: 14px; height: 14px; transition: transform 0.15s ease; }
+.writer-box:hover .writer-box-cta svg { transform: translateX(3px); }
 
 .post-nav {
     display: grid;

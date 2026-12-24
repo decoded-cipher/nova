@@ -53,7 +53,13 @@
                         <span class="label">Written by</span>
                         <a class="writer-box-name" href="{{url}}">{{name}}</a>
                         {{#if bio}}{{#match bio "~^" "http"}}{{else}}<p>{{bio}}</p>{{/match}}{{/if}}
-                        <span class="writer-box-more">{{#get "authors" filter="slug:{{slug}}" include="count.posts" as |found|}}{{#foreach found}}{{plural count.posts empty="No posts" singular="% post" plural="% posts"}} · {{/foreach}}{{/get}}see all →</span>
+                        <div class="writer-box-foot">
+                            <span class="writer-box-stats">
+                                {{#get "authors" filter="slug:{{slug}}" include="count.posts" as |found|}}{{#foreach found}}<span>{{> icons/document}}<span><strong>{{count.posts}}</strong> {{plural count.posts empty="posts" singular="post" plural="posts"}}</span></span>{{/foreach}}{{/get}}
+                                {{#get "posts" filter="authors:{{slug}}" order="published_at asc" limit="1" as |first|}}{{#foreach first}}<span>{{> icons/calendar}}Writing since {{date format="MMM YYYY"}}</span>{{/foreach}}{{/get}}
+                            </span>
+                            <span class="writer-box-cta">View profile{{> icons/arrow-right}}</span>
+                        </div>
                     </div>
                 </div>
                 {{/foreach}}
