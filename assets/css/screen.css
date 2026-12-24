@@ -1929,6 +1929,47 @@ html:has(.members-modal[open], .share-modal[open]) { overflow: hidden; }
     .share-icons { justify-content: space-between; }
 }
 
+/* ---------- Floating Subscribe and Account button ---------- */
+
+/* Portal's own button draws in a frame that can't be restyled; member-button.hbs draws Nova's in its place. */
+.gh-portal-triggerbtn-iframe { display: none !important; }
+
+/* main.js shows it between the header, which has its own Subscribe and Account, and the footer. */
+.member-button {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 25;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 46px;
+    padding: 0 20px 0 18px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(21, 23, 28, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s, background-color 0.15s ease;
+}
+
+.member-button.is-shown { opacity: 1; visibility: visible; transform: none; }
+.member-button:hover { background: var(--btn-dark-hover); color: var(--bg); }
+.member-button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.member-button svg { width: 18px; height: 18px; flex-shrink: 0; }
+.member-button-icon { width: 48px; height: 48px; padding: 0; justify-content: center; }
+
+@media (max-width: 759px) {
+    .member-button { right: 16px; bottom: 16px; }
+}
+
+@media print { .member-button { display: none; } }
+
 /* ---------- Search popup ---------- */
 
 html:has(.search-modal[open]) { overflow: hidden; }

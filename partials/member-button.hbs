@@ -1,0 +1,13 @@
+{{!-- Ghost's floating Portal button, drawn by Nova. It follows the same settings (Ghost Admin → Settings → Membership →
+     Portal): shown only when "Show Portal button" is on, in its icon, text or icon-and-text style, with its sign-up text.
+     screen.css hides Portal's own. Signed-in members get an account button instead, as with Portal's. --}}
+{{#if @site.members_enabled}}{{#if @site.portal_button}}
+{{#if @member}}
+<a class="member-button member-button-icon" href="#/portal/account" data-portal="account" aria-label="Your account" title="Your account" data-member-button>{{> icons/user}}</a>
+{{else}}{{#unless @site.members_invite_only}}
+<a class="member-button{{#match @site.portal_button_style "icon-only"}} member-button-icon{{/match}}" href="#/portal/signup" data-members-modal="signup"{{#match @site.portal_button_style "icon-only"}} aria-label="{{#if @site.portal_button_signup_text}}{{@site.portal_button_signup_text}}{{else}}Subscribe{{/if}}"{{/match}} data-member-button>
+    {{#match @site.portal_button_style "text-only"}}{{else}}{{> icons/mail}}{{/match}}
+    {{#match @site.portal_button_style "icon-only"}}{{else}}<span>{{#if @site.portal_button_signup_text}}{{@site.portal_button_signup_text}}{{else}}Subscribe{{/if}}</span>{{/match}}
+</a>
+{{/unless}}{{/if}}
+{{/if}}{{/if}}

@@ -1199,6 +1199,25 @@
         new MutationObserver(syncTokens).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     }
 
+    // The floating Subscribe button stays out of the way while the header, which has its own, is on screen.
+    function memberButton() {
+        var button = document.querySelector('[data-member-button]');
+        if (!button) return;
+        var header = document.querySelector('.site-header');
+        if (!header || !window.IntersectionObserver) {
+            button.classList.add('is-shown');
+            return;
+        }
+        // Hidden over the footer too: on laptop widths it would sit on Back to top.
+        var targets = [header, document.querySelector('.site-footer')].filter(Boolean);
+        var inView = new Map();
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) { inView.set(entry.target, entry.isIntersecting); });
+            button.classList.toggle('is-shown', !targets.some(function (target) { return inView.get(target); }));
+        });
+        targets.forEach(function (target) { observer.observe(target); });
+    }
+
     // Back to top glides up instead of jumping, and keeps #top out of the address bar.
     function backToTop() {
         var link = document.querySelector('.footer-top');
@@ -1258,5 +1277,6 @@
     search();
     theme();
     commentsStyle();
+    memberButton();
     backToTop();
 })();
