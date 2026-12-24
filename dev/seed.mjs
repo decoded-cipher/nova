@@ -22,7 +22,8 @@ const SETTINGS_TO_COPY = [
     'title', 'description', 'accent_color', 'navigation', 'secondary_navigation', 'timezone', 'locale',
     'twitter', 'facebook', 'linkedin', 'instagram', 'bluesky', 'threads', 'mastodon', 'tiktok', 'youtube',
     'comments_enabled', 'icon', 'logo', 'cover_image', 'meta_title', 'meta_description', 'og_image', 'og_title',
-    'og_description', 'twitter_image', 'twitter_title', 'twitter_description'
+    'og_description', 'twitter_image', 'twitter_title', 'twitter_description',
+    'portal_button', 'portal_button_style', 'portal_button_signup_text'
 ];
 const USER_FIELDS = [
     'name', 'slug', 'profile_image', 'cover_image', 'bio', 'website', 'location', 'facebook', 'twitter',
