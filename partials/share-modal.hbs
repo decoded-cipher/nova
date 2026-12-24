@@ -1,0 +1,27 @@
+{{!-- Nova's share popup for a post, used in place of Ghost's. Needs a post context. main.js opens it from the
+     Share button and from Ghost's #/share links. --}}
+<dialog class="share-modal" aria-labelledby="share-heading" data-share-dialog>
+    <div class="share-panel">
+        <button class="icon-btn members-close" type="button" aria-label="Close" data-share-close>{{> icons/close}}</button>
+        <h2 class="share-heading" id="share-heading">Share</h2>
+        <div class="share-preview">
+            {{#if feature_image}}<img class="share-preview-image" src="{{img_url feature_image size="m"}}" alt="" loading="lazy">{{/if}}
+            <div class="share-preview-body">
+                <p class="share-preview-title"{{#has tag="malayalam"}} lang="ml"{{/has}}>{{title}}</p>
+                <p class="share-preview-excerpt"{{#has tag="malayalam"}} lang="ml"{{/has}}>{{excerpt words="40"}}</p>
+                <p class="share-preview-site">{{> logo}}{{@site.title}}</p>
+            </div>
+        </div>
+        <div class="share-actions">
+            <button class="btn btn-dark share-copy" type="button" data-copy-link="{{url absolute="true"}}" autofocus>{{> icons/link}}<span data-copy-label>Copy link</span></button>
+            <div class="share-icons">
+                <a class="icon-btn share-icon" href="https://wa.me/?text={{encode title}}%20{{url absolute="true"}}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">{{> icons/whatsapp}}</a>
+                <a class="icon-btn share-icon" href="https://x.com/intent/post?url={{url absolute="true"}}&amp;text={{encode title}}" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)">{{> icons/x}}</a>
+                <a class="icon-btn share-icon" href="https://www.linkedin.com/sharing/share-offsite/?url={{url absolute="true"}}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">{{> icons/linkedin}}</a>
+                <a class="icon-btn share-icon" href="mailto:?subject={{encode title}}&amp;body={{url absolute="true"}}" aria-label="Email" title="Email">{{> icons/mail}}</a>
+                {{!-- The device's own share sheet; main.js shows it where the browser has one. --}}
+                <button class="icon-btn share-icon" type="button" data-native-share="{{url absolute="true"}}" data-share-title="{{title}}" aria-label="More options" title="More options" hidden>{{> icons/more}}</button>
+            </div>
+        </div>
+    </div>
+</dialog>

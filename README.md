@@ -31,6 +31,7 @@ Shared pieces (header, footer, cards, icons, fonts, the Subscribe and Sign in po
 - **A writer's bio** is hidden if it starts with a link, so a list of URLs never shows as a bio. Website and social profiles from the writer's Ghost profile appear as icon buttons.
 - **Quotes** come in Ghost's two styles. A plain quote has a blue line on its left. The alternative style (press the editor's quote button twice) is a large centred pull quote.
 - **Images and galleries** in a post open full screen on click. A gallery pages through its own images, with arrows, the keyboard or a swipe. Click, double-tap or pinch to zoom in, and drag to look around.
+- **Sharing:** the Share button below a post opens Nova's share popup, with a preview of the post, Copy link, WhatsApp, X, LinkedIn, Email and, where the browser has one, a … button for the device's own share sheet. Ghost's `#/share` links open it too.
 - **Code blocks** get a bar showing the language, if the writer set one, and a Copy button.
 - **Videos** from YouTube, Vimeo and similar sites fill the text column at their own shape. Upright ones, like YouTube Shorts, stay phone-sized and centred.
 - **Fonts** are Red Hat Display for headings, Red Hat Text for reading and Red Hat Mono for code, with Noto Sans Malayalam for Malayalam. They are served from the theme's `assets/fonts` rather than from Google Fonts. A heading or body font picked in Ghost's Design settings overrides the first two.

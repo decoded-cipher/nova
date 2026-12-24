@@ -39,12 +39,9 @@
         </div>
 
         <footer class="post-footer">
-            <div class="share">
-                <span class="label">Share</span>
-                <button class="share-btn" type="button" data-copy-link="{{url absolute="true"}}">Copy link</button>
-                <a class="share-btn" href="https://wa.me/?text={{encode title}}%20{{url absolute="true"}}" target="_blank" rel="noopener">WhatsApp</a>
-                <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{url absolute="true"}}" target="_blank" rel="noopener">LinkedIn</a>
-                <a class="share-btn" href="https://x.com/intent/post?url={{url absolute="true"}}&amp;text={{encode title}}" target="_blank" rel="noopener">X (Twitter)</a>
+            <div class="post-share">
+                {{!-- Without the script, Ghost's own share popup answers #/share. --}}
+                <a class="btn btn-light" href="#/share" data-share-open>{{> icons/share}}Share this post</a>
             </div>
 
             <div class="writer-boxes">
@@ -68,6 +65,7 @@
             {{/if}}
         </footer>
     </div>
+    {{> share-modal}}
 </article>
 {{/post}}
 

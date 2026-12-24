@@ -162,14 +162,31 @@
 
     function copyLinks() {
         document.querySelectorAll('[data-copy-link]').forEach(function (button) {
+            var label = button.querySelector('[data-copy-label]') || button;
+            var text = label.textContent;
             button.addEventListener('click', function () {
-                var label = button.textContent;
-                var url = button.getAttribute('data-copy-link');
                 if (!navigator.clipboard) return;
-                navigator.clipboard.writeText(url).then(function () {
-                    button.textContent = 'Link copied';
-                    setTimeout(function () { button.textContent = label; }, 2000);
+                navigator.clipboard.writeText(button.getAttribute('data-copy-link')).then(function () {
+                    label.textContent = 'Link copied';
+                    setTimeout(function () { label.textContent = text; }, 2000);
                 });
+            });
+        });
+    }
+
+    function nativeShare() {
+        if (!navigator.share) return;
+        document.querySelectorAll('[data-native-share]').forEach(function (button) {
+            button.hidden = false;
+            button.addEventListener('click', function () {
+                // Closing the share sheet rejects the promise; that's not an error worth showing.
+                navigator.share({
+                    title: button.getAttribute('data-share-title'),
+                    url: button.getAttribute('data-native-share')
+                }).then(function () {
+                    var dialog = button.closest('dialog');
+                    if (dialog) dialog.close();
+                }).catch(function () {});
             });
         });
     }
@@ -572,6 +589,51 @@
                 if (form.classList.contains('success')) form.reset();
                 form.classList.remove('success', 'error');
             });
+            if (opener) opener.focus({ preventScroll: true });
+        });
+    }
+
+    // The Share button opens Nova's popup. Ghost's #/share links open it too: this file runs before Portal's
+    // deferred script and listens in the capture phase, so Portal's own share popup never opens as well.
+    function shareModal() {
+        var dialog = document.querySelector('[data-share-dialog]');
+        if (!dialog || typeof dialog.showModal !== 'function') return;
+        var opener = null;
+
+        function open(from) {
+            opener = from;
+            if (!dialog.open) dialog.showModal();
+        }
+
+        function clearHash() {
+            history.replaceState(history.state, '', location.pathname + location.search);
+        }
+
+        document.addEventListener('click', function (e) {
+            var trigger = e.target.closest('[data-share-open], a[href="#/share"]');
+            if (!trigger) return;
+            e.preventDefault();
+            e.stopPropagation();
+            open(trigger);
+        }, true);
+
+        window.addEventListener('hashchange', function (e) {
+            if (location.hash !== '#/share') return;
+            e.stopImmediatePropagation();
+            clearHash();
+            open(document.activeElement);
+        }, true);
+
+        if (location.hash === '#/share') {
+            clearHash();
+            open(null);
+        }
+
+        dialog.querySelector('[data-share-close]').addEventListener('click', function () { dialog.close(); });
+        dialog.addEventListener('click', function (e) {
+            if (e.target === dialog) dialog.close();
+        });
+        dialog.addEventListener('close', function () {
             if (opener) opener.focus({ preventScroll: true });
         });
     }
@@ -998,10 +1060,12 @@
     menu();
     loadMore();
     copyLinks();
+    nativeShare();
     lightbox();
     videoEmbeds();
     codeBlocks();
     membersModal();
+    shareModal();
     search();
     theme();
     commentsStyle();

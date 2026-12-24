@@ -868,37 +868,22 @@ html:not([data-theme]) .theme-btn { display: none; }
     padding: 40px 24px 0;
 }
 
-.post-footer {
-    margin-top: 12px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-}
+.post-footer { margin-top: 36px; }
 
-.share {
+/* The Share button sits in the middle of the line that ends the post. */
+.post-share {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 16px;
 }
 
-.share .label { margin-right: 6px; }
-
-.share-btn {
-    display: inline-flex;
-    align-items: center;
-    padding: 7px 12px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--card);
-    color: var(--ink);
-    font-family: var(--font-display);
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.3;
-    cursor: pointer;
+.post-share::before,
+.post-share::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
 }
-
-.share-btn:hover { border-color: var(--ink); color: var(--ink); }
 
 .writer-boxes {
     display: flex;
@@ -1624,9 +1609,10 @@ html:not([data-theme]) .theme-btn { display: none; }
 
 /* ---------- Sign in and subscribe popup ---------- */
 
-html:has(.members-modal[open]) { overflow: hidden; }
+html:has(.members-modal[open], .share-modal[open]) { overflow: hidden; }
 
-.members-modal {
+.members-modal,
+.share-modal {
     width: min(440px, calc(100vw - 32px));
     max-height: calc(100vh - 32px);
     padding: 0;
@@ -1637,8 +1623,10 @@ html:has(.members-modal[open]) { overflow: hidden; }
     box-shadow: 0 24px 80px rgba(21, 23, 28, 0.25);
 }
 
-.members-modal[open] { animation: lightbox-in 0.15s ease-out; }
-.members-modal::backdrop { background: var(--backdrop); }
+.members-modal[open],
+.share-modal[open] { animation: lightbox-in 0.15s ease-out; }
+.members-modal::backdrop,
+.share-modal::backdrop { background: var(--backdrop); }
 .members-panel { position: relative; padding: 32px 32px 26px; }
 .members-panel > .logo-mark { width: 26px; height: 26px; }
 .members-close { position: absolute; top: 12px; right: 12px; border: 0; }
@@ -1729,6 +1717,76 @@ html:has(.members-modal[open]) { overflow: hidden; }
 @media (max-width: 759px) {
     .members-panel { padding: 28px 20px 22px; }
     .members-view h2 { font-size: 23px; }
+}
+
+/* ---------- Share popup ---------- */
+
+.share-panel { position: relative; padding: 24px 28px 28px; }
+.share-heading { margin-bottom: 18px; font-size: 22px; line-height: 1.2; }
+
+.share-preview {
+    overflow: hidden;
+    border: 1px solid var(--card-line);
+    border-radius: 12px;
+}
+
+.share-preview-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    background: var(--chip);
+}
+
+.share-preview-body { padding: 14px 16px 16px; }
+
+.share-preview-title,
+.share-preview-excerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.share-preview-title {
+    -webkit-line-clamp: 3;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.share-preview-excerpt {
+    -webkit-line-clamp: 3;
+    margin-top: 6px;
+    color: var(--muted);
+    font-family: var(--font-text);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.share-preview-site {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.share-preview-site .logo-mark { width: 14px; height: 14px; gap: 1px; }
+.share-preview-site .logo-mark span { border-radius: 1px; }
+
+.share-actions { display: flex; gap: 8px; margin-top: 18px; }
+.share-copy { flex: 1; min-height: 44px; }
+.share-icons { display: flex; gap: 8px; }
+/* Keeps its outline on phones, where the header's icon buttons drop theirs. */
+.share-icon { width: 44px; height: 44px; flex-shrink: 0; border: 1px solid var(--line); }
+.share-icon svg { width: 18px; height: 18px; }
+
+/* Too narrow for the button and the icons side by side: the icons get their own row. */
+@media (max-width: 479px) {
+    .share-panel { padding: 20px 20px 22px; }
+    .share-actions { flex-direction: column; }
+    .share-icons { justify-content: space-between; }
 }
 
 /* ---------- Search popup ---------- */
