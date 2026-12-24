@@ -59,7 +59,7 @@
     {{> members-modal}}
     {{> search-modal}}
     {{!-- Not deferred: it has to run before the deferred Portal and search scripts to take over their links. --}}
-    <script src="{{asset "js/main.js"}}" data-prism="{{asset "js/prism.js"}}"></script>
+    <script src="{{asset "js/main.js"}}" data-prism="{{asset "js/prism.js"}}" data-portal-css="{{asset "css/portal.css"}}"></script>
     {{ghost_foot}}
 </body>
 </html>

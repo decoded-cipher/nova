@@ -1,0 +1,226 @@
+/* Nova's look for Ghost's Portal, which still draws the account pages, the sign-in code screen, the unsubscribe and
+   email-help pages, recommendations and the notices after a sign-in link, each in a frame with its own stylesheet.
+   main.js adds this file to every Portal frame, gives its <html> the id "nova" and the page's data-theme, and copies
+   the page's colour and font tokens across. Portal colours nearly everything through its own variables, so remapping
+   them does most of the work. The rest hangs on Portal's class names; if an update renames one, that part falls back
+   to Portal's own look. */
+
+#nova {
+    --white: var(--card);
+    --grey0: var(--ink);
+    --grey1: var(--ink);
+    --grey2: var(--body);
+    --grey3: var(--muted);
+    --grey4: var(--muted);
+    --grey5: var(--muted);
+    --grey6: var(--muted);
+    --grey7: var(--muted);
+    --grey8: var(--muted);
+    --grey9: var(--muted);
+    --grey10: var(--line);
+    --grey11: var(--line);
+    --grey12: var(--card-line);
+    --grey13: var(--line-soft);
+    --grey14: var(--line-soft);
+    --brandcolor: var(--ink);
+    --red: var(--error);
+    --green: #2F8A47;
+}
+
+#nova[data-theme="dark"] { --green: #7CC48A; }
+
+#nova body { font-family: var(--font-text); color: var(--body); }
+#nova :is(button, button span, input, textarea) { font-family: inherit; }
+#nova :is(h1, h2, h3, h4, .gh-portal-main-title) { font-family: var(--font-display); color: var(--ink); }
+#nova :is(strong, b) { color: var(--ink); }
+#nova p a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Ghost's badge in the corner of every popup. */
+#nova .gh-portal-powered { display: none; }
+
+/* ---------- The popup, shaped like Nova's Subscribe and Sign in popup ---------- */
+
+#nova .gh-portal-popup-background { background: var(--backdrop); backdrop-filter: none; }
+
+#nova .gh-portal-popup-container {
+    padding: 32px 32px 28px;
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: 0 24px 80px rgba(21, 23, 28, 0.25);
+}
+
+/* Wider screens only: on phones Portal's own sizing turns the popup into a full-width sheet. */
+@media (min-width: 481px) {
+    #nova .gh-portal-popup-container { width: 440px; }
+    #nova .gh-portal-popup-container.large-size { width: 100%; max-width: 640px; }
+}
+
+#nova .gh-portal-closeicon-container {
+    top: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+}
+
+#nova .gh-portal-closeicon-container:hover { background: var(--line-soft); }
+#nova .gh-portal-closeicon-container:focus-visible { outline: 2px solid var(--ink); border-radius: 50%; }
+#nova .gh-portal-closeicon { width: 16px; height: 16px; padding: 0; color: var(--ink) !important; }
+/* The icon carries its own 1.2px !important, too faint at this size. */
+#nova .gh-portal-closeicon path { stroke-width: 2.5px !important; }
+
+#nova .gh-portal-main-title { font-size: 26px; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em; }
+#nova .gh-portal-detail-header { margin-bottom: 28px; }
+#nova .gh-portal-detail-header .gh-portal-main-title { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+
+#nova .gh-portal-header svg,
+#nova .gh-portal-avatar svg { color: var(--ink) !important; }
+
+#nova p { font-size: 15px; line-height: 1.5; }
+
+/* ---------- Fields ---------- */
+
+#nova .gh-portal-input-label {
+    margin-bottom: 6px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--ink);
+}
+
+#nova .gh-portal-input {
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--ink);
+    font-family: var(--font-text);
+    font-size: 16px;
+    letter-spacing: 0;
+}
+
+#nova .gh-portal-input::placeholder { color: #8E9098; }
+#nova .gh-portal-input:focus { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+#nova .gh-portal-input.error { border-color: var(--error); box-shadow: none; }
+
+/* The sign-in code: six digits in Red Hat Mono, in a box that turns red on a wrong code. */
+#nova .gh-portal-otp-container { border: 1px solid var(--line); border-radius: 10px; }
+#nova .gh-portal-otp-container.focused { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+#nova .gh-portal-otp-container.error { border-color: var(--error); box-shadow: 0 0 0 3px color-mix(in srgb, var(--error) 15%, transparent); }
+#nova .gh-portal-otp .gh-portal-input,
+#nova .gh-portal-otp .gh-portal-input:focus { border: 0; box-shadow: none; font-family: var(--font-mono); font-size: 20px; font-weight: 500; }
+/* Portal centres the six digits with this spacing; the field rule above would undo it. */
+#nova .gh-portal-otp .gh-portal-input { padding: 0 1ch 0 2ch; letter-spacing: 1ch; }
+#nova .gh-portal-otp-error { font-size: 13px; color: var(--error); }
+
+/* ---------- Buttons, as Nova's ---------- */
+
+#nova .gh-portal-btn {
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--card);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+#nova .gh-portal-btn:hover { border-color: var(--ink); }
+
+/* Back, text links and list actions share Portal's button class but have no box. */
+#nova :is(.gh-portal-btn-back, .gh-portal-btn-link, .gh-portal-btn-text, .gh-portal-btn-list, .gh-portal-btn-logout) {
+    height: auto;
+    border: 0;
+    background: none;
+}
+
+/* Portal paints its main button in the site's accent colour inline, so these need !important. */
+#nova .gh-portal-btn-primary {
+    border: 0;
+    background: var(--ink) !important;
+    color: var(--bg) !important;
+    opacity: 1 !important;
+}
+
+#nova .gh-portal-btn-primary:hover { background: var(--btn-dark-hover) !important; }
+#nova .gh-portal-btn-primary:disabled { opacity: 0.6 !important; }
+#nova .gh-portal-btn-destructive:not(:disabled):hover { border-color: var(--error); color: var(--error); }
+
+#nova :is(.gh-portal-btn-link, .gh-portal-btn-text, .gh-portal-list-action, .gh-portal-btn-list),
+#nova .gh-portal-btn-branded { color: var(--ink) !important; }
+
+#nova :is(.gh-portal-btn-link span, .gh-portal-btn-text, .gh-portal-list-action) {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+#nova .gh-portal-btn-back,
+#nova .gh-portal-btn-back:hover { top: 20px; left: 16px; color: var(--ink) !important; font-weight: 600; }
+#nova .gh-portal-btn-back svg { color: inherit !important; }
+
+#nova .gh-portal-signup-message { font-family: var(--font-text); font-size: 14px; color: var(--muted); }
+#nova .gh-portal-signup-message button { font-size: 14px; }
+
+/* The ends of long forms fade into the panel's colour, not Portal's white. */
+#nova .gh-portal-btn-container.sticky,
+#nova .gh-portal-btn-product::before { background: linear-gradient(0deg, var(--card) 70%, transparent 100%); }
+
+/* ---------- Account pages and email settings ---------- */
+
+#nova .gh-portal-list { border: 1px solid var(--card-line); border-radius: 12px; background: var(--card); }
+#nova .gh-portal-list section { padding: 16px 18px; border-bottom-color: var(--line-soft); }
+#nova .gh-portal-list-clickable:hover { background: color-mix(in srgb, var(--line-soft) 60%, transparent); }
+#nova .gh-portal-list-detail h3 { font-size: 15px; font-weight: 700; letter-spacing: 0; color: var(--ink); }
+#nova .gh-portal-list-detail p { font-size: 14px; letter-spacing: 0; color: var(--muted); }
+#nova .gh-portal-list .gh-portal-list-help { padding: 10px 18px; background: var(--line-soft); font-size: 14px; }
+
+#nova .gh-portal-for-switch .input-toggle-component { border: 0; background: color-mix(in srgb, var(--muted) 45%, var(--card)); }
+#nova .gh-portal-for-switch .input-toggle-component::before { background: #FFFFFF; }
+#nova .gh-portal-for-switch input:checked + .input-toggle-component { background: var(--ink); }
+#nova .gh-portal-for-switch input:checked + .input-toggle-component::before { background: var(--bg); }
+
+#nova .gh-portal-account-footer .gh-portal-btn { height: 40px; }
+
+/* "Not receiving emails?" help, a page of text */
+#nova .gh-longform h3 { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
+#nova .gh-longform h4 { font-size: 16px; font-weight: 800; }
+#nova .gh-longform p { color: var(--body); }
+
+#nova .gh-portal-recommendation-arrow-icon path { stroke: var(--muted); }
+#nova .gh-portal-recommendation-checkmark-icon { color: var(--green); }
+
+/* ---------- Notices after a sign-in or sign-up link ---------- */
+
+#nova .gh-portal-notification {
+    top: 16px;
+    right: 16px;
+    max-width: 360px;
+    padding: 14px 16px;
+    border: 1px solid var(--card-line);
+    border-radius: 12px;
+    background: var(--card);
+    box-shadow: 0 12px 40px rgba(21, 23, 28, 0.16);
+    font-family: var(--font-text);
+}
+
+#nova .gh-portal-notification p { font-size: 14px; line-height: 1.45; color: var(--body); }
+#nova .gh-portal-notification p strong { font-family: var(--font-display); font-weight: 700; color: var(--ink); }
+#nova .gh-portal-notification-closeicon { color: var(--muted); }
+
+/* ---------- Phones ---------- */
+
+/* Portal fills the screen on phones, so the panel loses its corners. It also greys the screen behind the
+   account page, which would leave the panel floating; the sheet stays the panel's colour instead. */
+@media (max-width: 480px) {
+    #nova .gh-portal-popup-container { border-radius: 0; }
+    #nova .gh-portal-popup-wrapper.account-home { background: var(--card); }
+    #nova .gh-portal-main-title { font-size: 23px; }
+}

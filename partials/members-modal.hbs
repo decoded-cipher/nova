@@ -1,5 +1,6 @@
 {{!-- Nova's own sign-in and subscribe popup, used in place of Ghost's Portal popup. Ghost's members script
-     handles the [data-members-form] forms and sends the emails. Signed-in members still get Portal's account page. --}}
+     handles the [data-members-form] forms and sends the emails. Signed-in members get Portal's account pages,
+     which main.js dresses with portal.css. --}}
 {{#if @site.members_enabled}}
 {{#unless @member}}
 <dialog class="members-modal" data-members-modal-dialog>

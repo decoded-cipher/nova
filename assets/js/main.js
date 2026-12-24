@@ -7,6 +7,7 @@
 
     // From {{asset}} in default.hbs, so prism.js carries its own ?v= and a rebuilt copy isn't served from cache.
     var PRISM_URL = document.currentScript.getAttribute('data-prism');
+    var PORTAL_CSS = document.currentScript.getAttribute('data-portal-css');
     // Some older posts load their own Prism in code injection. This stops it colouring code by itself; Nova's does it.
     window.Prism = window.Prism || {};
     window.Prism.manual = true;
@@ -1199,6 +1200,71 @@
         new MutationObserver(syncTokens).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     }
 
+    // Portal still draws the account pages, the sign-in code screen, the unsubscribe page and the notices after a
+    // sign-in link, each in a frame of its own that comes and goes. Every one gets portal.css and the page's tokens.
+    function portalStyle() {
+        if (!PORTAL_CSS) return;
+        var tokens = ['--bg', '--card', '--card-line', '--line', '--line-soft', '--ink', '--text', '--body', '--muted',
+            '--link', '--error', '--backdrop', '--btn-dark-hover', '--font-display', '--font-text', '--font-mono'];
+        var fonts = document.getElementById('nova-fonts');
+        var frames = [];
+        // Fetched ahead and written in as a <style>: a <link> loads after Portal's first paint, which flashes its own look.
+        var cssText = null;
+        fetch(PORTAL_CSS).then(function (response) {
+            return response.ok ? response.text() : null;
+        }).then(function (text) { cssText = text; }, function () {});
+
+        function sync(frame) {
+            var doc = frame.contentDocument;
+            if (!doc) return;
+            var page = getComputedStyle(document.documentElement);
+            tokens.forEach(function (name) {
+                doc.documentElement.style.setProperty(name, page.getPropertyValue(name).trim());
+            });
+            doc.documentElement.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') || 'light');
+        }
+
+        // Runs again on the frame's load: its first, empty document is replaced by the one Portal renders into.
+        function dress(frame) {
+            var doc = frame.contentDocument;
+            if (!doc || !doc.head || doc.getElementById('nova-portal-css')) return;
+            if (fonts) doc.head.appendChild(fonts.cloneNode(true));
+            var sheet = doc.createElement(cssText === null ? 'link' : 'style');
+            sheet.id = 'nova-portal-css';
+            if (cssText === null) {
+                sheet.rel = 'stylesheet';
+                sheet.href = PORTAL_CSS;
+            } else {
+                sheet.textContent = cssText;
+            }
+            doc.head.appendChild(sheet);
+            // portal.css scopes its rules under this id, so they win over Portal's own whatever order they load in.
+            doc.documentElement.id = 'nova';
+            sync(frame);
+        }
+
+        function watch(root) {
+            frames = frames.filter(function (frame) { return frame.isConnected; });
+            root.querySelectorAll('iframe').forEach(function (frame) {
+                if (frames.indexOf(frame) !== -1) return;
+                frames.push(frame);
+                frame.addEventListener('load', function () { dress(frame); });
+                dress(frame);
+            });
+        }
+
+        // Portal's script is deferred, so its root appears after this runs.
+        new MutationObserver(function (changes, observer) {
+            var root = document.getElementById('ghost-portal-root');
+            if (!root) return;
+            observer.disconnect();
+            watch(root);
+            new MutationObserver(function () { watch(root); }).observe(root, { childList: true, subtree: true });
+        }).observe(document.body, { childList: true });
+
+        new MutationObserver(function () { frames.forEach(sync); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+
     // The floating Subscribe button stays out of the way while the header, which has its own, is on screen.
     function memberButton() {
         var button = document.querySelector('[data-member-button]');
@@ -1277,6 +1343,7 @@
     search();
     theme();
     commentsStyle();
+    portalStyle();
     memberButton();
     backToTop();
 })();
