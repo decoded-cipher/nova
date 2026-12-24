@@ -52,7 +52,7 @@
                         <span class="label">Written by</span>
                         <a class="writer-box-name" href="{{url}}">{{name}}</a>
                         {{#if bio}}{{#match bio "~^" "http"}}{{else}}<p>{{bio}}</p>{{/match}}{{/if}}
-                        <a class="writer-box-more" href="{{url}}">{{#get "authors" filter="slug:{{slug}}" include="count.posts" as |found|}}{{#foreach found}}{{plural count.posts empty="No posts" singular="% post" plural="% posts"}} · {{/foreach}}{{/get}}see all →</a>
+                        <span class="writer-box-more">{{#get "authors" filter="slug:{{slug}}" include="count.posts" as |found|}}{{#foreach found}}{{plural count.posts empty="No posts" singular="% post" plural="% posts"}} · {{/foreach}}{{/get}}see all →</span>
                     </div>
                 </div>
                 {{/foreach}}

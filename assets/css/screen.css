@@ -894,6 +894,7 @@ html:not([data-theme]) .theme-btn { display: none; }
 
 .writer-box {
     --av: 52px;
+    position: relative;
     display: flex;
     align-items: flex-start;
     gap: 14px;
@@ -901,6 +902,12 @@ html:not([data-theme]) .theme-btn { display: none; }
     border: 1px solid var(--card-line);
     border-radius: 14px;
     background: var(--card);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.writer-box:hover {
+    border-color: var(--card-line-hover);
+    box-shadow: 0 6px 24px var(--shadow);
 }
 
 .writer-box-body { flex: 1; min-width: 0; }
@@ -911,6 +918,12 @@ html:not([data-theme]) .theme-btn { display: none; }
     font-size: 17px;
     font-weight: 800;
 }
+
+/* The name's link stretches over the whole box, as on the cards. */
+.writer-box-name:hover { color: inherit; }
+.writer-box-name::after { content: ""; position: absolute; inset: 0; }
+.writer-box-name:focus-visible { outline: none; }
+.writer-box:has(.writer-box-name:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 .writer-box p {
     margin-top: 6px;
