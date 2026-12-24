@@ -1354,10 +1354,14 @@ html:not([data-theme]) .theme-btn { display: none; }
 /* Ghost's editor often leaves a trailing line break, an empty line at the bottom of the open card. */
 .gh-content .kg-toggle-content > br:last-child { display: none; }
 
-/* Video */
+/* Video. A portrait clip narrows to a phone's shape (is-portrait, set by main.js). */
 /* Ghost's player layers sit at z-index 999 and up; isolation keeps them under the page's fixed pieces. */
 .gh-content .kg-video-container { border-radius: 10px; background: var(--night); isolation: isolate; }
 .gh-content .kg-video-card.kg-width-full .kg-video-container { border-radius: 0; }
+/* Ghost's script writes the padding back, hence !important. */
+.gh-content .kg-video-card.is-portrait .kg-video-container { width: min(100%, 360px); height: auto; margin-inline: auto; padding-bottom: 0 !important; }
+/* Too narrow for the volume slider; the mute button stays. */
+.gh-content .kg-video-card.is-portrait .kg-video-volume-slider { display: none; }
 .gh-content .kg-video-player { font-family: var(--font-text); }
 
 /* Audio and file: Ghost's are white boxes in system type. */

@@ -487,6 +487,19 @@
         });
     }
 
+    // A portrait video card, as phones record them, would stand almost twice as tall as the column is wide.
+    // It narrows to a phone's shape instead. Ghost sets its height as padding, which can't follow a narrower width,
+    // so CSS drops that and keeps this shape.
+    function videoCards() {
+        document.querySelectorAll('.gh-content .kg-video-card video[width][height]').forEach(function (video) {
+            var width = +video.getAttribute('width');
+            var height = +video.getAttribute('height');
+            if (!(width > 0 && height > width)) return;
+            video.parentElement.style.aspectRatio = width + ' / ' + height;
+            video.closest('.kg-video-card').classList.add('is-portrait');
+        });
+    }
+
     // The language set on a code block in Ghost's editor, as written there: "CSS", "Dockerfile", "c++".
     function codeLanguage(code) {
         return ((code.className.match(/language-([\w+#-]+)/) || [])[1] || '').toLowerCase();
@@ -1335,6 +1348,7 @@
     nativeShare();
     lightbox();
     videoEmbeds();
+    videoCards();
     diagrams();
     codeBlocks();
     highlightCode();
