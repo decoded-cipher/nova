@@ -45,6 +45,10 @@
     <meta name="twitter:image" content="{{#if @site.twitter_image}}{{img_url @site.twitter_image absolute="true"}}{{else}}{{img_url @site.og_image absolute="true"}}{{/if}}">
     {{/if}}{{/unless}}
     {{/with}}{{/is}}
+    {{!-- Topic and writer pages list every post on page 1, so a later page only repeats it. --}}
+    {{#is "paged"}}{{#is "tag, author"}}
+    <meta name="robots" content="noindex, follow">
+    {{/is}}{{/is}}
     {{!-- Ghost writes no author tag that LinkedIn's Post Inspector picks up. --}}
     {{#is "post"}}{{#post}}{{#primary_author}}
     <meta name="author" content="{{name}}">
