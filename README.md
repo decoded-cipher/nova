@@ -39,6 +39,7 @@ Shared pieces (header, footer, cards, icons, fonts, the Subscribe and Sign in po
 - **Comments** are Ghost's, drawn in a frame. Nova adds `assets/css/comments.css` to that frame, along with the page's colour and font tokens, so they match the theme and switch between light and dark. Its rules hang on Ghost's `data-testid` attributes; if a Ghost update renames one, that part falls back to Ghost's own look.
 - **Search** opens Nova's own popup from the search button, ⌘K (Ctrl+K on Windows and Linux) or a `#/search` link. It searches post titles, excerpts and writers, lists matching topics and writers too, and loads everything from Ghost's Content API the first time it opens.
 - **The footer** shows the site description, the primary and secondary navigation and the site's social profiles from Ghost's settings, with a Back to top button at the bottom.
+- **Search and sharing tags** come from Ghost, and Nova fills the gaps Ghost leaves. A post with no excerpt or meta description gets the start of its text as its description, and a writer with no bio gets "Posts by {name} on {site title}". A writer with no cover image is shared with their profile photo.
 
 ## Working on it locally
 

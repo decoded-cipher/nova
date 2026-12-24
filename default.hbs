@@ -25,6 +25,24 @@
     <link rel="icon" href="{{asset "images/favicon.svg"}}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{asset "images/apple-touch-icon.png"}}">
     {{/unless}}
+    {{!-- ghost_head writes these only from a meta description, excerpt, bio or writer cover,
+         so each one here is limited to the case where Ghost writes nothing. --}}
+    {{#is "post, page"}}{{#post}}{{#unless meta_description}}{{#unless custom_excerpt}}
+    <meta name="description" content="{{excerpt words="30"}}">
+    {{/unless}}{{/unless}}{{/post}}{{/is}}
+    {{#is "author"}}{{#with author}}
+    {{#unless meta_description}}{{#unless bio}}
+    <meta name="description" content="Posts by {{name}} on {{@site.title}}.">
+    {{/unless}}{{/unless}}
+    {{#unless cover_image}}{{#if profile_image}}
+    <meta property="og:image" content="{{img_url profile_image absolute="true"}}">
+    <meta name="twitter:image" content="{{img_url profile_image absolute="true"}}">
+    {{/if}}{{/unless}}
+    {{/with}}{{/is}}
+    {{!-- Ghost writes no author tag that LinkedIn's Post Inspector picks up. --}}
+    {{#is "post"}}{{#post}}{{#primary_author}}
+    <meta name="author" content="{{name}}">
+    {{/primary_author}}{{/post}}{{/is}}
     {{ghost_head}}
 </head>
 <body class="{{body_class}} nova">
