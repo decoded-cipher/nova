@@ -1210,9 +1210,38 @@
         });
     }
 
+    // Measured against the post's text, so it is full at the end of the post rather than at the footer.
+    function readingProgress() {
+        var bar = document.querySelector('[data-reading-progress]');
+        var content = document.querySelector('[data-post] .post-content');
+        if (!bar || !content) return;
+        var queued = false;
+
+        function update() {
+            queued = false;
+            // Scroll distance until the end of the text reaches the bottom of the screen. A post that fits on screen gets no bar.
+            var end = content.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+            var progress = end > 0 ? Math.min(Math.max(window.scrollY / end, 0), 1) : 0;
+            bar.style.transform = 'scaleX(' + progress + ')';
+        }
+
+        function queue() {
+            if (queued) return;
+            queued = true;
+            requestAnimationFrame(update);
+        }
+
+        window.addEventListener('scroll', queue, { passive: true });
+        window.addEventListener('resize', queue);
+        // Images, embeds and diagrams loading change the text's height.
+        if (window.ResizeObserver) new ResizeObserver(queue).observe(content);
+        update();
+    }
+
     fillInitials(document);
     markCards(document);
     markPost();
+    readingProgress();
     dedupeRelated();
     writerTopics();
     menu();

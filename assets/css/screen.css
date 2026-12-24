@@ -776,6 +776,23 @@ html:not([data-theme]) .theme-btn { display: none; }
 
 /* ---------- Post ---------- */
 
+/* Fills across the top of the screen as the reader moves through the post, in its topic's colour. main.js sets the scale. */
+.reading-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 30;
+    height: 3px;
+    background: var(--tag, var(--tag-default));
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+
+/* Topic colours are deep; lightened a little, as links are, to stand out on the dark page. */
+:root[data-theme="dark"] .reading-progress { background: color-mix(in srgb, var(--tag, var(--tag-default)) 75%, #FFFFFF); }
+
+@media print { .reading-progress { display: none; } }
+
 .post-hero { display: flex; flex-direction: column; }
 .post-cover {
     width: 100%;
