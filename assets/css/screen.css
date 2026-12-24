@@ -1109,6 +1109,30 @@ html:not([data-theme]) .theme-btn { display: none; }
 .gh-content .token:is(.important, .bold) { font-weight: 700; }
 .gh-content .token.italic { font-style: italic; }
 
+/* Mermaid diagrams, drawn by main.js where the writer put the code. */
+.gh-content .diagram {
+    overflow-x: auto;
+    text-align: center;
+}
+
+.gh-content .diagram svg { max-width: 100%; height: auto; }
+
+/* Mermaid's labels use the class .label too; Nova's small-caps label style is kept off them. */
+.gh-content .diagram .label { color: inherit; font: inherit; letter-spacing: normal; text-transform: none; }
+
+.gh-content .diagram.is-loading {
+    min-height: 160px;
+    border-radius: 10px;
+    background: var(--line-soft);
+}
+
+/* A diagram with its own box colours stays light in dark mode, on a light panel. */
+.gh-content .diagram.is-light {
+    padding: 16px;
+    border-radius: 12px;
+    background: #FFFFFF;
+}
+
 /* Added by main.js: a bar with the language and a Copy button above each code block. */
 .gh-content .code-block {
     overflow: hidden;

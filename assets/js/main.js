@@ -561,6 +561,111 @@
         document.head.appendChild(script);
     }
 
+    // Mermaid diagrams, written as a code block set to "mermaid" or as <div class="mermaid"> in an HTML card.
+    // Mermaid is too big to ship with the theme for a few posts, so it comes from jsDelivr, at this tested version,
+    // and only on pages that have a diagram.
+    var MERMAID_URL = 'https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs';
+
+    // Nova's colours as plain hex, since Mermaid can't read CSS variables.
+    var DIAGRAM_COLOURS = {
+        light: { bg: '#FFFFFF', node: '#EEF5FF', border: '#9DB8DA', text: '#15171C', line: '#62666E', group: '#F7F7F5', groupLine: '#DADBD6', note: '#FBEFD9', shadow: 'rgba(21, 23, 28, 0.1)' },
+        dark: { bg: '#131417', node: '#232C38', border: '#4F6684', text: '#F1F1EC', line: '#9B9EA5', group: '#202227', groupLine: '#34373E', note: '#3A3326', shadow: 'rgba(0, 0, 0, 0.45)' }
+    };
+
+    function diagrams() {
+        var items = [];
+        document.querySelectorAll('.gh-content pre > code').forEach(function (code) {
+            if (codeLanguage(code) === 'mermaid') items.push({ el: code.parentElement, text: code.textContent });
+        });
+        document.querySelectorAll('.gh-content .mermaid').forEach(function (el) {
+            // From innerHTML, decoded, since textContent would drop the <br> in a label.
+            var decoder = document.createElement('textarea');
+            decoder.innerHTML = el.innerHTML;
+            items.push({ el: el, text: decoder.value });
+        });
+        if (!items.length) return;
+
+        // Replacing each one also takes away the .mermaid class that a post's own Mermaid script looks for,
+        // so that script, which still runs, finds nothing to draw a second time.
+        items.forEach(function (item) {
+            item.text = item.text.trim();
+            item.box = document.createElement('div');
+            item.box.className = 'diagram is-loading';
+            item.el.replaceWith(item.box);
+            // Colours a writer gives boxes are picked for a light page. Without a text colour as well,
+            // the dark theme's light text would land on them, so such a diagram stays light in dark mode.
+            item.fixedLight = item.text.split('\n').some(function (line) {
+                return /^\s*(classDef|style)\s.*\bfill\s*:/.test(line) && !/\bcolor\s*:/.test(line);
+            });
+        });
+
+        function showSource(item) {
+            var pre = document.createElement('pre');
+            var code = document.createElement('code');
+            code.textContent = item.text;
+            pre.appendChild(code);
+            item.box.className = 'diagram-source';
+            item.box.replaceChildren(pre);
+        }
+
+        Promise.all([import(MERMAID_URL), document.fonts ? document.fonts.ready : null]).then(function (loaded) {
+            var mermaid = loaded[0].default;
+            var font = getComputedStyle(document.body).fontFamily;
+            var drawn = 0;
+            var queue = Promise.resolve();
+
+            // One at a time: the theme is a global setting in Mermaid, and diagrams can differ.
+            function draw() {
+                var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+                return items.reduce(function (chain, item) {
+                    return chain.then(function () {
+                        if (item.failed) return;
+                        var light = !dark || item.fixedLight;
+                        var c = DIAGRAM_COLOURS[light ? 'light' : 'dark'];
+                        mermaid.initialize({
+                            startOnLoad: false,
+                            securityLevel: 'strict',
+                            suppressErrorRendering: true,
+                            theme: 'base',
+                            fontFamily: font,
+                            themeVariables: {
+                                darkMode: !light, background: c.bg, fontFamily: font, fontSize: '15px',
+                                primaryColor: c.node, primaryBorderColor: c.border, primaryTextColor: c.text,
+                                secondaryColor: c.group, tertiaryColor: c.group, lineColor: c.line, textColor: c.text,
+                                clusterBkg: c.group, clusterBorder: c.groupLine, edgeLabelBackground: c.bg,
+                                noteBkgColor: c.note, noteBorderColor: c.groupLine, noteTextColor: c.text,
+                                // Mermaid's own shadow is a fixed light grey, which glows on a dark page.
+                                dropShadow: 'drop-shadow(1px 2px 2px ' + c.shadow + ')', useGradient: false
+                            }
+                        });
+                        var id = 'diagram-' + (++drawn);
+                        // Drawn inside the box, so Mermaid measures its text with the box's styles.
+                        return mermaid.render(id, item.text, item.box).then(function (out) {
+                            item.box.innerHTML = out.svg;
+                            item.box.className = 'diagram' + (light && dark ? ' is-light' : '');
+                            // A wide diagram keeps a readable size on a phone and scrolls sideways instead.
+                            var svg = item.box.querySelector('svg');
+                            var width = svg && svg.viewBox && svg.viewBox.baseVal ? svg.viewBox.baseVal.width : 0;
+                            if (width) svg.style.minWidth = Math.min(width, 560) + 'px';
+                            item.box.scrollLeft = (item.box.scrollWidth - item.box.clientWidth) / 2;
+                        }).catch(function () {
+                            var stray = document.getElementById('d' + id);
+                            if (stray) stray.remove();
+                            item.failed = true;
+                            showSource(item);
+                        });
+                    });
+                }, Promise.resolve());
+            }
+
+            function redraw() { queue = queue.then(draw); }
+            redraw();
+            new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        }).catch(function () {
+            items.forEach(showSource);
+        });
+    }
+
     // Sign in and subscribe open Nova's popup. Without it (signed in, or an old browser) the links fall back to Portal.
     function membersModal() {
         var dialog = document.querySelector('[data-members-modal-dialog]');
@@ -1116,6 +1221,7 @@
     nativeShare();
     lightbox();
     videoEmbeds();
+    diagrams();
     codeBlocks();
     highlightCode();
     membersModal();
