@@ -33,7 +33,7 @@
       },
       "subscribe_text": {
         "type": "text",
-        "default": "Subscribe for free to comment on posts and talk with their writers.",
+        "default": "Subscribe for free to comment on posts and talk with their authors.",
         "description": "The line under that heading."
       }
     }

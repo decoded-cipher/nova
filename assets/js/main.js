@@ -1015,7 +1015,7 @@
 
         function topicChips(tags, words) {
             if (!tags.length) return;
-            var list = group('Topics', 'search-chips');
+            var list = group('Tags', 'search-chips');
             tags.forEach(function (t) {
                 var chip = option(el('a', 'chip'), t.url);
                 if (t.color) chip.style.setProperty('--tag', t.color);
@@ -1036,13 +1036,13 @@
             if (!data) {
                 status.textContent = failed ? 'Search couldn’t load. Check your connection, then type again to retry.' : 'Loading posts…';
             } else if (!query) {
-                status.textContent = 'Search ' + data.posts.length + ' posts by title, topic or writer.';
+                status.textContent = 'Search ' + data.posts.length + ' posts by title, tag or author.';
                 topicChips(data.tags.slice(0, 8), []);
             } else {
                 var found = find(query);
                 topicChips(found.tags, found.words);
                 if (found.writers.length) {
-                    var writers = group('Writers', 'search-chips');
+                    var writers = group('Authors', 'search-chips');
                     found.writers.forEach(function (a) {
                         var chip = option(el('a', 'chip search-writer'), a.url);
                         if (a.image) {

@@ -21,18 +21,18 @@
     <h2>All posts</h2>
     <p class="feed-sub">
         {{#get "posts" limit="1" as |latest posts_page|}}{{posts_page.total}}{{/get}} posts from
-        {{#get "authors" limit="1" as |writers writers_page|}}{{writers_page.total}}{{/get}} writers<span class="hide-phone">, newest first</span>
+        {{#get "authors" limit="1" as |writers writers_page|}}{{writers_page.total}}{{/get}} authors<span class="hide-phone">, newest first</span>
     </p>
 </section>
 
-<nav class="wrap chips" aria-label="Topics">
+<nav class="wrap chips" aria-label="Tags">
     <a class="chip chip-on" href="{{@site.url}}" aria-current="page">All</a>
     {{#get "tags" limit="7" include="count.posts" order="count.posts desc"}}
         {{#foreach tags}}
             <a class="chip" href="{{url}}"{{#if accent_color}} style="--tag: {{accent_color}}"{{/if}}><span class="dot"></span>{{name}}</a>
         {{/foreach}}
     {{/get}}
-    <a class="chip" href="{{@site.url}}/tags/">More topics</a>
+    <a class="chip" href="{{@site.url}}/tags/">More tags</a>
 </nav>
 
 <section class="wrap">

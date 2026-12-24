@@ -2,7 +2,7 @@
 
 {{#tag}}
 <section class="wrap page-intro topic-hero"{{#if accent_color}} style="--tag: {{accent_color}}"{{/if}}>
-    <a class="topic-kicker" href="{{@site.url}}/tags/"><span class="dot"></span><span class="label">Topic</span><span class="kicker-note">· all topics</span></a>
+    <a class="topic-kicker" href="{{@site.url}}/tags/"><span class="dot"></span><span class="label">Tag</span><span class="kicker-note">· all tags</span></a>
     <h1>{{name}}</h1>
     {{#if description}}<p class="lead">{{description}}</p>{{/if}}
     <p class="intro-meta"><strong>{{plural ../pagination.total empty="No posts" singular="% post" plural="% posts"}}</strong></p>
