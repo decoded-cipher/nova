@@ -127,10 +127,11 @@
         showCount();
 
         // Ghost serves 15 posts a page, which on the home page fill the top three and three rows of four.
-        // Each click adds 12, three more rows; the rest of a fetched page waits for the next click.
+        // Each batch adds 12, three more rows; the rest of a fetched page waits for the next batch.
         var BATCH = 12;
         var waiting = [];
         var nextUrl = button.href;
+        var observer = null;
 
         function fetchUntilFull() {
             if (waiting.length >= BATCH || !nextUrl) return Promise.resolve();
@@ -149,7 +150,7 @@
                 });
         }
 
-        function showWaiting() {
+        function showWaiting(focus) {
             var firstNew = null;
             waiting.splice(0, BATCH).forEach(function (card) {
                 var node = document.adoptNode(card);
@@ -158,30 +159,62 @@
                 markCards(node);
                 if (!firstNew) firstNew = node;
             });
-            if (!waiting.length && !nextUrl) button.remove();
             showCount();
 
-            // Keyboard and screen reader users continue from the first new post.
-            var link = firstNew && firstNew.querySelector('a');
+            // After a click, keyboard and screen reader users continue from the first new post.
+            // Posts loaded by scrolling leave focus where the reader has it.
+            var link = focus && firstNew && firstNew.querySelector('a');
             if (link) link.focus({ preventScroll: true });
         }
 
-        button.addEventListener('click', function (e) {
-            e.preventDefault();
+        function stopScrolling() {
+            if (observer) observer.disconnect();
+            observer = null;
+            wrap.classList.remove('is-auto');
+        }
+
+        function load(fromClick) {
             if (wrap.classList.contains('is-loading')) return;
             wrap.classList.add('is-loading');
 
             fetchUntilFull()
-                .then(showWaiting)
+                .then(function () {
+                    showWaiting(fromClick);
+                })
                 .catch(function () {
                     // Going to the next page would skip the posts still waiting, so those show first.
-                    if (waiting.length) showWaiting();
-                    else window.location.href = nextUrl;
+                    // A load started by scrolling never leaves the page: it stops and the button comes back.
+                    if (waiting.length) showWaiting(fromClick);
+                    else if (fromClick) window.location.href = nextUrl;
+                    stopScrolling();
                 })
                 .finally(function () {
                     wrap.classList.remove('is-loading');
+                    if (!waiting.length && !nextUrl) {
+                        button.remove();
+                        stopScrolling();
+                    } else if (observer) {
+                        // Observed afresh, so a wrap still in range after this batch asks for the next one.
+                        observer.unobserve(wrap);
+                        observer.observe(wrap);
+                    }
                 });
+        }
+
+        button.addEventListener('click', function (e) {
+            e.preventDefault();
+            load(true);
         });
+
+        // As on Ruby, the next posts load as the reader nears the end, and the button gives way to a spinner.
+        // The link stays in the page for readers without scripts.
+        if (window.IntersectionObserver) {
+            wrap.classList.add('is-auto');
+            observer = new IntersectionObserver(function (entries) {
+                if (entries[entries.length - 1].isIntersecting) load(false);
+            }, { rootMargin: '0px 0px 600px 0px' });
+            observer.observe(wrap);
+        }
     }
 
     function copyLinks() {
