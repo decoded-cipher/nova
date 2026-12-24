@@ -853,11 +853,13 @@ html:not([data-theme]) .theme-btn { display: none; }
 .post-byline {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-top: 22px;
+    gap: 14px;
+    margin-top: 26px;
+    padding-block: 16px;
+    border-block: 1px solid var(--line-soft);
 }
 
-.avatars-lg { --av: 38px; padding-right: 8px; }
+.avatars-lg { --av: 44px; padding-right: 8px; }
 
 .avatars-lg .avatar {
     margin-right: -8px;
@@ -866,18 +868,42 @@ html:not([data-theme]) .theme-btn { display: none; }
 
 .post-byline-text {
     display: flex;
+    flex: 1;
     flex-direction: column;
-    gap: 2px;
-    font-size: 14px;
+    gap: 4px;
+    min-width: 0;
+    font-size: 16px;
 }
 
 .post-authors a { font-weight: 700; }
 
 .post-date {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
     font-family: var(--font-text);
     font-size: 13px;
     color: var(--muted);
 }
+
+.post-date > span { display: inline-flex; align-items: center; gap: 6px; }
+.post-date svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+.post-byline-share {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--ink);
+    transition: border-color 0.15s ease;
+}
+
+.post-byline-share:hover { border-color: var(--ink); color: var(--ink); }
+.post-byline-share svg { width: 17px; height: 17px; }
 
 .post-body {
     max-width: 768px;
@@ -2502,9 +2528,12 @@ html:has(.search-modal[open]) { overflow: hidden; }
 
     .post-title { margin-top: 12px; font-size: 28px; }
     .post-dek { margin-top: 12px; font-size: 17px; }
-    .post-byline { margin-top: 20px; }
-    .avatars-lg { --av: 34px; }
-    .post-byline-text { font-size: 14px; }
+    .post-byline { margin-top: 20px; padding-block: 14px; }
+    .avatars-lg { --av: 40px; }
+    /* Three or more writers' photos overlap further, so their names keep room beside them. */
+    .avatars-lg:has(.avatar:nth-child(3)) { --av: 34px; padding-right: 14px; }
+    .avatars-lg:has(.avatar:nth-child(3)) .avatar { margin-right: -14px; }
+    .post-byline-text { font-size: 15px; }
     .post-body { padding: 32px 16px 0; }
 
     .gh-content { font-size: 17px; }
