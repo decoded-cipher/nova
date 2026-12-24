@@ -24,6 +24,8 @@
     <link rel="icon" href="{{asset "images/icon-32.png"}}" sizes="32x32" type="image/png">
     <link rel="icon" href="{{asset "images/favicon.svg"}}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{asset "images/apple-touch-icon.png"}}">
+    {{else}}
+    <link rel="apple-touch-icon" href="{{img_url @site.icon absolute="true"}}">
     {{/unless}}
     {{!-- ghost_head writes these only from a meta description, excerpt, bio or writer cover,
          so each one here is limited to the case where Ghost writes nothing. --}}
