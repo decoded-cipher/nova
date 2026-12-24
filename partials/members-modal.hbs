@@ -30,15 +30,15 @@
 
         <section class="members-view" data-view="signin" hidden>
             <h2 id="members-title-signin">Welcome back</h2>
-            <p class="members-lead">Enter the email you subscribed with and we'll send you a link to sign in.</p>
-            <form class="members-form" data-members-form="signin">
+            <p class="members-lead">Enter the email you subscribed with and we'll email you a link and a code to sign in.</p>
+            <form class="members-form" data-members-form="signin" data-members-otc="true">
                 <div class="members-fields">
                     <label class="members-field">Email
                         <input type="email" name="email" data-members-email required autocomplete="email" placeholder="you@example.com">
                     </label>
-                    <button class="btn btn-dark" type="submit">Send sign-in link</button>
+                    <button class="btn btn-dark" type="submit">Send sign-in email</button>
                 </div>
-                <p class="form-note form-success">Check your inbox for your sign-in link.</p>
+                <p class="form-note form-success">Check your inbox for your sign-in link and code.</p>
                 <p class="form-note form-error" data-members-error>That didn't go through. Please try again.</p>
             </form>
             {{#unless @site.members_invite_only}}

@@ -524,13 +524,22 @@
         if (!dialog || typeof dialog.showModal !== 'function') return;
         var opener = null;
 
+        // Signing in asks Ghost for a code too, and Portal opens its own screen for typing it in.
+        // That screen can't show above an open <dialog>, so this one steps aside when it appears.
+        var portalWatch = new MutationObserver(function () {
+            if (document.querySelector('#ghost-portal-root iframe[title="portal-popup"]')) dialog.close();
+        });
+
         function show(view) {
             if (!dialog.querySelector('[data-view="' + view + '"]')) view = 'signin';
             dialog.querySelectorAll('[data-view]').forEach(function (section) {
                 section.hidden = section.getAttribute('data-view') !== view;
             });
             dialog.setAttribute('aria-labelledby', 'members-title-' + view);
-            if (!dialog.open) dialog.showModal();
+            if (!dialog.open) {
+                dialog.showModal();
+                portalWatch.observe(document.body, { childList: true, subtree: true });
+            }
             var input = dialog.querySelector('[data-view="' + view + '"] input');
             if (input) input.focus();
         }
@@ -585,6 +594,7 @@
             if (e.target === dialog) dialog.close();
         });
         dialog.addEventListener('close', function () {
+            portalWatch.disconnect();
             dialog.querySelectorAll('[data-members-form]').forEach(function (form) {
                 if (form.classList.contains('success')) form.reset();
                 form.classList.remove('success', 'error');
