@@ -777,16 +777,38 @@ html:not([data-theme]) .theme-btn { display: none; }
 
 .intro-meta strong { color: var(--ink); font-weight: 600; }
 
-.topic-kicker { display: inline-flex; align-items: center; gap: 8px; }
-.topic-kicker .dot { width: 12px; height: 12px; }
-
-.kicker-note {
+/* One pill: the tag's colour and "Tag", then a way back to every tag. */
+.topic-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
     font-family: var(--font-text);
     font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.topic-kicker .dot { width: 10px; height: 10px; }
+
+.kicker-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 2px;
+    padding-left: 10px;
+    border-left: 1px solid var(--line);
+    font-weight: 500;
     color: var(--muted);
 }
 
-.topic-hero h1 { margin-top: 10px; }
+.kicker-all svg { width: 14px; height: 14px; }
+.topic-kicker:hover { border-color: var(--ink); color: var(--ink); }
+.topic-kicker:hover .kicker-all { color: var(--ink); }
+.topic-hero h1 { margin-top: 14px; }
 
 /* ---------- Post ---------- */
 

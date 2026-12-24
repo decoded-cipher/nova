@@ -2,10 +2,14 @@
 
 {{#tag}}
 <section class="wrap page-intro topic-hero"{{#if accent_color}} style="--tag: {{accent_color}}"{{/if}}>
-    <a class="topic-kicker" href="{{@site.url}}/tags/"><span class="dot"></span><span class="label">Tag</span><span class="kicker-note">· all tags</span></a>
+    <a class="topic-kicker" href="{{@site.url}}/tags/"><span class="dot"></span>Tag<span class="kicker-all">All tags{{> icons/arrow-right}}</span></a>
     <h1>{{name}}</h1>
     {{#if description}}<p class="lead">{{description}}</p>{{/if}}
-    <p class="intro-meta"><strong>{{plural ../pagination.total empty="No posts" singular="% post" plural="% posts"}}</strong></p>
+    <p class="profile-meta">
+        <strong>{{> icons/document}}{{plural ../pagination.total empty="No posts" singular="% post" plural="% posts"}}</strong>
+        {{#get "posts" filter="tags:{{slug}}" order="published_at asc" limit="1" as |first|}}{{#foreach first}}<span>{{> icons/calendar}}Since {{date format="MMM YYYY"}}</span>{{/foreach}}{{/get}}
+        {{#get "posts" filter="tags:{{slug}}" limit="1" as |latest|}}{{#foreach latest}}<span>{{> icons/clock}}Latest {{date format="D MMM YYYY"}}</span>{{/foreach}}{{/get}}
+    </p>
 </section>
 {{/tag}}
 
