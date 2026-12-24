@@ -58,6 +58,22 @@
                 {{/foreach}}
             </div>
 
+            {{!-- By date across the whole blog: "More in …" below already lists this post's neighbours in its topic. --}}
+            <nav class="post-nav" aria-label="Previous and next posts">
+                {{#prev_post}}
+                <a class="post-nav-item post-nav-prev" href="{{url}}">
+                    {{#if feature_image}}<img class="post-nav-cover" src="{{img_url feature_image size="xs"}}" alt="" loading="lazy">{{/if}}
+                    <span class="post-nav-text"><span class="label"><span aria-hidden="true">←</span> Previous</span><span class="post-nav-title">{{title}}</span></span>
+                </a>
+                {{/prev_post}}
+                {{#next_post}}
+                <a class="post-nav-item post-nav-next" href="{{url}}">
+                    {{#if feature_image}}<img class="post-nav-cover" src="{{img_url feature_image size="xs"}}" alt="" loading="lazy">{{/if}}
+                    <span class="post-nav-text"><span class="label">Next <span aria-hidden="true">→</span></span><span class="post-nav-title">{{title}}</span></span>
+                </a>
+                {{/next_post}}
+            </nav>
+
             {{#if comments}}
             <section class="post-comments" data-comments-css="{{asset "css/comments.css"}}">
                 {{comments title="Comments" count=true}}

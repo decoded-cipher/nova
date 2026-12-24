@@ -42,6 +42,9 @@
     function markPost() {
         var post = document.querySelector('[data-post]');
         if (post) markMalayalam(post, '.post-title', ['.post-title', '.post-dek', '.gh-content']);
+        document.querySelectorAll('.post-nav-title').forEach(function (el) {
+            if (MALAYALAM.test(el.textContent)) el.setAttribute('lang', 'ml');
+        });
     }
 
     // A part already under "More in this series" is dropped from the topic's list, which then fills from its spares.

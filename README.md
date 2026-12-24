@@ -27,6 +27,7 @@ Shared pieces (header, footer, cards, icons, fonts, the Subscribe and Sign in po
 - **Writer cards** on the Writers page show the photo, the number of posts, the year of the first post, the two topics most of their posts are in, the profile icons and their latest post. The bio and location are on the writer's own page.
 - **Series:** an internal tag whose name starts with `#series-` (for example `#series-cuda`) links the parts of a series. Each part lists the others under "More in this series", in publishing order.
 - **More in a topic,** below each post, shows the 4 posts published just before and after it in its topic, so neighbouring posts show different sets. Parts already listed under the series are left out.
+- **Previous and Next,** below the writer, link to the posts published just before and after this one across the whole blog, whatever their topic.
 - **Writers and topics with no posts** are left out of those lists.
 - **A writer's bio** is hidden if it starts with a link, so a list of URLs never shows as a bio. Website and social profiles from the writer's Ghost profile appear as icon buttons.
 - **Quotes** come in Ghost's two styles. A plain quote has a blue line on its left. The alternative style (press the editor's quote button twice) is a large centred pull quote.

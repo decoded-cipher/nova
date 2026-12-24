@@ -939,6 +939,75 @@ html:not([data-theme]) .theme-btn { display: none; }
     font-weight: 600;
 }
 
+.post-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.post-nav:not(:has(a)) { display: none; }
+
+.post-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 14px 18px;
+    border: 1px solid var(--card-line);
+    border-radius: 14px;
+    background: var(--card);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.post-nav-item:hover {
+    border-color: var(--card-line-hover);
+    box-shadow: 0 6px 24px var(--shadow);
+    color: var(--ink);
+}
+
+.post-nav-item:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Next keeps the right-hand column when there is no Previous, on the newest post. */
+.post-nav-next {
+    grid-column: 2;
+    flex-direction: row-reverse;
+    text-align: right;
+}
+
+.post-nav-cover {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: var(--chip);
+}
+
+.post-nav-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.post-nav-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 15px;
+    line-height: 1.3;
+    font-weight: 800;
+}
+
+.post-nav-title:lang(ml) { font-family: var(--font-ml); font-size: 14px; line-height: 1.5; }
+
+@media (max-width: 759px) {
+    .post-nav { grid-template-columns: 1fr; }
+    .post-nav-next { grid-column: auto; }
+}
+
 .post-comments { margin-top: 40px; }
 
 @media (min-width: 760px) and (max-width: 1099px) {
