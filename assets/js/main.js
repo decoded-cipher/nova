@@ -210,9 +210,9 @@
             load(true);
         });
 
-        // As on Ruby, the next posts load as the reader nears the end, and the button gives way to a spinner.
-        // The link stays in the page for readers without scripts.
-        if (window.IntersectionObserver) {
+        // As on Ruby, the next posts load as the reader nears the end, and the button gives way to a spinner,
+        // unless the Load more setting asks for the button. The link stays in the page for readers without scripts.
+        if (window.IntersectionObserver && !wrap.hasAttribute('data-load-more-button')) {
             wrap.classList.add('is-auto');
             observer = new IntersectionObserver(function (entries) {
                 if (entries[entries.length - 1].isIntersecting) load(false);

@@ -80,6 +80,13 @@
         "type": "text",
         "default": "",
         "description": "A short line after the copyright, such as Posts belong to their authors."
+      },
+      "load_more": {
+        "type": "select",
+        "options": ["As the reader scrolls", "With a button"],
+        "default": "As the reader scrolls",
+        "description": "How the home page shows more posts after the first ones.",
+        "group": "homepage"
       }
     }
   }

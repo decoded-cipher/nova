@@ -1,5 +1,5 @@
 {{#if pagination.next}}
-<div class="load-more" data-load-more-wrap>
+<div class="load-more" data-load-more-wrap{{#match @custom.load_more "With a button"}} data-load-more-button{{/match}}>
     <a class="btn btn-dark btn-pill" href="{{page_url pagination.next}}" data-load-more>Load more posts</a>
     <span class="load-count" data-load-count data-total="{{pagination.total}}"></span>
 </div>
