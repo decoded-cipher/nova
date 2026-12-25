@@ -61,6 +61,11 @@
         "description": "Where the push service answers, such as /push.",
         "visibility": "notifications:-Off"
       },
+      "browse_tags": {
+        "type": "text",
+        "default": "",
+        "description": "Tag slugs, separated by commas, listed apart on the Tags page under More ways to browse."
+      },
       "copyright": {
         "type": "text",
         "default": "",

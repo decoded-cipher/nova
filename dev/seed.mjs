@@ -28,6 +28,7 @@ const SETTINGS_TO_COPY = [
 // Inovus Blogs' values for Nova's settings in Design & branding → Customize, which the Content API doesn't share.
 // Settings not named here keep their current values.
 const THEME_SETTINGS = {
+    browse_tags: 'project, tutorials, malayalam',
     copyright: 'Inovus Labs',
     copyright_link: 'https://inovuslabs.org/',
     footer_note: 'Posts belong to their authors.'

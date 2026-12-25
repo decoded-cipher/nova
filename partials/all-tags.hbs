@@ -1,0 +1,6 @@
+{{!-- Every tag with posts, most used first. A file, not an inline partial: Ghost renders a failed {{#get}}'s else without the page's inline partials. --}}
+{{#get "tags" limit="100" include="count.posts" order="count.posts desc"}}
+    {{#foreach tags}}
+        {{#if count.posts}}{{> topic-card}}{{/if}}
+    {{/foreach}}
+{{/get}}
