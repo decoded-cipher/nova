@@ -1381,6 +1381,9 @@ html:not([data-theme]) .theme-btn { display: none; }
 
 .gh-content .kg-bookmark-card a.kg-bookmark-container:hover { border-color: var(--card-line-hover); }
 
+/* Ghost's cards.min.css gives these the system font. */
+.gh-content .kg-bookmark-content { font-family: var(--font-text); }
+.gh-content .kg-header-card a.kg-header-card-button { font-family: var(--font-ui); }
 .gh-content .kg-bookmark-title { font-family: var(--font-display); font-weight: 700; }
 .gh-content .kg-bookmark-thumbnail img { border-radius: 0 11px 11px 0; }
 
