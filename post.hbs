@@ -2,7 +2,7 @@
 
 {{#post}}
 <article class="{{post_class}}"{{#if primary_tag.accent_color}} style="--tag: {{primary_tag.accent_color}}"{{/if}} data-post>
-    <div class="reading-progress" aria-hidden="true" data-reading-progress></div>
+    {{#if @custom.reading_progress}}<div class="reading-progress" aria-hidden="true" data-reading-progress></div>{{/if}}
     <div class="post-hero">
         <header class="post-header">
             <div class="post-tags">
@@ -49,6 +49,7 @@
                 <a class="btn btn-light" href="#/share" data-share-open>{{> icons/share}}Share this post</a>
             </div>
 
+            {{#if @custom.author_box}}
             <div class="writer-boxes">
                 {{#foreach authors}}
                 <div class="writer-box">
@@ -68,7 +69,9 @@
                 </div>
                 {{/foreach}}
             </div>
+            {{/if}}
 
+            {{#if @custom.more_posts}}
             {{!-- By date across the whole blog: "More in …" below already lists this post's neighbours in its topic. --}}
             <nav class="post-nav" aria-label="Previous and next posts">
                 {{#prev_post}}
@@ -84,6 +87,7 @@
                 </a>
                 {{/next_post}}
             </nav>
+            {{/if}}
 
             {{#if comments}}
             <section class="post-comments" data-comments-css="{{asset "css/comments.css"}}">
@@ -112,6 +116,7 @@
     {{/foreach}}
 {{/with}}
 
+{{#if @custom.more_posts}}
 {{#if post.primary_tag}}
     {{!-- The posts just before and after this one in its topic, so each post shows a different set.
          Newer first, then older, then the next newer ones to fill in at either end; CSS shows the first 4.
@@ -135,6 +140,7 @@
         </section>
         {{/if}}
     {{/get}}
+{{/if}}
 {{/if}}
 
 {{> subscribe}}

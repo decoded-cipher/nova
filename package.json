@@ -87,6 +87,24 @@
         "default": "As the reader scrolls",
         "description": "How the home page shows more posts after the first ones.",
         "group": "homepage"
+      },
+      "reading_progress": {
+        "type": "boolean",
+        "default": true,
+        "description": "The line across the top of a post that fills as it is read.",
+        "group": "post"
+      },
+      "author_box": {
+        "type": "boolean",
+        "default": true,
+        "description": "The author's photo, post count and Writing since, below each post.",
+        "group": "post"
+      },
+      "more_posts": {
+        "type": "boolean",
+        "default": true,
+        "description": "Previous and Next, and the posts listed after each post. A series' parts still show.",
+        "group": "post"
       }
     }
   }
