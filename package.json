@@ -1,19 +1,38 @@
 {
   "name": "nova",
-  "description": "A Ghost theme for Inovus Blogs, the writing space of the Inovus Labs community.",
-  "demo": "https://blog.inovuslabs.org",
-  "version": "0.1.0",
+  "description": "A clean, quietly expressive Ghost theme for writing communities, made by Inovus Labs for Inovus Blogs.",
+  "demo": "https://decoded-cipher.github.io/nova/",
+  "version": "1.0.0",
   "license": "CC-BY-4.0",
   "author": {
-    "name": "Arjun Krishna",
+    "name": "Inovus Labs",
     "email": "mail@arjunkrishna.dev",
-    "url": "https://github.com/decoded-cipher"
+    "url": "https://inovuslabs.org"
+  },
+  "contributors": [
+    {
+      "name": "Arjun Krishna",
+      "email": "mail@arjunkrishna.dev",
+      "url": "https://github.com/decoded-cipher"
+    }
+  ],
+  "homepage": "https://github.com/decoded-cipher/nova#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/decoded-cipher/nova.git"
+  },
+  "bugs": {
+    "url": "https://github.com/decoded-cipher/nova/issues"
   },
   "engines": {
     "ghost": ">=6.0.0"
   },
   "keywords": [
-    "ghost-theme"
+    "ghost-theme",
+    "ghost",
+    "blog",
+    "dark-mode",
+    "malayalam"
   ],
   "config": {
     "posts_per_page": 15,
@@ -53,7 +72,7 @@
         "type": "select",
         "options": ["Off", "Bell only", "Popup and bell"],
         "default": "Off",
-        "description": "Browser notifications for new posts, from a push service such as the blog's extras."
+        "description": "Browser notifications for new posts. They need a push service, as the README explains."
       },
       "push_url": {
         "type": "text",
