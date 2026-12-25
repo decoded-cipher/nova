@@ -1,7 +1,7 @@
 <footer class="site-footer">
     <div class="wrap footer-main">
         <div class="footer-about">
-            <a class="brand" href="{{@site.url}}">{{> logo}}<span class="brand-name">{{@site.title}}</span></a>
+            <a class="brand" href="{{@site.url}}">{{#if @site.logo}}<img class="brand-logo" src="{{img_url @site.logo size="s"}}" alt="{{@site.title}}">{{else}}{{> logo}}<span class="brand-name">{{@site.title}}</span>{{/if}}</a>
             {{#if @site.description}}<p>{{@site.description}}</p>{{/if}}
         </div>
         <nav class="footer-col" aria-labelledby="footer-explore">
