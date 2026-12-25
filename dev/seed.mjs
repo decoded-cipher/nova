@@ -147,15 +147,9 @@ console.log(`Activated theme "${theme.name}"`);
 report('error', theme.errors);
 report('warning', theme.warnings);
 
-// Ghost may list a freshly activated theme's settings a moment later.
-const wanted = Object.keys(THEME_SETTINGS);
-const listed = (list) => wanted.every((k) => list.some((s) => s.key === k));
-let current = [];
-for (let i = 0; i < 15 && !listed(current); i++) {
-    if (i) await sleep(1000);
-    current = (await adminApi('GET', 'custom_theme_settings/')).custom_theme_settings;
-}
-if (!listed(current)) fail(`Ghost doesn't list Nova's settings ${wanted.join(', ')}.`);
+const current = (await adminApi('GET', 'custom_theme_settings/')).custom_theme_settings;
+const missing = Object.keys(THEME_SETTINGS).filter((k) => !current.some((s) => s.key === k));
+if (missing.length) fail(`Ghost doesn't list Nova's settings ${missing.join(', ')}.`);
 await adminApi('PUT', 'custom_theme_settings/', {
     custom_theme_settings: current.map((s) => ({ key: s.key, value: s.key in THEME_SETTINGS ? THEME_SETTINGS[s.key] : s.value }))
 });
