@@ -1,8 +1,7 @@
 {{!< default}}
 {{!-- Used by the Ghost page with the slug "tags". Its title and Excerpt field are edited in the dashboard;
      the page body is not shown, because the tag list below is built from live data.
-     Tags named in the Browse tags setting, labels that cut across the others, are listed apart.
-     A Browse tags value Ghost can't read, such as one with a trailing comma, makes the {{#get}} fail: every tag then shows in one list. --}}
+     A Browse tags value Ghost can't read, such as one with a trailing comma, fails the {{#get}}; its {{else}} lists every tag. --}}
 
 {{#post}}
 <section class="wrap page-intro">

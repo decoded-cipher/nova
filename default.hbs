@@ -6,8 +6,7 @@
     {{!-- On error pages Ghost's title is only the site's name. --}}
     <title>{{#if statusCode}}{{#match statusCode 404}}Page not found{{else}}Something went wrong{{/match}} - {{@site.title}}{{else}}{{meta_title}}{{/if}}</title>
     {{!-- Picks light or dark before anything paints, so dark-mode readers never see a white flash.
-         A choice made with the header button wins; then the Colour scheme setting; then the device's setting.
-         main.js reads data-theme-default to know what the button switches back to. --}}
+         main.js reads data-theme-default for what the button switches back to. --}}
     <script>
         (function () {
             var preset = '{{#match @custom.colour_scheme "Light"}}light{{/match}}{{#match @custom.colour_scheme "Dark"}}dark{{/match}}';

@@ -25,8 +25,7 @@ const SETTINGS_TO_COPY = [
     'og_description', 'twitter_image', 'twitter_title', 'twitter_description',
     'portal_button', 'portal_button_style', 'portal_button_signup_text'
 ];
-// Inovus Blogs' values for Nova's settings in Design & branding → Customize, which the Content API doesn't share.
-// Settings not named here keep their current values.
+// Inovus Blogs' theme settings, which the Content API doesn't share.
 const THEME_SETTINGS = {
     browse_tags: 'project, tutorials, malayalam',
     copyright: 'Inovus Labs',

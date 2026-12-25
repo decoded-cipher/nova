@@ -8,7 +8,6 @@
     // From {{asset}} in default.hbs, so prism.js carries its own ?v= and a rebuilt copy isn't served from cache.
     var PRISM_URL = document.currentScript.getAttribute('data-prism');
     var PORTAL_CSS = document.currentScript.getAttribute('data-portal-css');
-    // Set only when the Notifications setting is on and Push url is filled in; the popup only with "Popup and bell".
     var PUSH_URL = document.currentScript.getAttribute('data-push-url');
     var PUSH_SW = document.currentScript.getAttribute('data-push-sw');
     var PUSH_POPUP = document.currentScript.hasAttribute('data-push-popup');
@@ -210,8 +209,8 @@
             load(true);
         });
 
-        // As on Ruby, the next posts load as the reader nears the end, and the button gives way to a spinner,
-        // unless the Load more setting asks for the button. The link stays in the page for readers without scripts.
+        // As on Ruby, the next posts load as the reader nears the end, and the button gives way to a spinner.
+        // The link stays in the page for readers without scripts.
         if (window.IntersectionObserver && !wrap.hasAttribute('data-load-more-button')) {
             wrap.classList.add('is-auto');
             observer = new IntersectionObserver(function (entries) {
@@ -1181,7 +1180,6 @@
         var buttons = document.querySelectorAll('[data-theme-toggle]');
         var comments = document.querySelector('script[data-ghost-comments]');
 
-        // What the page shows until the reader picks: the Colour scheme setting, or else the device's.
         var preset = root.getAttribute('data-theme-default');
         function defaultTheme() { return preset || (system.matches ? 'dark' : 'light'); }
         function saved() {

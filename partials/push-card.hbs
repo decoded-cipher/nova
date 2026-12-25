@@ -1,6 +1,4 @@
-{{!-- The notifications popup. With Notifications set to "Popup and bell", main.js opens it a moment after a reader
-     arrives, and again a week after "Not now". The header's bell opens it any time.
-     The browser's own permission prompt comes only after "Turn on". --}}
+{{!-- The browser's own permission prompt comes only after "Turn on". --}}
 <section class="push-card" id="push-card" aria-label="Notifications" data-push data-push-card hidden>
     <button class="icon-btn push-card-close" type="button" aria-label="Close" data-push-close>{{> icons/close}}</button>
     <span class="push-card-icon">{{> icons/bell}}{{> icons/bell-on}}</span>
