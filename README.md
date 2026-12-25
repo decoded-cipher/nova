@@ -116,4 +116,4 @@ Some parts come from other projects and keep their own licences, in the `.txt` f
 - [Prism](https://prismjs.com), for code highlighting, in `assets/js/prism.js` (MIT)
 - The bell icon from [Lucide](https://lucide.dev), in `partials/icons` (ISC)
 
-[Mermaid](https://mermaid.js.org) (MIT) is loaded from jsDelivr on posts with diagrams. The brand icons are their owners' logos, used to link to profiles on their sites. The posts, photos and images in the screenshots belong to their authors and are not covered by CC BY.
+[Mermaid](https://mermaid.js.org) (MIT) is loaded from jsDelivr on posts with diagrams. The brand icons are their owners' logos, used to link to profiles on their sites. The photos in the demo and its screenshots are from Unsplash, under the Unsplash License.
