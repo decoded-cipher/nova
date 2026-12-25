@@ -636,6 +636,12 @@
         light: { bg: '#FFFFFF', node: '#EEF5FF', border: '#9DB8DA', text: '#15171C', line: '#62666E', group: '#F7F7F5', groupLine: '#DADBD6', note: '#FBEFD9', shadow: 'rgba(21, 23, 28, 0.1)' },
         dark: { bg: '#131417', node: '#232C38', border: '#4F6684', text: '#F1F1EC', line: '#9B9EA5', group: '#202227', groupLine: '#34373E', note: '#3A3326', shadow: 'rgba(0, 0, 0, 0.45)' }
     };
+    // Pie slices. Mermaid's own come from the colours above, where two are the same grey. Neighbours differ in hue,
+    // and each is light or dark enough for the text drawn on it.
+    var PIE_COLOURS = {
+        light: ['#A9C4EC', '#9FD6CB', '#F0CF8A', '#EFAABC', '#C5B5E8', '#B5D6A3', '#F3BB91', '#C3C7CE', '#A6D8EE', '#DDB0D8', '#D3D29A', '#DCC3AA'],
+        dark: ['#34507A', '#1F5E55', '#6E5420', '#74374A', '#4D3F75', '#3C5A2F', '#7A4626', '#464B54', '#235A70', '#643A63', '#5A5A26', '#5E4A36']
+    };
 
     function diagrams() {
         var items = [];
@@ -687,21 +693,26 @@
                         if (item.failed) return;
                         var light = !dark || item.fixedLight;
                         var c = DIAGRAM_COLOURS[light ? 'light' : 'dark'];
+                        var vars = {
+                            darkMode: !light, background: c.bg, fontFamily: font, fontSize: '15px',
+                            primaryColor: c.node, primaryBorderColor: c.border, primaryTextColor: c.text,
+                            secondaryColor: c.group, tertiaryColor: c.group, lineColor: c.line, textColor: c.text,
+                            clusterBkg: c.group, clusterBorder: c.groupLine, edgeLabelBackground: c.bg,
+                            noteBkgColor: c.note, noteBorderColor: c.groupLine, noteTextColor: c.text,
+                            // Mermaid's own shadow is a fixed light grey, which glows on a dark page.
+                            dropShadow: 'drop-shadow(1px 2px 2px ' + c.shadow + ')', useGradient: false,
+                            // Mermaid draws slices see-through, with black outlines.
+                            pieOpacity: '1', pieStrokeColor: c.bg, pieOuterStrokeColor: c.bg,
+                            pieTitleTextColor: c.text, pieSectionTextColor: c.text, pieLegendTextColor: c.text
+                        };
+                        PIE_COLOURS[light ? 'light' : 'dark'].forEach(function (colour, i) { vars['pie' + (i + 1)] = colour; });
                         mermaid.initialize({
                             startOnLoad: false,
                             securityLevel: 'strict',
                             suppressErrorRendering: true,
                             theme: 'base',
                             fontFamily: font,
-                            themeVariables: {
-                                darkMode: !light, background: c.bg, fontFamily: font, fontSize: '15px',
-                                primaryColor: c.node, primaryBorderColor: c.border, primaryTextColor: c.text,
-                                secondaryColor: c.group, tertiaryColor: c.group, lineColor: c.line, textColor: c.text,
-                                clusterBkg: c.group, clusterBorder: c.groupLine, edgeLabelBackground: c.bg,
-                                noteBkgColor: c.note, noteBorderColor: c.groupLine, noteTextColor: c.text,
-                                // Mermaid's own shadow is a fixed light grey, which glows on a dark page.
-                                dropShadow: 'drop-shadow(1px 2px 2px ' + c.shadow + ')', useGradient: false
-                            }
+                            themeVariables: vars
                         });
                         var id = 'diagram-' + (++drawn);
                         // Drawn inside the box, so Mermaid measures its text with the box's styles.
