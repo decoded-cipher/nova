@@ -2176,6 +2176,129 @@ html:has(.members-modal[open], .share-modal[open]) { overflow: hidden; }
 
 @media print { .member-button { display: none; } }
 
+/* ---------- Notifications ---------- */
+
+/* The header's bell, filled while notifications are on. */
+.push-btn svg { width: 18px; height: 18px; }
+.push-btn svg:last-child,
+.push-btn.is-on svg:first-child { display: none; }
+.push-btn.is-on svg:last-child { display: block; }
+.nav-push { display: none; }
+
+/* Room for the bell on the narrowest laptop and tablet widths, without cutting off the site's name. */
+@media (min-width: 760px) and (max-width: 859px) {
+    .site-header:has(.push-btn:not([hidden])) .site-nav .nav { gap: 18px; }
+    .site-header:has(.push-btn:not([hidden])) .header-actions { gap: 8px; }
+}
+
+/* Not a <dialog>: it leaves the page usable, and the page's own popups open above it. */
+.push-card {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 30;
+    width: 384px;
+    max-width: calc(100vw - 32px);
+    padding: 24px 24px 22px;
+    border: 1px solid var(--card-line);
+    border-radius: 16px;
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 24px 80px rgba(21, 23, 28, 0.25);
+    animation: push-card-in 0.3s ease-out;
+}
+
+/* On dark, the card colour is the page's own cards' and the shadow barely shows, so it's lifted a shade. */
+[data-theme="dark"] .push-card { border-color: var(--card-line-hover); background: var(--night-2); }
+[data-theme="dark"] .push-card .btn-light { background: var(--night-2); }
+[data-theme="dark"] .push-card-close:hover { background: var(--card-line); }
+
+@keyframes push-card-in { from { opacity: 0; transform: translateY(16px); } }
+
+.push-card-close { position: absolute; top: 12px; right: 12px; border: 0; }
+.push-card-close:hover { background: var(--line-soft); }
+
+.push-card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--sand) 45%, var(--mix-base));
+    color: var(--ink);
+}
+
+.push-card-icon svg { width: 22px; height: 22px; }
+.push-card-icon svg:last-child,
+.push-card.is-on .push-card-icon svg:first-child { display: none; }
+.push-card.is-on .push-card-icon svg:last-child { display: block; }
+
+.push-card-title {
+    margin-top: 14px;
+    font-size: 22px;
+    line-height: 1.2;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+}
+
+.push-card-text {
+    margin-top: 6px;
+    font-family: var(--font-text);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--body);
+}
+
+.push-card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.push-card-actions .btn { flex: 1 1 auto; padding-block: 11px; }
+
+.push-note {
+    margin-top: 12px;
+    font-family: var(--font-text);
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.push-note:empty { display: none; }
+[data-push] button:disabled { opacity: 0.6; cursor: progress; }
+
+/* The card sits where the corner's Subscribe button does. */
+html:has(.push-card:not([hidden])) .member-button { opacity: 0; visibility: hidden; }
+
+@media (max-width: 759px) {
+    /* A fourth icon would cut off the site's name, so phones get the menu's row. */
+    .push-btn { display: none; }
+
+    .nav-push {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 12px 0;
+        border: 0;
+        border-bottom: 1px solid var(--line-soft);
+        background: none;
+        color: var(--ink);
+        font-family: var(--font-display);
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .nav-push svg { width: 18px; height: 18px; }
+    .nav-push svg:nth-child(2),
+    .nav-push.is-on svg:first-child { display: none; }
+    .nav-push.is-on svg:nth-child(2) { display: block; }
+
+    .push-card { right: 12px; bottom: 12px; left: 12px; width: auto; max-width: none; padding: 20px 20px 18px; }
+    .push-card-title { font-size: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .push-card { animation: none; } }
+@media print { .push-card { display: none; } }
+
 /* ---------- Announcement bar ---------- */
 
 /* Ghost's bar, set under Settings → Announcement bar. Its script unsets every style inside the bar,

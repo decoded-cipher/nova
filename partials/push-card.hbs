@@ -1,0 +1,25 @@
+{{!-- The notifications popup. main.js opens it a moment after a reader arrives, again a week after "Not now",
+     and whenever the header's bell is clicked. The browser's own permission prompt comes only after "Turn on". --}}
+<section class="push-card" id="push-card" aria-label="Notifications" data-push data-push-card hidden>
+    <button class="icon-btn push-card-close" type="button" aria-label="Close" data-push-close>{{> icons/close}}</button>
+    <span class="push-card-icon">{{> icons/bell}}{{> icons/bell-on}}</span>
+    <div data-push-when="off">
+        <h2 class="push-card-title">Never miss a new post</h2>
+        <p class="push-card-text">Get a notification from your browser each time a new post goes up on {{@site.title}}. You can turn it off any time.</p>
+        <div class="push-card-actions">
+            <button class="btn btn-dark" type="button" data-push-on>Turn on notifications</button>
+            <button class="btn btn-light" type="button" data-push-close>Not now</button>
+        </div>
+    </div>
+    <div data-push-when="on" hidden>
+        <h2 class="push-card-title">Notifications are on</h2>
+        <p class="push-card-text">You'll get one each time a new post goes up on {{@site.title}}.</p>
+        <div class="push-card-actions">
+            <button class="btn btn-light" type="button" data-push-off>Turn off</button>
+        </div>
+    </div>
+    <div data-push-when="blocked" hidden>
+        <h2 class="push-card-title">Notifications are blocked</h2>
+    </div>
+    <p class="push-note" role="status" data-push-note></p>
+</section>

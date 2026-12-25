@@ -35,6 +35,11 @@
         "type": "text",
         "default": "Subscribe for free to comment on posts and talk with their authors.",
         "description": "The line under that heading."
+      },
+      "push_url": {
+        "type": "text",
+        "default": "",
+        "description": "Where the blog's push service answers, such as /push. Empty turns notifications off."
       }
     }
   }

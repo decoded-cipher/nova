@@ -8,6 +8,9 @@
     // From {{asset}} in default.hbs, so prism.js carries its own ?v= and a rebuilt copy isn't served from cache.
     var PRISM_URL = document.currentScript.getAttribute('data-prism');
     var PORTAL_CSS = document.currentScript.getAttribute('data-portal-css');
+    // Set only when the push_url setting is.
+    var PUSH_URL = document.currentScript.getAttribute('data-push-url');
+    var PUSH_SW = document.currentScript.getAttribute('data-push-sw');
     // Some older posts load their own Prism in code injection. This stops it colouring code by itself; Nova's does it.
     window.Prism = window.Prism || {};
     window.Prism.manual = true;
@@ -1383,6 +1386,230 @@
         update();
     }
 
+    // Notifications for new posts: a popup offers them, and the header's bell and the Subscribe popup turn them on and off.
+    // The blog's extras service keeps the subscriptions and sends them; sw.js shows them. Its scope is its own folder,
+    // so it controls no pages, and only readers who turn notifications on load it.
+    function push() {
+        var card = document.querySelector('[data-push-card]');
+        if (!card || !PUSH_URL || !PUSH_SW) return;
+        // iPhones and iPads have web push only in sites opened from the Home Screen, which Nova doesn't support yet.
+        if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return;
+        var blocks = document.querySelectorAll('[data-push]');
+        // The header's bell, and on phones, where the header has no room for it, a row in the menu.
+        var toggles = document.querySelectorAll('[data-push-toggle]');
+        var opener = null;
+        var BLOCKED = 'Your browser blocks notifications from this site. You can allow them in its site settings.';
+        var FAILED = 'Notifications couldn’t be turned on. Please try again later.';
+        var BRAVE = 'Brave turns these off by default. Turn on “Use Google services for push messaging” in Settings → Privacy and security, then try again.';
+        var WEEK = 7 * 24 * 60 * 60 * 1000;
+        var api = new URL(PUSH_URL, location.href).href.replace(/\/+$/, '');
+        var worker = new URL(PUSH_SW, location.href);
+        // A worker file can't read the setting, so it gets the address here.
+        worker.searchParams.set('push', api);
+        var scope = new URL('.', worker).href;
+        var state = 'off';
+        var closing;
+
+        // A note goes only under the block that was clicked. With notifications blocked there's nothing to offer,
+        // so the bell and the Subscribe popup's offer go, and only a block explaining why stays.
+        function show(next, note, clicked) {
+            state = next;
+            blocks.forEach(function (block) {
+                block.querySelectorAll('[data-push-when]').forEach(function (part) {
+                    part.hidden = part.getAttribute('data-push-when') !== next;
+                });
+                block.classList.toggle('is-on', next === 'on');
+                block.querySelector('[data-push-note]').textContent = block === clicked && note || '';
+                block.querySelectorAll('button').forEach(function (button) { button.disabled = false; });
+                if (block !== card) block.hidden = next === 'blocked' && block !== clicked;
+            });
+            toggles.forEach(function (toggle) {
+                toggle.hidden = next === 'blocked';
+                toggle.classList.toggle('is-on', next === 'on');
+                toggle.setAttribute('aria-label', next === 'on' ? 'Notifications: on' : 'Notifications');
+            });
+        }
+
+        function expanded(open) {
+            toggles.forEach(function (toggle) { toggle.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+        }
+
+        // Close buttons stay usable: a browser can leave its permission prompt unanswered.
+        function busy() {
+            clearTimeout(closing);
+            blocks.forEach(function (block) {
+                block.querySelectorAll('[data-push-on], [data-push-off]').forEach(function (button) { button.disabled = true; });
+                block.querySelector('[data-push-note]').textContent = '';
+            });
+        }
+
+        // Times kept in the browser: nova-push-sent, when extras last got the subscription, and nova-push-asked,
+        // when the popup was last turned down.
+        function stored(name, time) {
+            try {
+                if (time === undefined) return Number(localStorage.getItem(name)) || 0;
+                if (time) localStorage.setItem(name, String(time));
+                else localStorage.removeItem(name);
+            } catch (e) {}
+            return 0;
+        }
+
+        function open(from) {
+            clearTimeout(closing);
+            card.hidden = false;
+            expanded(true);
+            opener = from || null;
+            if (from) (card.querySelector('[data-push-when]:not([hidden]) button') || card.querySelector('[data-push-close]')).focus();
+        }
+
+        // Turned down, it doesn't open by itself again for a week.
+        function close(declined) {
+            clearTimeout(closing);
+            if (card.hidden) return;
+            var refocus = card.contains(document.activeElement);
+            card.hidden = true;
+            if (declined && state === 'off') stored('nova-push-asked', Date.now());
+            expanded(false);
+            // Back to the bell that opened it, unless that was the menu's row and the menu has closed.
+            if (refocus && opener && opener.offsetParent) opener.focus({ preventScroll: true });
+        }
+
+        function send(path, body) {
+            return fetch(api + path, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            }).then(function (res) {
+                if (!res.ok) throw new Error(path + ' answered ' + res.status);
+            });
+        }
+
+        function details(sub, welcome) {
+            var json = sub.toJSON();
+            return { endpoint: json.endpoint, keys: json.keys, welcome: welcome };
+        }
+
+        function register() {
+            return navigator.serviceWorker.register(worker.href, { scope: scope });
+        }
+
+        // A worker registered a moment ago is still installing, and the browser won't subscribe until it is active.
+        function activated(reg) {
+            var installing = reg.installing || reg.waiting;
+            if (reg.active || !installing) return Promise.resolve(reg);
+            return new Promise(function (resolve, reject) {
+                installing.addEventListener('statechange', function () {
+                    if (installing.state === 'activated') resolve(reg);
+                    if (installing.state === 'redundant') reject(new Error('the worker failed to install'));
+                });
+            });
+        }
+
+        function key(b64) {
+            var raw = atob(b64.trim().replace(/-/g, '+').replace(/_/g, '/'));
+            return Uint8Array.from(raw, function (c) { return c.charCodeAt(0); });
+        }
+
+        function current() {
+            return navigator.serviceWorker.getRegistration(scope).then(function (reg) {
+                return reg ? reg.pushManager.getSubscription() : null;
+            });
+        }
+
+        function turnOn(block) {
+            busy();
+            // Asked first, while the click still counts: browsers only ask in answer to one.
+            Notification.requestPermission().then(function (permission) {
+                if (permission === 'denied') return show('blocked', BLOCKED, block);
+                if (permission !== 'granted') {
+                    // The browser's prompt was closed unanswered.
+                    stored('nova-push-asked', Date.now());
+                    return show('off');
+                }
+                return Promise.all([
+                    register().then(activated),
+                    fetch(api + '/key').then(function (res) {
+                        if (!res.ok) throw new Error('/key answered ' + res.status);
+                        return res.text();
+                    })
+                ]).then(function (found) {
+                    return found[0].pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key(found[1]) });
+                }).then(function (sub) {
+                    // Unsubscribed again if extras didn't keep it, or the bell would say on with nothing to send to.
+                    return send('/subscribe', details(sub, true)).catch(function (err) {
+                        return sub.unsubscribe().then(function () { throw err; });
+                    });
+                }).then(function () {
+                    stored('nova-push-sent', Date.now());
+                    show('on');
+                    if (!card.hidden) closing = setTimeout(close, 6000);
+                });
+            }).catch(function (err) {
+                show('off', navigator.brave && /push service/i.test(err && err.message) ? BRAVE : FAILED, block);
+            });
+        }
+
+        function turnOff(block) {
+            busy();
+            current().then(function (sub) {
+                if (!sub) return;
+                var endpoint = sub.endpoint;
+                return sub.unsubscribe().then(function () {
+                    // If this is lost, extras drops the subscription anyway when its next send is refused.
+                    send('/unsubscribe', { endpoint: endpoint }).catch(function () {});
+                });
+            }).then(function () {
+                stored('nova-push-sent', 0);
+                // Or the popup would offer them again on the next page.
+                stored('nova-push-asked', Date.now());
+                show('off');
+                if (block === card) close();
+            }, function () {
+                show('on', 'Notifications couldn’t be turned off. Please try again.', block);
+            });
+        }
+
+        blocks.forEach(function (block) {
+            block.querySelector('[data-push-on]').addEventListener('click', function () { turnOn(block); });
+            block.querySelector('[data-push-off]').addEventListener('click', function () { turnOff(block); });
+        });
+        card.querySelectorAll('[data-push-close]').forEach(function (button) {
+            button.addEventListener('click', function () { close(true); });
+        });
+        // On the document: when the card opens by itself it doesn't take focus. A popup above it gets Escape first.
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !card.hidden && !document.querySelector('dialog[open]')) close(true);
+        });
+        toggles.forEach(function (toggle) {
+            toggle.addEventListener('click', function () {
+                if (!card.hidden) return close(true);
+                var menu = document.querySelector('[data-header].is-open [data-menu-toggle]');
+                if (menu) menu.click();
+                open(toggle);
+            });
+        });
+
+        if (Notification.permission === 'denied') return show('blocked');
+        current().then(function (sub) {
+            if (sub) {
+                show('on');
+                // Once a week: picks up a newer sw.js, and puts the subscription back if extras ever lost it.
+                if (Date.now() - stored('nova-push-sent') < WEEK) return;
+                register();
+                send('/subscribe', details(sub, false)).then(function () { stored('nova-push-sent', Date.now()); }, function () {});
+                return;
+            }
+            show('off');
+            if (Date.now() - stored('nova-push-asked') < WEEK) return;
+            setTimeout(function () {
+                // Not over a popup the reader has opened, such as Subscribe or search.
+                if (state === 'off' && card.hidden && !document.querySelector('dialog[open]')) open();
+            }, 2000);
+        }, function () {
+            show('off');
+        });
+    }
+
     fillInitials(document);
     markCards(document);
     markPost();
@@ -1407,4 +1634,5 @@
     portalStyle();
     memberButton();
     backToTop();
+    push();
 })();
