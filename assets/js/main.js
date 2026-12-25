@@ -1,3 +1,4 @@
+/* Theme: Nova by Inovus Labs, licensed CC BY 4.0: https://github.com/decoded-cipher/nova */
 (function () {
     'use strict';
 
