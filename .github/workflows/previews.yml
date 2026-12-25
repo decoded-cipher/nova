@@ -1,0 +1,60 @@
+# Builds the demo from master and the Inovus preview from develop, and publishes both to GitHub Pages.
+# Runs on every push to this branch. To rebuild with new commits on master or develop, re-run the latest run
+# from the Actions tab.
+name: Previews
+
+on:
+  push:
+    branches: [preview-builds]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check out master
+        uses: actions/checkout@v7
+        with:
+          ref: master
+          path: master
+
+      - name: Check out develop
+        uses: actions/checkout@v7
+        with:
+          ref: develop
+          path: develop
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Build both previews
+        run: ./build.sh "${{ steps.pages.outputs.base_url }}"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
