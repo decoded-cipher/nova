@@ -72,7 +72,7 @@
             {{/if}}
 
             {{#if @custom.more_posts}}
-            {{!-- By date across the whole blog: "More in …" below already lists this post's neighbours in its topic. --}}
+            {{!-- By date across the whole blog: "More in …" below already lists this post's neighbours in its tag. --}}
             <nav class="post-nav" aria-label="Previous and next posts">
                 {{#prev_post}}
                 <a class="post-nav-item post-nav-prev" href="{{url}}">
@@ -118,7 +118,7 @@
 
 {{#if @custom.more_posts}}
 {{#if post.primary_tag}}
-    {{!-- The posts just before and after this one in its topic, so each post shows a different set.
+    {{!-- The posts just before and after this one in its tag, so each post shows a different set.
          Newer first, then older, then the next newer ones to fill in at either end; CSS shows the first 4.
          The gets stay siblings in the post's context: a filter's {{…}} only resolves against the current context. --}}
     <section class="wrap related" data-related-topic>

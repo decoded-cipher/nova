@@ -1,8 +1,8 @@
 // Copies the live blog's public content into the local Ghost from compose.yaml and activates Nova.
 // Usage: node dev/seed.mjs   (run again any time to replace the local content with a fresh copy)
 //
-// Only public data is read, through the Content API: posts, pages, tags, writers' public profiles
-// and site settings. Writers get placeholder emails. Code injection is not copied, so local page
+// Only public data is read, through the Content API: posts, pages, tags, authors' public profiles
+// and site settings. Authors get placeholder emails. Code injection is not copied, so local page
 // views never reach the live site's analytics.
 
 import { existsSync } from 'node:fs';
@@ -55,7 +55,7 @@ const [settings, tags, authors, posts, pages] = await Promise.all([
     contentAll('posts', { include: 'tags,authors', formats: 'html' }),
     contentAll('pages', { include: 'tags,authors', formats: 'html' })
 ]);
-console.log(`  ${posts.length} posts, ${pages.length} pages, ${tags.length} tags, ${authors.length} writers`);
+console.log(`  ${posts.length} posts, ${pages.length} pages, ${tags.length} tags, ${authors.length} authors`);
 
 // ---------- 2. Build a Ghost import file ----------
 
