@@ -108,7 +108,7 @@ On a site that uses Nova, or a theme made from it, Inovus Labs asks for the cred
 Theme: <a href="https://github.com/decoded-cipher/nova">Nova</a> by Inovus Labs, CC BY 4.0
 ```
 
-In copies of the code, keep `LICENSE` and the credit lines at the top of `default.hbs`, `assets/css/screen.css` and `assets/js/main.js`, and say what you changed.
+In copies of the code, keep `LICENSE`, `NOTICE` and the credit lines at the top of `default.hbs`, `assets/css/screen.css` and `assets/js/main.js`, and say what you changed.
 
 Some parts come from other projects and keep their own licences, in the `.txt` files beside them:
 
