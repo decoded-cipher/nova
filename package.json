@@ -36,10 +36,17 @@
         "default": "Subscribe for free to comment on posts and talk with their authors.",
         "description": "The line under that heading."
       },
+      "notifications": {
+        "type": "select",
+        "options": ["Off", "Bell only", "Popup and bell"],
+        "default": "Off",
+        "description": "Browser notifications for new posts, from a push service such as the blog's extras."
+      },
       "push_url": {
         "type": "text",
         "default": "",
-        "description": "Where the blog's push service answers, such as /push. Empty turns notifications off."
+        "description": "Where the push service answers, such as /push.",
+        "visibility": "notifications:-Off"
       }
     }
   }

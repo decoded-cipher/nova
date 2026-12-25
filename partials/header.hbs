@@ -9,7 +9,7 @@
         </a>
         <nav class="site-nav" id="site-nav" aria-label="Main">
             {{navigation}}
-            {{#if @custom.push_url}}<button class="nav-push" type="button" aria-controls="push-card" aria-expanded="false" data-push-toggle hidden>{{> icons/bell}}{{> icons/bell-on}}<span>Notifications</span></button>{{/if}}
+            {{#match @custom.notifications "!=" "Off"}}{{#if @custom.push_url}}<button class="nav-push" type="button" aria-controls="push-card" aria-expanded="false" data-push-toggle hidden>{{> icons/bell}}{{> icons/bell-on}}<span>Notifications</span></button>{{/if}}{{/match}}
             {{#if @site.members_enabled}}
             <div class="nav-members">
                 {{#if @member}}
@@ -26,7 +26,7 @@
         <div class="header-actions">
             <button class="icon-btn search-btn" type="button" data-ghost-search aria-label="Search">{{> icons/search}}</button>
             <button class="icon-btn theme-btn" type="button" aria-label="Dark theme" aria-pressed="false" data-theme-toggle>{{> icons/moon}}{{> icons/sun}}</button>
-            {{#if @custom.push_url}}<button class="icon-btn push-btn" type="button" aria-label="Notifications" aria-controls="push-card" aria-expanded="false" data-push-toggle hidden>{{> icons/bell}}{{> icons/bell-on}}</button>{{/if}}
+            {{#match @custom.notifications "!=" "Off"}}{{#if @custom.push_url}}<button class="icon-btn push-btn" type="button" aria-label="Notifications" aria-controls="push-card" aria-expanded="false" data-push-toggle hidden>{{> icons/bell}}{{> icons/bell-on}}</button>{{/if}}{{/match}}
             {{#if @site.members_enabled}}
                 {{#if @member}}
                     <a class="header-link" href="#/portal/account" data-portal="account">Account</a>

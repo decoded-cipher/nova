@@ -8,9 +8,10 @@
     // From {{asset}} in default.hbs, so prism.js carries its own ?v= and a rebuilt copy isn't served from cache.
     var PRISM_URL = document.currentScript.getAttribute('data-prism');
     var PORTAL_CSS = document.currentScript.getAttribute('data-portal-css');
-    // Set only when the push_url setting is.
+    // Set only when the Notifications setting is on and Push url is filled in; the popup only with "Popup and bell".
     var PUSH_URL = document.currentScript.getAttribute('data-push-url');
     var PUSH_SW = document.currentScript.getAttribute('data-push-sw');
+    var PUSH_POPUP = document.currentScript.hasAttribute('data-push-popup');
     // Some older posts load their own Prism in code injection. This stops it colouring code by itself; Nova's does it.
     window.Prism = window.Prism || {};
     window.Prism.manual = true;
@@ -1600,7 +1601,7 @@
                 return;
             }
             show('off');
-            if (Date.now() - stored('nova-push-asked') < WEEK) return;
+            if (!PUSH_POPUP || Date.now() - stored('nova-push-asked') < WEEK) return;
             setTimeout(function () {
                 // Not over a popup the reader has opened, such as Subscribe or search.
                 if (state === 'off' && card.hidden && !document.querySelector('dialog[open]')) open();

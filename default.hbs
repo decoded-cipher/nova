@@ -63,11 +63,11 @@
         {{> footer}}
     </div>
     {{> member-button}}
-    {{#if @custom.push_url}}{{> push-card}}{{/if}}
+    {{#match @custom.notifications "!=" "Off"}}{{#if @custom.push_url}}{{> push-card}}{{/if}}{{/match}}
     {{> members-modal}}
     {{> search-modal}}
     {{!-- Not deferred: it has to run before the deferred Portal and search scripts to take over their links. --}}
-    <script src="{{asset "js/main.js"}}" data-prism="{{asset "js/prism.js"}}" data-portal-css="{{asset "css/portal.css"}}"{{#if @custom.push_url}} data-push-url="{{@custom.push_url}}" data-push-sw="{{asset "js/sw.js"}}"{{/if}}></script>
+    <script src="{{asset "js/main.js"}}" data-prism="{{asset "js/prism.js"}}" data-portal-css="{{asset "css/portal.css"}}"{{#match @custom.notifications "!=" "Off"}}{{#if @custom.push_url}} data-push-url="{{@custom.push_url}}" data-push-sw="{{asset "js/sw.js"}}"{{#match @custom.notifications "Popup and bell"}} data-push-popup{{/match}}{{/if}}{{/match}}></script>
     {{ghost_foot}}
 </body>
 </html>
