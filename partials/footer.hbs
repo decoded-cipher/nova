@@ -34,7 +34,9 @@
     </div>
     <div class="wrap">
         <div class="footer-bottom">
-            <p><span class="footer-copy">&copy; {{date format="YYYY"}} <a href="https://inovuslabs.org/" rel="noopener" target="_blank">Inovus Labs</a></span><span class="footer-dot" aria-hidden="true">&middot;</span>Posts belong to their authors.</p>
+            {{!-- From the Copyright, Copyright link and Footer note settings. --}}
+            {{#*inline "owner"}}{{#if @custom.copyright}}{{@custom.copyright}}{{else}}{{@site.title}}{{/if}}{{/inline}}
+            <p><span class="footer-copy">&copy; {{date format="YYYY"}} {{#if @custom.copyright_link}}<a href="{{@custom.copyright_link}}" rel="noopener" target="_blank">{{> owner}}</a>{{else}}{{> owner}}{{/if}}</span>{{#if @custom.footer_note}}<span class="footer-dot" aria-hidden="true">&middot;</span>{{@custom.footer_note}}{{/if}}</p>
             {{!-- main.js scrolls up smoothly; without it, #top still reaches the start of the page. --}}
             <a class="footer-top" href="#top">Back to top{{> icons/arrow-up}}</a>
         </div>

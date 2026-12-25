@@ -25,6 +25,13 @@ const SETTINGS_TO_COPY = [
     'og_description', 'twitter_image', 'twitter_title', 'twitter_description',
     'portal_button', 'portal_button_style', 'portal_button_signup_text'
 ];
+// Inovus Blogs' values for Nova's settings in Design & branding → Customize, which the Content API doesn't share.
+// Settings not named here keep their current values.
+const THEME_SETTINGS = {
+    copyright: 'Inovus Labs',
+    copyright_link: 'https://inovuslabs.org/',
+    footer_note: 'Posts belong to their authors.'
+};
 const USER_FIELDS = [
     'name', 'slug', 'profile_image', 'cover_image', 'bio', 'website', 'location', 'facebook', 'twitter',
     'linkedin', 'instagram', 'bluesky', 'threads', 'mastodon', 'tiktok', 'youtube', 'meta_title', 'meta_description'
@@ -139,6 +146,20 @@ const theme = (await adminApi('PUT', 'themes/nova/activate/')).themes[0];
 console.log(`Activated theme "${theme.name}"`);
 report('error', theme.errors);
 report('warning', theme.warnings);
+
+// Ghost may list a freshly activated theme's settings a moment later.
+const wanted = Object.keys(THEME_SETTINGS);
+const listed = (list) => wanted.every((k) => list.some((s) => s.key === k));
+let current = [];
+for (let i = 0; i < 15 && !listed(current); i++) {
+    if (i) await sleep(1000);
+    current = (await adminApi('GET', 'custom_theme_settings/')).custom_theme_settings;
+}
+if (!listed(current)) fail(`Ghost doesn't list Nova's settings ${wanted.join(', ')}.`);
+await adminApi('PUT', 'custom_theme_settings/', {
+    custom_theme_settings: current.map((s) => ({ key: s.key, value: s.key in THEME_SETTINGS ? THEME_SETTINGS[s.key] : s.value }))
+});
+console.log('Set the theme settings');
 console.log(`Open ${LOCAL}`);
 
 // ---------- helpers ----------

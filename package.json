@@ -60,6 +60,21 @@
         "default": "",
         "description": "Where the push service answers, such as /push.",
         "visibility": "notifications:-Off"
+      },
+      "copyright": {
+        "type": "text",
+        "default": "",
+        "description": "The name after the © in the footer. Empty uses the site's title."
+      },
+      "copyright_link": {
+        "type": "text",
+        "default": "",
+        "description": "Where that name links to, such as https://example.org. Empty means no link."
+      },
+      "footer_note": {
+        "type": "text",
+        "default": "",
+        "description": "A short line after the copyright, such as Posts belong to their authors."
       }
     }
   }
