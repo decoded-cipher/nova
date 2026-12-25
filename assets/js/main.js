@@ -1181,7 +1181,9 @@
         var buttons = document.querySelectorAll('[data-theme-toggle]');
         var comments = document.querySelector('script[data-ghost-comments]');
 
-        function systemTheme() { return system.matches ? 'dark' : 'light'; }
+        // What the page shows until the reader picks: the Colour scheme setting, or else the device's.
+        var preset = root.getAttribute('data-theme-default');
+        function defaultTheme() { return preset || (system.matches ? 'dark' : 'light'); }
         function saved() {
             try { return localStorage.getItem('nova-theme'); } catch (e) { return null; }
         }
@@ -1207,7 +1209,7 @@
             button.addEventListener('click', function () {
                 var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
                 try {
-                    if (next === systemTheme()) localStorage.removeItem('nova-theme');
+                    if (next === defaultTheme()) localStorage.removeItem('nova-theme');
                     else localStorage.setItem('nova-theme', next);
                 } catch (e) {}
                 apply(next);
@@ -1215,7 +1217,7 @@
         });
 
         system.addEventListener('change', function () {
-            if (!saved()) apply(systemTheme());
+            if (!saved() && !preset) apply(defaultTheme());
         });
     }
 

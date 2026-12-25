@@ -26,6 +26,12 @@
     },
     "card_assets": true,
     "custom": {
+      "colour_scheme": {
+        "type": "select",
+        "options": ["Reader's device", "Light", "Dark"],
+        "default": "Reader's device",
+        "description": "What first-time visitors see. The sun and moon button still switches."
+      },
       "subscribe_box": {
         "type": "boolean",
         "default": true,
