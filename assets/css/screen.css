@@ -2267,6 +2267,47 @@ html:has(.members-modal[open], .share-modal[open]) { overflow: hidden; }
 /* The card sits where the corner's Subscribe button does. */
 html:has(.push-card:not([hidden])) .member-button { opacity: 0; visibility: hidden; }
 
+/* In the Subscribe popup, under the form. */
+.members-push { margin-top: 16px; text-align: center; }
+
+.members-or {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.members-or::before,
+.members-or::after { content: ''; flex: 1; border-top: 1px solid var(--line-soft); }
+/* After subscribing it's an extra, not an alternative. */
+.members-form.success + .members-push .members-or { display: none; }
+.members-push .btn { width: 100%; padding-block: 12px; }
+
+.members-push-on {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-text);
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.members-push-on button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
 @media (max-width: 759px) {
     /* A fourth icon would cut off the site's name, so phones get the menu's row. */
     .push-btn { display: none; }

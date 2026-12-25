@@ -25,6 +25,14 @@
                 <p class="form-note form-success">Almost there. Check your inbox for an email to confirm your subscription.</p>
                 <p class="form-note form-error" data-members-error>That didn't go through. Please try again.</p>
             </form>
+            {{#if @custom.push_url}}
+            <div class="members-push" data-push hidden>
+                <p class="members-or" aria-hidden="true" data-push-when="off">or</p>
+                <button class="btn btn-light" type="button" data-push-when="off" data-push-on>{{> icons/bell}}Get notified in your browser</button>
+                <p class="members-push-on" data-push-when="on" hidden>{{> icons/bell-on}}Notifications are on<span aria-hidden="true">&middot;</span><button type="button" data-push-off>Turn off</button></p>
+                <p class="push-note" role="status" data-push-note></p>
+            </div>
+            {{/if}}
             <p class="members-switch">Already subscribed? <button type="button" data-members-modal-view="signin">Sign in</button></p>
         </section>
         {{/unless}}
