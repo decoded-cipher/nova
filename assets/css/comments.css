@@ -157,6 +157,8 @@
     color: var(--ink);
 }
 
+#nova [data-testid="pagination-component"] span { font-family: inherit; }
+
 @media (max-width: 600px) {
     #nova [data-testid="title"] { font-size: 21px; }
     #nova [data-testid="cta-box"] { padding: 26px 18px; }
