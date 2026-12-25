@@ -24,9 +24,10 @@
     --tag-default: #A3A59E;
     /* The site's accent colour from Ghost, darkened a little so link text stays readable on white (4.5:1). */
     --link: color-mix(in srgb, var(--ghost-accent-color, #4D90FF) 80%, #000000);
-    /* A font picked under Design > Brand in Ghost Admin replaces these. */
-    --font-display: var(--gh-font-heading, 'Red Hat Display', 'Noto Sans Malayalam', 'Helvetica Neue', Arial, sans-serif);
-    --font-text: var(--gh-font-body, 'Red Hat Text', 'Noto Sans Malayalam', 'Helvetica Neue', Arial, sans-serif);
+    /* --gh-font-* are the fonts picked in Ghost Admin. Noto Sans Malayalam follows them, as they lack Malayalam. */
+    --font-display: var(--gh-font-heading, 'Red Hat Display'), 'Noto Sans Malayalam', 'Helvetica Neue', Arial, sans-serif;
+    --font-ui: var(--gh-font-body, 'Red Hat Display'), 'Noto Sans Malayalam', 'Helvetica Neue', Arial, sans-serif;
+    --font-text: var(--gh-font-body, 'Red Hat Text'), 'Noto Sans Malayalam', 'Helvetica Neue', Arial, sans-serif;
     --font-mono: 'Red Hat Mono', ui-monospace, Menlo, Consolas, monospace;
     --font-ml: 'Noto Sans Malayalam', 'Red Hat Display', sans-serif;
     --gutter: 48px;
@@ -110,7 +111,7 @@ html body.nova {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: var(--font-display);
+    font-family: var(--font-ui);
     font-size: 16px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
@@ -124,6 +125,11 @@ a { color: inherit; text-decoration: none; }
 a:hover { color: var(--muted); }
 button { font: inherit; color: inherit; }
 h1, h2, h3, h4, h5, h6, p, figure { margin: 0; }
+
+h1, h2, h3, h4,
+.brand-name, .post-nav-title, .writer-box-name, .writer-card-latest-title, .topic-latest-title, .share-preview-title {
+    font-family: var(--font-display);
+}
 
 :focus-visible {
     outline: 2px solid var(--ink);
@@ -188,7 +194,7 @@ h1, h2, h3, h4, h5, h6, p, figure { margin: 0; }
     padding: 9px 16px;
     border: 1px solid transparent;
     border-radius: 6px;
-    font-family: var(--font-display);
+    font-family: var(--font-ui);
     font-size: 15px;
     font-weight: 600;
     line-height: 1.2;
@@ -1400,7 +1406,7 @@ html:not([data-theme]) .theme-btn { display: none; }
 .gh-content .kg-header-card.kg-v2 .kg-header-card-button,
 .gh-content .kg-signup-card .kg-signup-card-button {
     border-radius: 6px;
-    font-family: var(--font-display);
+    font-family: var(--font-ui);
     font-weight: 600;
     letter-spacing: 0;
 }
@@ -1414,7 +1420,7 @@ html:not([data-theme]) .theme-btn { display: none; }
 .gh-content .kg-cta-card { border-radius: 12px; }
 .gh-content .kg-cta-bg-white { box-shadow: inset 0 0 0 1px var(--card-line); }
 .gh-content .kg-cta-text { font-size: 16px; line-height: 1.6; }
-.gh-content .kg-cta-sponsor-label { font-family: var(--font-display); letter-spacing: 0.06em; }
+.gh-content .kg-cta-sponsor-label { font-family: var(--font-ui); letter-spacing: 0.06em; }
 .gh-content .kg-cta-image-container img { border-radius: 8px; }
 :root[data-theme="dark"] .gh-content a.kg-cta-button[style*="background-color: #000000"] {
     background-color: var(--ink) !important;
@@ -1876,7 +1882,7 @@ html:not([data-theme]) .theme-btn { display: none; }
     border-radius: 999px;
     background: var(--card);
     color: var(--muted);
-    font-family: var(--font-display);
+    font-family: var(--font-ui);
     font-size: 15px;
     line-height: 1.2;
     text-align: left;
@@ -1937,7 +1943,7 @@ html:not([data-theme]) .theme-btn { display: none; }
     border-radius: 0 8px 8px 0;
     background: var(--rose);
     color: var(--on-pastel);
-    font-family: var(--font-display);
+    font-family: var(--font-ui);
     font-size: 15px;
     font-weight: 700;
     cursor: pointer;
@@ -2158,7 +2164,7 @@ html:has(.members-modal[open], .share-modal[open]) { overflow: hidden; }
     border-radius: 999px;
     background: var(--ink);
     color: var(--bg);
-    font-family: var(--font-display);
+    font-family: var(--font-ui);
     font-size: 15px;
     font-weight: 700;
     box-shadow: 0 10px 30px rgba(21, 23, 28, 0.2);
@@ -2326,7 +2332,7 @@ html:has(.push-card:not([hidden])) .member-button { opacity: 0; visibility: hidd
         border-bottom: 1px solid var(--line-soft);
         background: none;
         color: var(--ink);
-        font-family: var(--font-display);
+        font-family: var(--font-ui);
         font-size: 18px;
         font-weight: 600;
         cursor: pointer;

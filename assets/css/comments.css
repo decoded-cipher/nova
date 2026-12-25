@@ -46,7 +46,7 @@
     border-radius: 6px;
     background: var(--ink) !important;
     color: var(--bg);
-    font-family: var(--font-display);
+    font-family: var(--font-ui);
     font-size: 15px;
     font-weight: 600;
     line-height: 1.2;
@@ -56,7 +56,7 @@
 
 #nova [data-testid="signin-button"] {
     color: var(--ink) !important;
-    font-family: var(--font-display);
+    font-family: var(--font-ui);
     font-size: 15px;
     font-weight: 600;
     text-decoration: underline;
@@ -79,12 +79,12 @@
 
 #nova .gh-comment-content p.is-editor-empty:first-child::before { color: #8E9098 !important; }
 
-#nova [data-testid="member-name"] { font-family: var(--font-display); font-weight: 700; color: var(--ink); }
+#nova [data-testid="member-name"] { font-family: var(--font-ui); font-weight: 700; color: var(--ink); }
 #nova [data-testid="expertise-button"] { color: var(--muted); }
 
 #nova [data-testid="submit-form-button"] {
     border-radius: 6px;
-    font-family: var(--font-display);
+    font-family: var(--font-ui);
     font-size: 15px;
     font-weight: 600;
 }
@@ -97,7 +97,7 @@
 #nova span:has(> [data-testid="comments-sorting-form"]) { font-size: 14px; font-weight: 500; color: var(--muted); }
 
 #nova [data-testid="comments-sorting-form"] > button {
-    font-family: var(--font-display);
+    font-family: var(--font-ui);
     font-size: 14px;
     font-weight: 600;
     color: var(--ink);
@@ -116,7 +116,7 @@
 
 /* A comment */
 #nova [data-testid="comment-component"] h4 {
-    font-family: var(--font-display);
+    font-family: var(--font-ui);
     font-size: 15px;
     font-weight: 700;
     color: var(--ink);
@@ -147,11 +147,11 @@
 #nova [data-testid="replies-line"],
 #nova [data-testid="animated-comment"] [aria-hidden="true"] { border-color: var(--line); }
 
-#nova [data-testid="avatar"] p { font-family: var(--font-display); }
+#nova [data-testid="avatar"] p { font-family: var(--font-ui); }
 
 /* "Load more", "Show more replies" and similar */
 #nova :is([data-testid="pagination-component"], [data-testid="reply-pagination-button"], [data-testid="continue-thread-button"], [data-testid="see-full-discussion"], [data-testid="back-to-parent"]) {
-    font-family: var(--font-display);
+    font-family: var(--font-ui);
     font-weight: 600;
     color: var(--ink);
 }

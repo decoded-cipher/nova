@@ -1221,14 +1221,22 @@
         });
     }
 
+    // Fonts picked in Ghost Admin need Ghost's Bunny Fonts stylesheet in the frame too.
+    function addFonts(doc) {
+        var own = document.getElementById('nova-fonts');
+        if (own) doc.head.appendChild(own.cloneNode(true));
+        document.querySelectorAll('link[rel="stylesheet"][href^="https://fonts.bunny.net/"]').forEach(function (link) {
+            doc.head.appendChild(link.cloneNode(true));
+        });
+    }
+
     // Ghost's comments draw in a frame with their own stylesheet. Add comments.css there, with the page's colour
     // and font tokens, so they match Nova and follow light and dark.
     function commentsStyle() {
         var section = document.querySelector('.post-comments[data-comments-css]');
         if (!section) return;
         var tokens = ['--bg', '--card', '--card-line', '--line', '--line-soft', '--ink', '--text', '--body', '--muted',
-            '--link', '--shadow', '--btn-dark-hover', '--font-display', '--font-text'];
-        var fonts = document.getElementById('nova-fonts');
+            '--link', '--shadow', '--btn-dark-hover', '--font-display', '--font-ui', '--font-text'];
         var frame = null;
 
         function syncTokens() {
@@ -1244,7 +1252,7 @@
         function dress() {
             var doc = frame.contentDocument;
             if (!doc || !doc.head || doc.getElementById('nova-comments-css')) return;
-            if (fonts) doc.head.appendChild(fonts.cloneNode(true));
+            addFonts(doc);
             var sheet = doc.createElement('link');
             sheet.id = 'nova-comments-css';
             sheet.rel = 'stylesheet';
@@ -1271,8 +1279,7 @@
     function portalStyle() {
         if (!PORTAL_CSS) return;
         var tokens = ['--bg', '--card', '--card-line', '--line', '--line-soft', '--ink', '--text', '--body', '--muted',
-            '--link', '--error', '--backdrop', '--btn-dark-hover', '--font-display', '--font-text', '--font-mono'];
-        var fonts = document.getElementById('nova-fonts');
+            '--link', '--error', '--backdrop', '--btn-dark-hover', '--font-display', '--font-ui', '--font-text', '--font-mono'];
         var frames = [];
         // Fetched ahead and written in as a <style>: a <link> loads after Portal's first paint, which flashes its own look.
         var cssText = null;
@@ -1294,7 +1301,7 @@
         function dress(frame) {
             var doc = frame.contentDocument;
             if (!doc || !doc.head || doc.getElementById('nova-portal-css')) return;
-            if (fonts) doc.head.appendChild(fonts.cloneNode(true));
+            addFonts(doc);
             var sheet = doc.createElement(cssText === null ? 'link' : 'style');
             sheet.id = 'nova-portal-css';
             if (cssText === null) {

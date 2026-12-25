@@ -85,7 +85,7 @@
 
 #nova .gh-portal-input-label {
     margin-bottom: 6px;
-    font-family: var(--font-display);
+    font-family: var(--font-ui);
     font-size: 14px;
     font-weight: 600;
     letter-spacing: 0;
@@ -126,7 +126,7 @@
     border-radius: 6px;
     background: var(--card);
     color: var(--ink);
-    font-family: var(--font-display);
+    font-family: var(--font-ui);
     font-size: 15px;
     font-weight: 600;
     letter-spacing: 0;
@@ -212,7 +212,7 @@
 }
 
 #nova .gh-portal-notification p { font-size: 14px; line-height: 1.45; color: var(--body); }
-#nova .gh-portal-notification p strong { font-family: var(--font-display); font-weight: 700; color: var(--ink); }
+#nova .gh-portal-notification p strong { font-family: var(--font-ui); font-weight: 700; color: var(--ink); }
 #nova .gh-portal-notification-closeicon { color: var(--muted); }
 
 /* ---------- Phones ---------- */
