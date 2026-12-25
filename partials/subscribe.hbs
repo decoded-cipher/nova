@@ -1,4 +1,5 @@
-{{!-- Hidden when sign-up is by invitation only: there is nothing to subscribe to. --}}
+{{!-- Turned off with the Subscribe box setting, and hidden when sign-up is by invitation only: there is nothing to subscribe to. --}}
+{{#if @custom.subscribe_box}}
 {{#if @site.members_enabled}}
 {{#unless @member}}
 {{#unless @site.members_invite_only}}
@@ -25,4 +26,5 @@
 </section>
 {{/unless}}
 {{/unless}}
+{{/if}}
 {{/if}}

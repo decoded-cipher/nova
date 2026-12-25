@@ -26,15 +26,22 @@
     },
     "card_assets": true,
     "custom": {
+      "subscribe_box": {
+        "type": "boolean",
+        "default": true,
+        "description": "The box at the bottom of pages that asks readers to subscribe."
+      },
       "subscribe_heading": {
         "type": "text",
         "default": "Join the conversation",
-        "description": "The heading of the subscribe box at the bottom of pages."
+        "description": "The heading of the subscribe box.",
+        "visibility": "subscribe_box:true"
       },
       "subscribe_text": {
         "type": "text",
         "default": "Subscribe for free to comment on posts and talk with their authors.",
-        "description": "The line under that heading."
+        "description": "The line under that heading.",
+        "visibility": "subscribe_box:true"
       },
       "notifications": {
         "type": "select",
