@@ -29,7 +29,6 @@
     --font-ui: var(--gh-font-body, 'Red Hat Display'), 'Noto Sans Malayalam', 'Helvetica Neue', Arial, sans-serif;
     --font-text: var(--gh-font-body, 'Red Hat Text'), 'Noto Sans Malayalam', 'Helvetica Neue', Arial, sans-serif;
     --font-mono: 'Red Hat Mono', ui-monospace, Menlo, Consolas, monospace;
-    --font-ml: 'Noto Sans Malayalam', 'Red Hat Display', sans-serif;
     --gutter: 48px;
     --max: 1296px;
     /* Topic tints, highlights and notes are mixed with this: white here, the card colour in dark mode. */
@@ -233,7 +232,6 @@ h1, h2, h3, h4,
     background: var(--card);
 }
 
-.pill-ml { font-family: var(--font-ml); }
 
 .dot {
     width: 10px;
@@ -1117,7 +1115,7 @@ html:not([data-theme]) .theme-btn { display: none; }
     font-weight: 800;
 }
 
-.post-nav-title:lang(ml) { font-family: var(--font-ml); font-size: 14px; line-height: 1.5; }
+.post-nav-title:lang(ml) { font-size: 14px; line-height: 1.5; }
 
 @media (max-width: 759px) {
     .post-nav { grid-template-columns: 1fr; }
@@ -1737,8 +1735,6 @@ html:not([data-theme]) .theme-btn { display: none; }
     font-weight: 700;
     line-height: 1.25;
 }
-
-.writer-card-latest-title:lang(ml) { font-family: var(--font-ml); }
 
 .writer-card-latest-date {
     font-family: var(--font-text);
@@ -2841,7 +2837,6 @@ html:has(.search-modal[open]) { overflow: hidden; }
 
 .card-title:lang(ml) {
     min-height: calc(3 * 1.42em);
-    font-family: var(--font-ml);
     font-size: 15px;
     line-height: 1.42;
     letter-spacing: 0;
@@ -2849,13 +2844,11 @@ html:has(.search-modal[open]) { overflow: hidden; }
 
 .card-excerpt:lang(ml) {
     min-height: 3.2em;
-    font-family: var(--font-ml);
     font-size: 13px;
     line-height: 1.6;
 }
 
 .post .post-title:lang(ml) {
-    font-family: var(--font-ml);
     font-size: 30px;
     line-height: 1.4;
     letter-spacing: 0;
@@ -2863,7 +2856,6 @@ html:has(.search-modal[open]) { overflow: hidden; }
 
 .post .post-dek:lang(ml),
 .post.is-ml :is(.gh-content, .gh-content h1, .gh-content h2, .gh-content h3, .gh-content h4) {
-    font-family: var(--font-ml);
     letter-spacing: 0;
 }
 
