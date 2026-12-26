@@ -9,6 +9,7 @@ Nova follows [semantic versioning](https://semver.org): a major version for chan
 - Pressing Enter again while a form sends no longer reloads the page
 - The comment button's spinner is visible in dark mode
 - The phone menu closes on a tap outside it or a scroll
+- On phones, the second and third posts on the home page use full-size cards like the rest
 - English text in Malayalam posts uses Nova's usual fonts, and only Malayalam letters use Noto Sans Malayalam
 
 ## 1.0.0 (2026-12-25)

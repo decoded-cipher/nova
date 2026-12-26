@@ -2698,21 +2698,7 @@ html:has(.search-modal[open]) { overflow: hidden; }
     .card--lead .card-cover { aspect-ratio: 1 / 1; }
     .card--lead .card-meta .label { color: var(--ink); }
 
-    .top-rows { gap: 12px; margin-top: 12px; }
-    .card--side .card-link { display: grid; grid-template-columns: 112px minmax(0, 1fr); border-radius: 12px; }
-    .card--side .card-cover { height: 100%; min-height: 112px; aspect-ratio: auto; }
-    .card--side .cover-panel { padding: 10px 12px; }
-    .card--side .cover-label { font-size: 14px; }
-    .card--side .card-body { gap: 6px; padding: 12px 14px; }
-
-    .card--side .card-title {
-        font-size: 16px;
-        line-height: 1.25;
-        font-weight: 800;
-    }
-
-    .card--side :is(.card-excerpt, .card-mins, .byline-date, .badge) { display: none; }
-    .card--side .byline { font-size: 13px; }
+    .top-rows { gap: 16px; margin-top: 16px; }
 
     .feed-head { padding-top: 40px; }
     .paged .feed-head { padding-top: 28px; }
@@ -2875,7 +2861,6 @@ html:has(.search-modal[open]) { overflow: hidden; }
     .card-title:lang(ml) { min-height: 0; font-size: 17px; line-height: 1.42; }
     .card--lead .card-title:lang(ml) { font-size: 19px; line-height: 1.4; }
     .card-excerpt:lang(ml) { min-height: 0; }
-    .card--side .card-title:lang(ml) { min-height: calc(3 * 1.45em); font-size: 15px; line-height: 1.45; }
     .post .post-title:lang(ml) { font-size: 23px; }
     .post.is-ml .gh-content { font-size: 16px; }
 }
