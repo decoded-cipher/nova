@@ -833,11 +833,25 @@
         var dialog = document.querySelector('[data-members-modal-dialog]');
         if (!dialog || typeof dialog.showModal !== 'function') return;
         var opener = null;
+        var checking = false;
 
         // Signing in asks Ghost for a code too, and Portal opens its own screen for typing it in.
         // That screen can't show above an open <dialog>, so this one steps aside when it appears.
+        // It also makes way for Cloudflare's "are you human" check, which Ghost shows in a frame, and comes back after it.
         var portalWatch = new MutationObserver(function () {
-            if (document.querySelector('#ghost-portal-root iframe[title="portal-popup"]')) dialog.close();
+            if (document.querySelector('#ghost-portal-root iframe[title="portal-popup"]')) {
+                dialog.close();
+                return;
+            }
+            var frame = document.querySelector('body > iframe[src*="/members/api/"]:not([aria-hidden])');
+            if (checking === !!frame) return;
+            checking = !!frame;
+            if (checking) {
+                dialog.close();
+                frame.focus();
+            } else {
+                dialog.showModal();
+            }
         });
 
         function show(view) {
@@ -848,7 +862,7 @@
             dialog.setAttribute('aria-labelledby', 'members-title-' + view);
             if (!dialog.open) {
                 dialog.showModal();
-                portalWatch.observe(document.body, { childList: true, subtree: true });
+                portalWatch.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-hidden'] });
             }
             var input = dialog.querySelector('[data-view="' + view + '"] input');
             if (input) input.focus();
@@ -904,6 +918,7 @@
             if (e.target === dialog) dialog.close();
         });
         dialog.addEventListener('close', function () {
+            if (checking) return;
             portalWatch.disconnect();
             dialog.querySelectorAll('[data-members-form]').forEach(function (form) {
                 if (form.classList.contains('success')) form.reset();
