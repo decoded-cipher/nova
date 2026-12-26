@@ -83,7 +83,7 @@
       "browse_tags": {
         "type": "text",
         "default": "",
-        "description": "Tag slugs, separated by commas, listed apart on the Tags page under More ways to browse."
+        "description": "Tag slugs, separated by commas. The Tags page lists them apart, and the home page row skips them."
       },
       "copyright": {
         "type": "text",

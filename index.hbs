@@ -27,11 +27,15 @@
 
 <nav class="wrap chips" aria-label="Tags">
     <a class="chip chip-on" href="{{@site.url}}" aria-current="page">All</a>
-    {{#get "tags" limit="7" include="count.posts" order="count.posts desc"}}
-        {{#foreach tags}}
-            <a class="chip" href="{{url}}"{{#if accent_color}} style="--tag: {{accent_color}}"{{/if}}><span class="dot"></span>{{name}}</a>
-        {{/foreach}}
+    {{#if @custom.browse_tags}}
+    {{#get "tags" limit="6" filter="visibility:public+slug:-[{{@custom.browse_tags}}]" include="count.posts" order="count.posts desc"}}
+        {{#foreach tags}}{{> tag-chip}}{{/foreach}}
     {{/get}}
+    {{else}}
+    {{#get "tags" limit="6" filter="visibility:public" include="count.posts" order="count.posts desc"}}
+        {{#foreach tags}}{{> tag-chip}}{{/foreach}}
+    {{/get}}
+    {{/if}}
     <a class="chip" href="{{@site.url}}/tags/">More tags</a>
 </nav>
 
