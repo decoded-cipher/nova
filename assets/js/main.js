@@ -93,12 +93,18 @@
     function menu() {
         var header = document.querySelector('[data-header]');
         var button = document.querySelector('[data-menu-toggle]');
-        if (!header || !button) return;
+        var nav = document.getElementById('site-nav');
+        if (!header || !button || !nav) return;
+        var openedAt = 0;
+        var fits = true;
 
         function set(open) {
             header.classList.toggle('is-open', open);
             button.setAttribute('aria-expanded', open ? 'true' : 'false');
             button.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+            if (!open) return;
+            openedAt = window.scrollY;
+            fits = nav.getBoundingClientRect().bottom <= window.innerHeight;
         }
 
         button.addEventListener('click', function () {
@@ -111,6 +117,15 @@
                 button.focus();
             }
         });
+
+        document.addEventListener('pointerdown', function (e) {
+            if (header.classList.contains('is-open') && !nav.contains(e.target) && !button.contains(e.target)) set(false);
+        });
+
+        // A menu taller than the screen stays open, since scrolling is the only way to reach its end.
+        window.addEventListener('scroll', function () {
+            if (header.classList.contains('is-open') && fits && Math.abs(window.scrollY - openedAt) > 10) set(false);
+        }, { passive: true });
     }
 
     function loadMore() {
