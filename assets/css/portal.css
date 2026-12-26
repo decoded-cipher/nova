@@ -49,11 +49,23 @@
     box-shadow: 0 24px 80px rgba(21, 23, 28, 0.25);
 }
 
-/* Wider screens only: on phones Portal's own sizing turns the popup into a full-width sheet. */
-@media (min-width: 481px) {
-    #nova .gh-portal-popup-container { width: 440px; }
-    #nova .gh-portal-popup-container.large-size { width: 100%; max-width: 640px; }
+/* Portal hangs its popups from the top, and fills the screen with them on phones. Auto margins centre them
+   instead, and still let a tall one scroll. */
+#nova .gh-portal-popup-wrapper:not(.full-size, .feedback, .preview) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-block: 16px;
+    background: none;
 }
+
+#nova .gh-portal-popup-container:not(.full-size, .feedback, .preview) {
+    flex-shrink: 0;
+    width: min(440px, calc(100% - 32px)) !important;
+    margin: auto;
+}
+
+#nova .gh-portal-popup-container.large-size:not(.preview) { width: min(640px, calc(100% - 32px)) !important; max-width: none; }
 
 #nova .gh-portal-closeicon-container {
     top: 12px;
@@ -68,13 +80,23 @@
 
 #nova .gh-portal-closeicon-container:hover { background: var(--line-soft); }
 #nova .gh-portal-closeicon-container:focus-visible { outline: 2px solid var(--ink); border-radius: 50%; }
-#nova .gh-portal-closeicon { width: 16px; height: 16px; padding: 0; color: var(--ink) !important; }
+#nova .gh-portal-closeicon { width: 11px; height: 11px; padding: 0; color: var(--ink) !important; }
 /* The icon carries its own 1.2px !important, too faint at this size. */
-#nova .gh-portal-closeicon path { stroke-width: 2.5px !important; }
+#nova .gh-portal-closeicon path { stroke-width: 3.6px !important; }
 
 #nova .gh-portal-main-title { font-size: 26px; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em; }
 #nova .gh-portal-detail-header { margin-bottom: 28px; }
 #nova .gh-portal-detail-header .gh-portal-main-title { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+
+/* Left-aligned, as in Nova's popups. */
+#nova .gh-portal-account-header,
+#nova .gh-portal-inbox-notification,
+#nova .gh-portal-inbox-notification .gh-portal-header { align-items: flex-start; text-align: start; }
+#nova .gh-portal-account-header { margin-bottom: 22px; }
+#nova .gh-portal-icon-envelope { width: 24px; margin: 0 0 14px -2px; }
+#nova .gh-portal-inbox-notification p { text-align: start; overflow-wrap: anywhere; }
+#nova .gh-portal-account-header .gh-portal-avatar { width: 48px; height: 48px; margin: 0 0 14px !important; }
+#nova .gh-portal-account-header .gh-portal-avatar svg { width: 48px; height: 48px; }
 
 #nova .gh-portal-header svg,
 #nova .gh-portal-avatar svg { color: var(--ink) !important; }
@@ -187,9 +209,16 @@
 #nova .gh-portal-for-switch input:checked + .input-toggle-component { background: var(--ink); }
 #nova .gh-portal-for-switch input:checked + .input-toggle-component::before { background: var(--bg); }
 
-#nova .gh-portal-account-footer .gh-portal-btn { height: 40px; }
+#nova .gh-portal-account-footer { gap: 12px; margin-top: 20px; }
+#nova .gh-portal-account-footer :is(.gh-portal-account-footermenu, .gh-portal-account-footermenu li, .gh-portal-account-footerright) { flex: 1 1 auto; margin: 0; }
+#nova .gh-portal-account-footer .gh-portal-btn { width: 100%; height: 42px; }
 
 /* "Not receiving emails?" help, a page of text */
+#nova .gh-longform { padding: 4px 0 0; }
+/* Opened by a link it has no Back, so the title moves up beside the close button. */
+#nova .emailReceivingFAQ:not(:has(.gh-portal-btn-back)) .gh-longform { margin-top: -32px; padding-top: 0; }
+#nova .emailReceivingFAQ:not(:has(.gh-portal-btn-back)) .gh-longform h3 { padding-inline-end: 36px; }
+#nova .emailReceivingFAQ .gh-portal-closeicon-container { right: 12px; }
 #nova .gh-longform h3 { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; }
 #nova .gh-longform h4 { font-size: 16px; font-weight: 800; }
 #nova .gh-longform p { color: var(--body); }
@@ -217,10 +246,18 @@
 
 /* ---------- Phones ---------- */
 
-/* Portal fills the screen on phones, so the panel loses its corners. It also greys the screen behind the
-   account page, which would leave the panel floating; the sheet stays the panel's colour instead. */
 @media (max-width: 480px) {
-    #nova .gh-portal-popup-container { border-radius: 0; }
-    #nova .gh-portal-popup-wrapper.account-home { background: var(--card); }
+    #nova .gh-portal-popup-container:not(.full-size, .feedback) { padding: 28px 20px 24px !important; border-radius: 16px; }
+    #nova .gh-portal-popup-container.full-size { border-radius: 0; }
     #nova .gh-portal-main-title { font-size: 23px; }
+    #nova .gh-portal-detail-header { padding-inline: 48px; }
+
+    /* A chevron alone, so the title stays centred. The word is still there for screen readers. */
+    #nova .gh-portal-btn-back,
+    #nova .gh-portal-btn-back:hover { top: 25px; left: 10px; justify-content: center; width: 36px; height: 36px; padding: 0; font-size: 0; }
+    #nova .gh-portal-btn-back svg { width: 18px; height: 18px; margin: 0; }
+    #nova .emailReceivingFAQ .gh-portal-btn-back { top: 12px; }
+
+    #nova .gh-portal-detail-header .gh-portal-main-title { font-size: 17px; }
+    #nova .gh-portal-notification { left: 12px; right: 12px; width: auto; max-width: none; }
 }
