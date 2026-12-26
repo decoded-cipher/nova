@@ -2982,6 +2982,32 @@ html.lightbox-open { overflow: hidden; }
 .lightbox :focus-visible { outline-color: var(--on-night); }
 .lightbox-close { top: 12px; right: 14px; }
 .lightbox-zoom { top: 12px; right: 62px; }
+/* Fades in late, so a quick load doesn't flash it. */
+.lightbox-loader {
+    display: none;
+    position: absolute;
+    z-index: 1;
+    top: 12px;
+    right: 110px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    animation: lightbox-in 0.2s 0.3s backwards;
+}
+
+.lightbox.is-loading .lightbox-loader { display: block; }
+.lightbox.is-zoomed .lightbox-loader { background: rgba(21, 23, 28, 0.6); }
+
+.lightbox-loader::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: var(--on-night);
+    border-radius: 50%;
+    animation: load-spin 0.8s linear infinite;
+}
+
 .lightbox-prev { top: 50%; left: 14px; transform: translateY(-50%); }
 .lightbox-next { top: 50%; right: 14px; transform: translateY(-50%); }
 .lightbox.is-single :is(.lightbox-prev, .lightbox-next) { display: none; }

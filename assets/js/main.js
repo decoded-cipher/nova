@@ -286,6 +286,7 @@
         box.setAttribute('aria-label', 'Image viewer');
         box.innerHTML =
             '<span class="lightbox-count" aria-live="polite"></span>' +
+            '<span class="lightbox-loader" role="img" aria-label="Loading the full-size image"></span>' +
             '<button class="lightbox-zoom" type="button"></button>' +
             '<button class="lightbox-close" type="button" aria-label="Close (Esc)">' + icon('<path d="M6 6l12 12"/><path d="M18 6L6 18"/>') + '</button>' +
             '<button class="lightbox-prev" type="button" aria-label="Previous image">' + icon('<path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/>') + '</button>' +
@@ -303,6 +304,8 @@
         var set = [];
         var index = 0;
         var opener = null;
+        // The full-size image on its way, if any.
+        var loading = null;
         var scale = 1;
         var tx = 0;
         var ty = 0;
@@ -363,9 +366,33 @@
             return best;
         }
 
+        // An image host can send a smaller copy than was uploaded, and the width Ghost saved gives that away.
+        // Cloudflare, which does this for a site that asks, also serves the full size, without the photo's location data.
+        // From any other host the request fails and the page's copy stays.
+        function loadFull(img) {
+            var url = new URL(largest(img), location.href);
+            if (img.naturalWidth >= Number(img.getAttribute('width')) || url.pathname.indexOf('/cdn-cgi/') === 0) return;
+            var full = loading = new Image();
+            box.classList.add('is-loading');
+            full.src = url.origin + '/cdn-cgi/image/format=auto,quality=90,metadata=none' + url.pathname + url.search;
+            full.decode().then(function () {
+                if (box.hidden || set[index] !== img || full.naturalWidth <= photo.naturalWidth) return;
+                photo.src = full.src;
+                return photo.decode().then(function () { setZoom(scale, tx, ty); });
+            }).catch(function () {}).then(function () {
+                if (loading === full) stopLoading();
+            });
+        }
+
+        function stopLoading() {
+            loading = null;
+            box.classList.remove('is-loading');
+        }
+
         function show(i) {
             index = (i + set.length) % set.length;
             setZoom(1, 0, 0);
+            stopLoading();
             var img = set[index];
             var diagram = img.matches('.diagram');
             view = diagram ? plate : photo;
@@ -385,6 +412,7 @@
             var figure = img.closest('figure');
             var text = figure && figure.querySelector('figcaption');
             photo.src = largest(img);
+            loadFull(img);
             photo.alt = img.alt || '';
             caption.textContent = text ? text.textContent.trim() : '';
             caption.hidden = !caption.textContent;
@@ -407,6 +435,7 @@
 
         function close() {
             box.hidden = true;
+            stopLoading();
             photo.removeAttribute('src');
             plate.replaceChildren();
             document.documentElement.classList.remove('lightbox-open');
