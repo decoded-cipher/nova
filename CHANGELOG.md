@@ -13,6 +13,7 @@ Nova follows [semantic versioning](https://semver.org): a major version for chan
 - The notice after signing in fits the screen on phones
 - On phones, popups close with a tap outside them and no longer show a close button
 - On phones, the second and third posts on the home page use full-size cards like the rest
+- Mermaid diagrams open full screen like images, and fit the screen on phones
 - English text in Malayalam posts uses Nova's usual fonts, and only Malayalam letters use Noto Sans Malayalam
 
 ## 1.0.0 (2026-12-25)

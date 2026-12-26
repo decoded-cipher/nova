@@ -1224,15 +1224,12 @@ html:not([data-theme]) .theme-btn { display: none; }
 .gh-content .token.italic { font-style: italic; }
 
 /* Mermaid diagrams, drawn by main.js where the writer put the code. */
-.gh-content .diagram {
-    overflow-x: auto;
-    text-align: center;
-}
+.gh-content .diagram { text-align: center; }
 
 .gh-content .diagram svg { max-width: 100%; height: auto; }
 
 /* Mermaid's labels use the class .label too; Nova's small-caps label style is kept off them. */
-.gh-content .diagram .label { color: inherit; font: inherit; letter-spacing: normal; text-transform: none; }
+:is(.gh-content .diagram, .lightbox-diagram) .label { color: inherit; font: inherit; letter-spacing: normal; text-transform: none; }
 
 .gh-content .diagram.is-loading {
     min-height: 160px;
@@ -1246,6 +1243,9 @@ html:not([data-theme]) .theme-btn { display: none; }
     border-radius: 12px;
     background: #FFFFFF;
 }
+
+.gh-content .diagram:has(> svg) { position: relative; cursor: zoom-in; }
+.gh-content .diagram:has(> .diagram-open:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* Added by main.js: a bar with the language and a Copy button above each code block. */
 .gh-content .code-block {
@@ -2908,7 +2908,7 @@ html.lightbox-open { overflow: hidden; }
     margin: 0;
 }
 
-.lightbox-figure img {
+.lightbox-figure :is(img, .lightbox-diagram) {
     width: auto;
     max-width: 100%;
     max-height: calc(100vh - 160px);
@@ -2918,11 +2918,26 @@ html.lightbox-open { overflow: hidden; }
 }
 
 .lightbox.is-zoomed,
-.lightbox.is-zoomed .lightbox-figure img { cursor: grab; }
+.lightbox.is-zoomed .lightbox-figure :is(img, .lightbox-diagram) { cursor: grab; }
 .lightbox.is-zoomed.is-dragging,
-.lightbox.is-zoomed.is-dragging .lightbox-figure img { cursor: grabbing; }
-.lightbox.is-dragging .lightbox-figure img { transition: none; }
+.lightbox.is-zoomed.is-dragging .lightbox-figure :is(img, .lightbox-diagram) { cursor: grabbing; }
+.lightbox.is-dragging .lightbox-figure :is(img, .lightbox-diagram) { transition: none; }
 .lightbox.is-zoomed .lightbox-figure figcaption { visibility: hidden; }
+
+/* Up to half as large again as it was drawn, if that fits; main.js gives it the size and shape. */
+.lightbox-figure .lightbox-diagram {
+    flex-shrink: 0;
+    width: min(var(--width) * 1.5px, 100vw - 160px, (100vh - 48px) * var(--ratio));
+    max-height: none;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--ink);
+    user-select: none;
+}
+
+.lightbox-diagram.is-light { background: #FFFFFF; }
+.lightbox-diagram svg { display: block; width: 100%; max-width: none !important; height: auto; }
 
 .lightbox-figure figcaption {
     max-width: 720px;
@@ -2973,7 +2988,8 @@ html.lightbox-open { overflow: hidden; }
 
 @media (max-width: 759px) {
     .lightbox { padding: 64px 0 72px; }
-    .lightbox-figure img { max-height: calc(100vh - 200px); }
+    .lightbox-figure :is(img, .lightbox-diagram) { max-height: calc(100vh - 200px); }
+    .lightbox-figure .lightbox-diagram { width: min(var(--width) * 1.5px, 100vw - 24px, (100vh - 200px) * var(--ratio)); }
     .lightbox-figure figcaption { padding-inline: 16px; }
     .lightbox-prev, .lightbox-next { top: auto; bottom: 14px; transform: none; }
     .lightbox-prev { left: calc(50% - 56px); }
