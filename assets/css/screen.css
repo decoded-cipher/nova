@@ -1956,7 +1956,6 @@ html:not([data-theme]) .theme-btn { display: none; }
 
 .subscribe-row button:hover { background: #FFA79E; }
 .subscribe-row button:focus-visible { outline-color: var(--rose); }
-.subscribe-form.loading button { opacity: 0.7; }
 
 .form-note {
     display: none;
@@ -1967,6 +1966,21 @@ html:not([data-theme]) .theme-btn { display: none; }
 
 [data-members-form].success .form-success,
 [data-members-form].error .form-error { display: block; }
+
+/* Ghost's members script adds "loading" until the email is sent, which can take a few seconds. */
+.send-busy { display: none; align-items: center; justify-content: center; gap: 8px; }
+.send-busy::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: load-spin 0.8s linear infinite;
+}
+[data-members-form].loading [type="submit"] { pointer-events: none; }
+[data-members-form].loading .send-label { display: none; }
+[data-members-form].loading .send-busy { display: inline-flex; }
 
 /* ---------- Sign in and subscribe popup ---------- */
 
@@ -2034,7 +2048,6 @@ html:has(.members-modal[open], .share-modal[open]) { overflow: hidden; }
 .members-field input::placeholder { color: #8E9098; }
 .members-field input:focus-visible { border-color: var(--ink); outline: 1px solid var(--ink); outline-offset: 0; }
 .members-fields .btn { width: 100%; margin-top: 4px; padding-block: 12px; }
-.members-form.loading .btn { opacity: 0.6; pointer-events: none; }
 .members-form.success .members-fields { display: none; }
 
 .members-modal .form-note {
