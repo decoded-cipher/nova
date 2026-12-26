@@ -8,6 +8,7 @@ Nova follows [semantic versioning](https://semver.org): a major version for chan
 - The sign-in and subscribe forms show a "Sending…" spinner while the email is sent
 - Pressing Enter again while a form sends no longer reloads the page
 - The comment button's spinner is visible in dark mode
+- The phone menu closes on a tap outside it or a scroll
 - English text in Malayalam posts uses Nova's usual fonts, and only Malayalam letters use Noto Sans Malayalam
 
 ## 1.0.0 (2026-12-25)
