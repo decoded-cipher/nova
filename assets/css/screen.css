@@ -2815,11 +2815,23 @@ html:has(.search-modal[open]) { overflow: hidden; }
     .subscribe-row button { padding: 14px; border-radius: 8px; }
 
     .site-footer { margin-top: 48px; }
-    .footer-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; padding-block: 36px 28px; }
+    .footer-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; padding-block: 32px 24px; }
     .footer-about { grid-column: 1 / -1; }
-    .footer-bottom { flex-direction: column; align-items: flex-start; padding-block: 18px 28px; }
+    .footer-about p { margin-top: 10px; }
+    .footer-col .nav { margin-top: 10px; }
+
+    /* The accounts are a row of icons; their names stay for screen readers. */
+    .footer-follow { grid-column: 1 / -1; }
+    .footer-follow :is(.label, span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .footer-follow .nav { flex-flow: row wrap; justify-content: center; margin-top: 0; }
+    .footer-follow .nav a { position: relative; justify-content: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--card); }
+    .footer-follow .nav svg { width: 18px; height: 18px; }
+
+    .footer-bottom { flex-wrap: nowrap; padding-block: 16px 24px; }
+    .footer-top { flex: none; }
     .footer-dot { display: none; }
     .footer-copy { display: block; margin-bottom: 2px; }
+}
 }
 
 /* ---------- Malayalam: smaller and looser, so boxes keep the English height ----------
