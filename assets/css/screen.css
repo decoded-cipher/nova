@@ -2832,7 +2832,6 @@ html:has(.search-modal[open]) { overflow: hidden; }
     .footer-dot { display: none; }
     .footer-copy { display: block; margin-bottom: 2px; }
 }
-}
 
 /* ---------- Malayalam: smaller and looser, so boxes keep the English height ----------
    Titles, excerpts and deks follow their own lang (set by main.js when the text is in Malayalam script),
