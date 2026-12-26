@@ -261,3 +261,9 @@
     #nova .gh-portal-detail-header .gh-portal-main-title { font-size: 17px; }
     #nova .gh-portal-notification { left: 12px; right: 12px; width: auto; max-width: none; }
 }
+
+/* On touch phones a tap outside closes a popup, so the close button is left to screen readers. The email help
+   page keeps it: it fills the screen, with no outside to tap. */
+@media (max-width: 480px) and (pointer: coarse) {
+    #nova .gh-portal-popup-container:not(.full-size, .large-size) .gh-portal-closeicon-container { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}

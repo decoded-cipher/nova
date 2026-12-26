@@ -11,6 +11,7 @@ Nova follows [semantic versioning](https://semver.org): a major version for chan
 - The phone menu closes on a tap outside it or a scroll
 - Ghost's account, email settings and sign-in code screens match Nova's own popups, and no longer fill the screen on phones
 - The notice after signing in fits the screen on phones
+- On phones, popups close with a tap outside them and no longer show a close button
 - On phones, the second and third posts on the home page use full-size cards like the rest
 - English text in Malayalam posts uses Nova's usual fonts, and only Malayalam letters use Noto Sans Malayalam
 
