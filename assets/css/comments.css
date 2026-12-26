@@ -93,6 +93,7 @@
 #nova [data-testid="submit-form-button"]:not(:disabled) { background: var(--ink); color: var(--bg); }
 #nova [data-testid="submit-form-button"]:not(:disabled):hover { background: var(--btn-dark-hover); filter: none; }
 #nova [data-testid="submit-form-button"]:disabled { background: var(--line-soft); color: var(--muted); }
+#nova [data-testid="button-spinner"] { fill: var(--bg); }
 
 /* Sorting */
 #nova span:has(> [data-testid="comments-sorting-form"]) { font-size: 14px; font-weight: 500; color: var(--muted); }
