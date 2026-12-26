@@ -1224,15 +1224,12 @@ html:not([data-theme]) .theme-btn { display: none; }
 .gh-content .token.italic { font-style: italic; }
 
 /* Mermaid diagrams, drawn by main.js where the writer put the code. */
-.gh-content .diagram {
-    overflow-x: auto;
-    text-align: center;
-}
+.gh-content .diagram { text-align: center; }
 
 .gh-content .diagram svg { max-width: 100%; height: auto; }
 
 /* Mermaid's labels use the class .label too; Nova's small-caps label style is kept off them. */
-.gh-content .diagram .label { color: inherit; font: inherit; letter-spacing: normal; text-transform: none; }
+:is(.gh-content .diagram, .lightbox-diagram) .label { color: inherit; font: inherit; letter-spacing: normal; text-transform: none; }
 
 .gh-content .diagram.is-loading {
     min-height: 160px;
@@ -1246,6 +1243,9 @@ html:not([data-theme]) .theme-btn { display: none; }
     border-radius: 12px;
     background: #FFFFFF;
 }
+
+.gh-content .diagram:has(> svg) { position: relative; cursor: zoom-in; }
+.gh-content .diagram:has(> .diagram-open:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* Added by main.js: a bar with the language and a Copy button above each code block. */
 .gh-content .code-block {
@@ -2089,6 +2089,11 @@ html:has(.members-modal[open], .share-modal[open]) { overflow: hidden; }
     .members-view h2 { font-size: 23px; }
 }
 
+/* On touch phones a tap outside closes these popups, so the close button is left to screen readers. */
+@media (max-width: 759px) and (pointer: coarse) {
+    .members-close { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
 /* ---------- Share popup ---------- */
 
 .share-panel { position: relative; padding: 24px 28px 28px; }
@@ -2698,21 +2703,7 @@ html:has(.search-modal[open]) { overflow: hidden; }
     .card--lead .card-cover { aspect-ratio: 1 / 1; }
     .card--lead .card-meta .label { color: var(--ink); }
 
-    .top-rows { gap: 12px; margin-top: 12px; }
-    .card--side .card-link { display: grid; grid-template-columns: 112px minmax(0, 1fr); border-radius: 12px; }
-    .card--side .card-cover { height: 100%; min-height: 112px; aspect-ratio: auto; }
-    .card--side .cover-panel { padding: 10px 12px; }
-    .card--side .cover-label { font-size: 14px; }
-    .card--side .card-body { gap: 6px; padding: 12px 14px; }
-
-    .card--side .card-title {
-        font-size: 16px;
-        line-height: 1.25;
-        font-weight: 800;
-    }
-
-    .card--side :is(.card-excerpt, .card-mins, .byline-date, .badge) { display: none; }
-    .card--side .byline { font-size: 13px; }
+    .top-rows { gap: 16px; margin-top: 16px; }
 
     .feed-head { padding-top: 40px; }
     .paged .feed-head { padding-top: 28px; }
@@ -2824,9 +2815,20 @@ html:has(.search-modal[open]) { overflow: hidden; }
     .subscribe-row button { padding: 14px; border-radius: 8px; }
 
     .site-footer { margin-top: 48px; }
-    .footer-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; padding-block: 36px 28px; }
+    .footer-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; padding-block: 32px 24px; }
     .footer-about { grid-column: 1 / -1; }
-    .footer-bottom { flex-direction: column; align-items: flex-start; padding-block: 18px 28px; }
+    .footer-about p { margin-top: 10px; }
+    .footer-col .nav { margin-top: 10px; }
+
+    /* The accounts are a row of icons; their names stay for screen readers. */
+    .footer-follow { grid-column: 1 / -1; }
+    .footer-follow :is(.label, span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .footer-follow .nav { flex-flow: row wrap; justify-content: center; margin-top: 0; }
+    .footer-follow .nav a { position: relative; justify-content: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--card); }
+    .footer-follow .nav svg { width: 18px; height: 18px; }
+
+    .footer-bottom { flex-wrap: nowrap; padding-block: 16px 24px; }
+    .footer-top { flex: none; }
     .footer-dot { display: none; }
     .footer-copy { display: block; margin-bottom: 2px; }
 }
@@ -2875,7 +2877,6 @@ html:has(.search-modal[open]) { overflow: hidden; }
     .card-title:lang(ml) { min-height: 0; font-size: 17px; line-height: 1.42; }
     .card--lead .card-title:lang(ml) { font-size: 19px; line-height: 1.4; }
     .card-excerpt:lang(ml) { min-height: 0; }
-    .card--side .card-title:lang(ml) { min-height: calc(3 * 1.45em); font-size: 15px; line-height: 1.45; }
     .post .post-title:lang(ml) { font-size: 23px; }
     .post.is-ml .gh-content { font-size: 16px; }
 }
@@ -2918,7 +2919,7 @@ html.lightbox-open { overflow: hidden; }
     margin: 0;
 }
 
-.lightbox-figure img {
+.lightbox-figure :is(img, .lightbox-diagram) {
     width: auto;
     max-width: 100%;
     max-height: calc(100vh - 160px);
@@ -2928,11 +2929,26 @@ html.lightbox-open { overflow: hidden; }
 }
 
 .lightbox.is-zoomed,
-.lightbox.is-zoomed .lightbox-figure img { cursor: grab; }
+.lightbox.is-zoomed .lightbox-figure :is(img, .lightbox-diagram) { cursor: grab; }
 .lightbox.is-zoomed.is-dragging,
-.lightbox.is-zoomed.is-dragging .lightbox-figure img { cursor: grabbing; }
-.lightbox.is-dragging .lightbox-figure img { transition: none; }
+.lightbox.is-zoomed.is-dragging .lightbox-figure :is(img, .lightbox-diagram) { cursor: grabbing; }
+.lightbox.is-dragging .lightbox-figure :is(img, .lightbox-diagram) { transition: none; }
 .lightbox.is-zoomed .lightbox-figure figcaption { visibility: hidden; }
+
+/* Up to half as large again as it was drawn, if that fits; main.js gives it the size and shape. */
+.lightbox-figure .lightbox-diagram {
+    flex-shrink: 0;
+    width: min(var(--width) * 1.5px, 100vw - 160px, (100vh - 48px) * var(--ratio));
+    max-height: none;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--ink);
+    user-select: none;
+}
+
+.lightbox-diagram.is-light { background: #FFFFFF; }
+.lightbox-diagram svg { display: block; width: 100%; max-width: none !important; height: auto; }
 
 .lightbox-figure figcaption {
     max-width: 720px;
@@ -2977,13 +2993,40 @@ html.lightbox-open { overflow: hidden; }
 .lightbox :focus-visible { outline-color: var(--on-night); }
 .lightbox-close { top: 12px; right: 14px; }
 .lightbox-zoom { top: 12px; right: 62px; }
+/* Fades in late, so a quick load doesn't flash it. */
+.lightbox-loader {
+    display: none;
+    position: absolute;
+    z-index: 1;
+    top: 12px;
+    right: 110px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    animation: lightbox-in 0.2s 0.3s backwards;
+}
+
+.lightbox.is-loading .lightbox-loader { display: block; }
+.lightbox.is-zoomed .lightbox-loader { background: rgba(21, 23, 28, 0.6); }
+
+.lightbox-loader::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: var(--on-night);
+    border-radius: 50%;
+    animation: load-spin 0.8s linear infinite;
+}
+
 .lightbox-prev { top: 50%; left: 14px; transform: translateY(-50%); }
 .lightbox-next { top: 50%; right: 14px; transform: translateY(-50%); }
 .lightbox.is-single :is(.lightbox-prev, .lightbox-next) { display: none; }
 
 @media (max-width: 759px) {
     .lightbox { padding: 64px 0 72px; }
-    .lightbox-figure img { max-height: calc(100vh - 200px); }
+    .lightbox-figure :is(img, .lightbox-diagram) { max-height: calc(100vh - 200px); }
+    .lightbox-figure .lightbox-diagram { width: min(var(--width) * 1.5px, 100vw - 24px, (100vh - 200px) * var(--ratio)); }
     .lightbox-figure figcaption { padding-inline: 16px; }
     .lightbox-prev, .lightbox-next { top: auto; bottom: 14px; transform: none; }
     .lightbox-prev { left: calc(50% - 56px); }

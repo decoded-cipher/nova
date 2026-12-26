@@ -267,12 +267,13 @@
         });
     }
 
-    // A post image opens full screen. Gallery images page through their own gallery; linked images keep their link.
+    // A post image opens full screen, and so does a diagram.
+    // Gallery images page through their own gallery; linked images keep their link.
     function lightbox() {
         var content = document.querySelector('.gh-content');
         if (!content) return;
         var images = content.querySelectorAll('.kg-image-card > img.kg-image, .kg-gallery-image > img');
-        if (!images.length) return;
+        if (!images.length && !content.querySelector('.diagram')) return;
 
         var icon = function (paths) {
             return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
@@ -285,29 +286,35 @@
         box.setAttribute('aria-label', 'Image viewer');
         box.innerHTML =
             '<span class="lightbox-count" aria-live="polite"></span>' +
+            '<span class="lightbox-loader" role="img" aria-label="Loading the full-size image"></span>' +
             '<button class="lightbox-zoom" type="button"></button>' +
             '<button class="lightbox-close" type="button" aria-label="Close (Esc)">' + icon('<path d="M6 6l12 12"/><path d="M18 6L6 18"/>') + '</button>' +
             '<button class="lightbox-prev" type="button" aria-label="Previous image">' + icon('<path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/>') + '</button>' +
             '<button class="lightbox-next" type="button" aria-label="Next image">' + icon('<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>') + '</button>' +
-            '<figure class="lightbox-figure"><img alt=""><figcaption></figcaption></figure>';
+            '<figure class="lightbox-figure"><img alt=""><div class="lightbox-diagram"></div><figcaption></figcaption></figure>';
         document.body.appendChild(box);
 
-        var view = box.querySelector('.lightbox-figure img');
+        var photo = box.querySelector('.lightbox-figure img');
+        var plate = box.querySelector('.lightbox-diagram');
+        // Whichever of the two is showing.
+        var view = photo;
         var caption = box.querySelector('figcaption');
         var count = box.querySelector('.lightbox-count');
         var zoomButton = box.querySelector('.lightbox-zoom');
         var set = [];
         var index = 0;
         var opener = null;
+        // The full-size image on its way, if any.
+        var loading = null;
         var scale = 1;
         var tx = 0;
         var ty = 0;
-        view.draggable = false;
+        photo.draggable = false;
 
         // Zoom is a transform on the image, so layout (offset*) still gives its unzoomed box.
         function levels() {
-            var fit = view.offsetWidth ? view.naturalWidth / view.offsetWidth : 0;
-            return { toggle: Math.min(Math.max(fit, 2), 3), max: Math.max(fit, 4) };
+            var fit = view.offsetWidth ? (view === plate ? drawnWidth(plate) : photo.naturalWidth) / view.offsetWidth : 0;
+            return { fit: fit, toggle: Math.min(Math.max(fit, 2), 3), max: Math.max(fit, 4) };
         }
 
         function baseCentre() {
@@ -359,14 +366,54 @@
             return best;
         }
 
+        // An image host can send a smaller copy than was uploaded, and the width Ghost saved gives that away.
+        // Cloudflare, which does this for a site that asks, also serves the full size, without the photo's location data.
+        // From any other host the request fails and the page's copy stays.
+        function loadFull(img) {
+            var url = new URL(largest(img), location.href);
+            if (img.naturalWidth >= Number(img.getAttribute('width')) || url.pathname.indexOf('/cdn-cgi/') === 0) return;
+            var full = loading = new Image();
+            box.classList.add('is-loading');
+            full.src = url.origin + '/cdn-cgi/image/format=auto,quality=90,metadata=none' + url.pathname + url.search;
+            full.decode().then(function () {
+                if (box.hidden || set[index] !== img || full.naturalWidth <= photo.naturalWidth) return;
+                photo.src = full.src;
+                return photo.decode().then(function () { setZoom(scale, tx, ty); });
+            }).catch(function () {}).then(function () {
+                if (loading === full) stopLoading();
+            });
+        }
+
+        function stopLoading() {
+            loading = null;
+            box.classList.remove('is-loading');
+        }
+
         function show(i) {
             index = (i + set.length) % set.length;
             setZoom(1, 0, 0);
+            stopLoading();
             var img = set[index];
+            var diagram = img.matches('.diagram');
+            view = diagram ? plate : photo;
+            photo.hidden = diagram;
+            plate.hidden = !diagram;
+            if (diagram) {
+                // A copy of the drawing itself: as an image it would lose the theme's fonts.
+                var svg = img.querySelector('svg').cloneNode(true);
+                plate.replaceChildren(svg);
+                plate.classList.toggle('is-light', img.classList.contains('is-light'));
+                plate.style.setProperty('--width', svg.viewBox.baseVal.width);
+                plate.style.setProperty('--ratio', svg.viewBox.baseVal.width / svg.viewBox.baseVal.height);
+                caption.hidden = true;
+                count.textContent = '';
+                return;
+            }
             var figure = img.closest('figure');
             var text = figure && figure.querySelector('figcaption');
-            view.src = largest(img);
-            view.alt = img.alt || '';
+            photo.src = largest(img);
+            loadFull(img);
+            photo.alt = img.alt || '';
             caption.textContent = text ? text.textContent.trim() : '';
             caption.hidden = !caption.textContent;
             count.textContent = set.length > 1 ? (index + 1) + ' / ' + set.length : '';
@@ -375,17 +422,22 @@
         function open(img) {
             var gallery = img.closest('.kg-gallery-card');
             set = gallery ? Array.prototype.slice.call(gallery.querySelectorAll('.kg-gallery-image > img')) : [img];
+            box.setAttribute('aria-label', img.matches('.diagram') ? 'Diagram viewer' : 'Image viewer');
             box.classList.toggle('is-single', set.length < 2);
             opener = img;
             show(set.indexOf(img));
             box.hidden = false;
             document.documentElement.classList.add('lightbox-open');
             box.querySelector('.lightbox-close').focus();
+            // Fitted to a phone it would be no bigger than on the page, so it opens at its full size, from the top.
+            if (view === plate && drawnWidth(plate) > box.clientWidth) setZoom(levels().fit, 0, plate.offsetHeight * levels().fit);
         }
 
         function close() {
             box.hidden = true;
-            view.removeAttribute('src');
+            stopLoading();
+            photo.removeAttribute('src');
+            plate.replaceChildren();
             document.documentElement.classList.remove('lightbox-open');
             if (opener) opener.focus({ preventScroll: true });
         }
@@ -403,6 +455,13 @@
                     open(img);
                 }
             });
+        });
+
+        content.addEventListener('click', function (e) {
+            var diagram = e.target.closest('.diagram');
+            if (!diagram || !diagram.querySelector('svg') || e.target.closest('a')) return;
+            open(diagram);
+            opener = diagram.querySelector('.diagram-open');
         });
 
         box.querySelector('.lightbox-close').addEventListener('click', close);
@@ -449,7 +508,7 @@
             dragged = false;
             pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
             if (pointers.size === 1) {
-                drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, moved: false, onImage: e.target === view };
+                drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, moved: false, onImage: view.contains(e.target) };
             } else if (pointers.size === 2) {
                 var p = points();
                 pinch = { dist: p.dist, scale: scale, mid: p.mid };
@@ -658,6 +717,11 @@
         dark: ['#34507A', '#1F5E55', '#6E5420', '#74374A', '#4D3F75', '#3C5A2F', '#7A4626', '#464B54', '#235A70', '#643A63', '#5A5A26', '#5E4A36']
     };
 
+    function drawnWidth(box) {
+        var svg = box.querySelector('svg');
+        return svg && svg.viewBox && svg.viewBox.baseVal ? svg.viewBox.baseVal.width : 0;
+    }
+
     function diagrams() {
         var items = [];
         document.querySelectorAll('.gh-content pre > code').forEach(function (code) {
@@ -734,11 +798,11 @@
                         return mermaid.render(id, item.text, item.box).then(function (out) {
                             item.box.innerHTML = out.svg;
                             item.box.className = 'diagram' + (light && dark ? ' is-light' : '');
-                            // A wide diagram keeps a readable size on a phone and scrolls sideways instead.
-                            var svg = item.box.querySelector('svg');
-                            var width = svg && svg.viewBox && svg.viewBox.baseVal ? svg.viewBox.baseVal.width : 0;
-                            if (width) svg.style.minWidth = Math.min(width, 560) + 'px';
-                            item.box.scrollLeft = (item.box.scrollWidth - item.box.clientWidth) / 2;
+                            var button = document.createElement('button');
+                            button.type = 'button';
+                            button.className = 'diagram-open sr-only';
+                            button.textContent = 'Open diagram';
+                            item.box.appendChild(button);
                         }).catch(function () {
                             var stray = document.getElementById('d' + id);
                             if (stray) stray.remove();
@@ -1662,10 +1726,10 @@
     loadMore();
     copyLinks();
     nativeShare();
-    lightbox();
     videoEmbeds();
     videoCards();
     diagrams();
+    lightbox();
     codeBlocks();
     highlightCode();
     membersForms();

@@ -9,6 +9,13 @@ Nova follows [semantic versioning](https://semver.org): a major version for chan
 - Pressing Enter again while a form sends no longer reloads the page
 - The comment button's spinner is visible in dark mode
 - The phone menu closes on a tap outside it or a scroll
+- Ghost's account, email settings and sign-in code screens match Nova's own popups, and no longer fill the screen on phones
+- The notice after signing in fits the screen on phones
+- On phones, popups close with a tap outside them and no longer show a close button
+- On phones, the second and third posts on the home page use full-size cards like the rest
+- Full-screen images load at the size they were uploaded, even if the page shows a smaller copy, with a spinner while they do
+- Mermaid diagrams open full screen like images, and fit the screen on phones
+- On phones, the footer is shorter, with the social accounts as a row of icons
 - English text in Malayalam posts uses Nova's usual fonts, and only Malayalam letters use Noto Sans Malayalam
 
 ## 1.0.0 (2026-12-25)
