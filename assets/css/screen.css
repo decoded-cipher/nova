@@ -29,7 +29,6 @@
     --font-ui: var(--gh-font-body, 'Red Hat Display'), 'Noto Sans Malayalam', 'Helvetica Neue', Arial, sans-serif;
     --font-text: var(--gh-font-body, 'Red Hat Text'), 'Noto Sans Malayalam', 'Helvetica Neue', Arial, sans-serif;
     --font-mono: 'Red Hat Mono', ui-monospace, Menlo, Consolas, monospace;
-    --font-ml: 'Noto Sans Malayalam', 'Red Hat Display', sans-serif;
     --gutter: 48px;
     --max: 1296px;
     /* Topic tints, highlights and notes are mixed with this: white here, the card colour in dark mode. */
@@ -233,7 +232,6 @@ h1, h2, h3, h4,
     background: var(--card);
 }
 
-.pill-ml { font-family: var(--font-ml); }
 
 .dot {
     width: 10px;
@@ -350,6 +348,8 @@ h1, h2, h3, h4,
 [data-theme="dark"] .theme-btn .icon-moon { display: none; }
 [data-theme="dark"] .theme-btn .icon-sun { display: block; }
 html:not([data-theme]) .theme-btn { display: none; }
+.account-btn { position: relative; overflow: hidden; }
+.account-btn img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .menu-btn { display: none; }
 .menu-open, .menu-close { display: inline-flex; }
 .menu-close { display: none; }
@@ -366,7 +366,7 @@ html:not([data-theme]) .theme-btn { display: none; }
     .brand .logo-mark { width: 20px; height: 20px; }
     .brand-name { font-size: 19px; }
     .header-actions { gap: 4px; }
-    .header-link, .header-subscribe { display: none; }
+    .header-link, .header-subscribe, .account-btn { display: none; }
     .icon-btn { width: 44px; height: 44px; border: 0; }
     .menu-btn { display: inline-flex; }
 
@@ -1115,7 +1115,7 @@ html:not([data-theme]) .theme-btn { display: none; }
     font-weight: 800;
 }
 
-.post-nav-title:lang(ml) { font-family: var(--font-ml); font-size: 14px; line-height: 1.5; }
+.post-nav-title:lang(ml) { font-size: 14px; line-height: 1.5; }
 
 @media (max-width: 759px) {
     .post-nav { grid-template-columns: 1fr; }
@@ -1736,8 +1736,6 @@ html:not([data-theme]) .theme-btn { display: none; }
     line-height: 1.25;
 }
 
-.writer-card-latest-title:lang(ml) { font-family: var(--font-ml); }
-
 .writer-card-latest-date {
     font-family: var(--font-text);
     font-size: 11px;
@@ -1954,7 +1952,6 @@ html:not([data-theme]) .theme-btn { display: none; }
 
 .subscribe-row button:hover { background: #FFA79E; }
 .subscribe-row button:focus-visible { outline-color: var(--rose); }
-.subscribe-form.loading button { opacity: 0.7; }
 
 .form-note {
     display: none;
@@ -1965,6 +1962,21 @@ html:not([data-theme]) .theme-btn { display: none; }
 
 [data-members-form].success .form-success,
 [data-members-form].error .form-error { display: block; }
+
+/* Ghost's members script adds "loading" until the email is sent, which can take a few seconds. */
+.send-busy { display: none; align-items: center; justify-content: center; gap: 8px; }
+.send-busy::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: load-spin 0.8s linear infinite;
+}
+[data-members-form].loading [type="submit"] { pointer-events: none; }
+[data-members-form].loading .send-label { display: none; }
+[data-members-form].loading .send-busy { display: inline-flex; }
 
 /* ---------- Sign in and subscribe popup ---------- */
 
@@ -2032,7 +2044,6 @@ html:has(.members-modal[open], .share-modal[open]) { overflow: hidden; }
 .members-field input::placeholder { color: #8E9098; }
 .members-field input:focus-visible { border-color: var(--ink); outline: 1px solid var(--ink); outline-offset: 0; }
 .members-fields .btn { width: 100%; margin-top: 4px; padding-block: 12px; }
-.members-form.loading .btn { opacity: 0.6; pointer-events: none; }
 .members-form.success .members-fields { display: none; }
 
 .members-modal .form-note {
@@ -2826,7 +2837,6 @@ html:has(.search-modal[open]) { overflow: hidden; }
 
 .card-title:lang(ml) {
     min-height: calc(3 * 1.42em);
-    font-family: var(--font-ml);
     font-size: 15px;
     line-height: 1.42;
     letter-spacing: 0;
@@ -2834,13 +2844,11 @@ html:has(.search-modal[open]) { overflow: hidden; }
 
 .card-excerpt:lang(ml) {
     min-height: 3.2em;
-    font-family: var(--font-ml);
     font-size: 13px;
     line-height: 1.6;
 }
 
 .post .post-title:lang(ml) {
-    font-family: var(--font-ml);
     font-size: 30px;
     line-height: 1.4;
     letter-spacing: 0;
@@ -2848,7 +2856,6 @@ html:has(.search-modal[open]) { overflow: hidden; }
 
 .post .post-dek:lang(ml),
 .post.is-ml :is(.gh-content, .gh-content h1, .gh-content h2, .gh-content h3, .gh-content h4) {
-    font-family: var(--font-ml);
     letter-spacing: 0;
 }
 

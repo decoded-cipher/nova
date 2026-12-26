@@ -2,6 +2,14 @@
 
 Nova follows [semantic versioning](https://semver.org): a major version for changes that need a site to change its setup, a minor one for new features, a patch for fixes.
 
+## 1.0.1 (2026-12-27)
+
+- Signed-in members get a round account button in the header, with their photo if they have one
+- The sign-in and subscribe forms show a "Sending…" spinner while the email is sent
+- Pressing Enter again while a form sends no longer reloads the page
+- The comment button's spinner is visible in dark mode
+- English text in Malayalam posts uses Nova's usual fonts, and only Malayalam letters use Noto Sans Malayalam
+
 ## 1.0.0 (2026-12-25)
 
 The first release, for Ghost 6 and later.

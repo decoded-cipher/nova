@@ -742,6 +742,13 @@
         });
     }
 
+    // Ghost's members script stops listening to a form while it sends, so a second Enter would submit it natively and reload the page.
+    function membersForms() {
+        document.addEventListener('submit', function (e) {
+            if (e.target.matches('[data-members-form].loading')) e.preventDefault();
+        }, true);
+    }
+
     // Sign in and subscribe open Nova's popup. Without it (signed in, or an old browser) the links fall back to Portal.
     function membersModal() {
         var dialog = document.querySelector('[data-members-modal-dialog]');
@@ -1646,6 +1653,7 @@
     diagrams();
     codeBlocks();
     highlightCode();
+    membersForms();
     membersModal();
     shareModal();
     search();
