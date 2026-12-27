@@ -2,6 +2,12 @@
 
 Nova follows [semantic versioning](https://semver.org): a major version for changes that need a site to change its setup, a minor one for new features, a patch for fixes.
 
+## 1.0.2 (2026-12-27)
+
+- Diagrams open full screen whole and centred on phones and computers, straight on the backdrop with no panel behind them
+- The home page's row of tags leaves out the tags set under Browse tags, and shows six instead of seven so that it fits on one line on most computers
+- If a site's Cloudflare rule asks a reader to prove they're human, the check opens above the sign-in and subscribe popup instead of behind it
+
 ## 1.0.1 (2026-12-27)
 
 - Signed-in members get a round account button in the header, with their photo if they have one
