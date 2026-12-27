@@ -286,7 +286,7 @@
         box.setAttribute('aria-label', 'Image viewer');
         box.innerHTML =
             '<span class="lightbox-count" aria-live="polite"></span>' +
-            '<span class="lightbox-loader" role="img" aria-label="Loading the full-size image"></span>' +
+            '<span class="lightbox-loader" role="img" aria-label="Loading"></span>' +
             '<button class="lightbox-zoom" type="button"></button>' +
             '<button class="lightbox-close" type="button" aria-label="Close (Esc)">' + icon('<path d="M6 6l12 12"/><path d="M18 6L6 18"/>') + '</button>' +
             '<button class="lightbox-prev" type="button" aria-label="Previous image">' + icon('<path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/>') + '</button>' +
@@ -389,6 +389,29 @@
             box.classList.remove('is-loading');
         }
 
+        // The viewer is dark in both themes, so on a light page the diagram is drawn again in its dark colours.
+        function showDiagram(diagram) {
+            function place(light) {
+                // The drawing itself, since as an image it would lose the theme's fonts.
+                var svg = plate.querySelector('svg');
+                plate.classList.toggle('is-light', light);
+                plate.style.setProperty('--width', svg.viewBox.baseVal.width);
+                plate.style.setProperty('--ratio', svg.viewBox.baseVal.width / svg.viewBox.baseVal.height);
+            }
+            function copy(light) {
+                plate.replaceChildren(diagram.querySelector('svg').cloneNode(true));
+                place(light);
+            }
+            if (!diagram.drawDark) return copy(diagram.classList.contains('is-fixed-light'));
+            plate.replaceChildren();
+            box.classList.add('is-loading');
+            diagram.drawDark().then(function (svg) {
+                if (box.hidden || set[index] !== diagram) return;
+                plate.innerHTML = svg;
+                place(false);
+            }).catch(function () { copy(true); }).then(stopLoading);
+        }
+
         function show(i) {
             index = (i + set.length) % set.length;
             setZoom(1, 0, 0);
@@ -399,12 +422,7 @@
             photo.hidden = diagram;
             plate.hidden = !diagram;
             if (diagram) {
-                // A copy of the drawing itself: as an image it would lose the theme's fonts.
-                var svg = img.querySelector('svg').cloneNode(true);
-                plate.replaceChildren(svg);
-                plate.classList.toggle('is-light', img.classList.contains('is-light'));
-                plate.style.setProperty('--width', svg.viewBox.baseVal.width);
-                plate.style.setProperty('--ratio', svg.viewBox.baseVal.width / svg.viewBox.baseVal.height);
+                showDiagram(img);
                 caption.hidden = true;
                 count.textContent = '';
                 return;
@@ -429,8 +447,6 @@
             box.hidden = false;
             document.documentElement.classList.add('lightbox-open');
             box.querySelector('.lightbox-close').focus();
-            // Fitted to a phone it would be no bigger than on the page, so it opens at its full size, from the top.
-            if (view === plate && drawnWidth(plate) > box.clientWidth) setZoom(levels().fit, 0, plate.offsetHeight * levels().fit);
         }
 
         function close() {
@@ -764,6 +780,52 @@
             var drawn = 0;
             var queue = Promise.resolve();
 
+            // Draws one in the light or dark colours, inside host, so Mermaid measures its text with the page's styles.
+            function render(item, light, host) {
+                var c = DIAGRAM_COLOURS[light ? 'light' : 'dark'];
+                var vars = {
+                    darkMode: !light, background: c.bg, fontFamily: font, fontSize: '15px',
+                    primaryColor: c.node, primaryBorderColor: c.border, primaryTextColor: c.text,
+                    secondaryColor: c.group, tertiaryColor: c.group, lineColor: c.line, textColor: c.text,
+                    clusterBkg: c.group, clusterBorder: c.groupLine, edgeLabelBackground: c.bg,
+                    noteBkgColor: c.note, noteBorderColor: c.groupLine, noteTextColor: c.text,
+                    // Mermaid's own shadow is a fixed light grey, which glows on a dark page.
+                    dropShadow: 'drop-shadow(1px 2px 2px ' + c.shadow + ')', useGradient: false,
+                    // Mermaid draws slices see-through, with black outlines.
+                    pieOpacity: '1', pieStrokeColor: c.bg, pieOuterStrokeColor: c.bg,
+                    pieTitleTextColor: c.text, pieSectionTextColor: c.text, pieLegendTextColor: c.text
+                };
+                PIE_COLOURS[light ? 'light' : 'dark'].forEach(function (colour, i) { vars['pie' + (i + 1)] = colour; });
+                mermaid.initialize({
+                    startOnLoad: false,
+                    securityLevel: 'strict',
+                    suppressErrorRendering: true,
+                    theme: 'base',
+                    fontFamily: font,
+                    themeVariables: vars
+                });
+                var id = 'diagram-' + (++drawn);
+                return mermaid.render(id, item.text, host).catch(function (error) {
+                    var stray = document.getElementById('d' + id);
+                    if (stray) stray.remove();
+                    throw error;
+                });
+            }
+
+            // For the full-screen viewer, drawn out of sight the first time it's asked for.
+            function drawDark(item) {
+                if (!item.darkSvg) {
+                    item.darkSvg = queue.then(function () {
+                        var host = document.createElement('div');
+                        host.className = 'diagram diagram-hidden';
+                        item.box.after(host);
+                        return render(item, false, host).then(function (out) { return out.svg; }).finally(function () { host.remove(); });
+                    });
+                    queue = item.darkSvg.catch(function () {});
+                }
+                return item.darkSvg;
+            }
+
             // One at a time: the theme is a global setting in Mermaid, and diagrams can differ.
             function draw() {
                 var dark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -771,41 +833,16 @@
                     return chain.then(function () {
                         if (item.failed) return;
                         var light = !dark || item.fixedLight;
-                        var c = DIAGRAM_COLOURS[light ? 'light' : 'dark'];
-                        var vars = {
-                            darkMode: !light, background: c.bg, fontFamily: font, fontSize: '15px',
-                            primaryColor: c.node, primaryBorderColor: c.border, primaryTextColor: c.text,
-                            secondaryColor: c.group, tertiaryColor: c.group, lineColor: c.line, textColor: c.text,
-                            clusterBkg: c.group, clusterBorder: c.groupLine, edgeLabelBackground: c.bg,
-                            noteBkgColor: c.note, noteBorderColor: c.groupLine, noteTextColor: c.text,
-                            // Mermaid's own shadow is a fixed light grey, which glows on a dark page.
-                            dropShadow: 'drop-shadow(1px 2px 2px ' + c.shadow + ')', useGradient: false,
-                            // Mermaid draws slices see-through, with black outlines.
-                            pieOpacity: '1', pieStrokeColor: c.bg, pieOuterStrokeColor: c.bg,
-                            pieTitleTextColor: c.text, pieSectionTextColor: c.text, pieLegendTextColor: c.text
-                        };
-                        PIE_COLOURS[light ? 'light' : 'dark'].forEach(function (colour, i) { vars['pie' + (i + 1)] = colour; });
-                        mermaid.initialize({
-                            startOnLoad: false,
-                            securityLevel: 'strict',
-                            suppressErrorRendering: true,
-                            theme: 'base',
-                            fontFamily: font,
-                            themeVariables: vars
-                        });
-                        var id = 'diagram-' + (++drawn);
-                        // Drawn inside the box, so Mermaid measures its text with the box's styles.
-                        return mermaid.render(id, item.text, item.box).then(function (out) {
+                        return render(item, light, item.box).then(function (out) {
                             item.box.innerHTML = out.svg;
-                            item.box.className = 'diagram' + (light && dark ? ' is-light' : '');
+                            item.box.className = 'diagram' + (item.fixedLight ? ' is-fixed-light' : '') + (light && dark ? ' is-light' : '');
+                            item.box.drawDark = light && !item.fixedLight ? function () { return drawDark(item); } : null;
                             var button = document.createElement('button');
                             button.type = 'button';
                             button.className = 'diagram-open sr-only';
                             button.textContent = 'Open diagram';
                             item.box.appendChild(button);
                         }).catch(function () {
-                            var stray = document.getElementById('d' + id);
-                            if (stray) stray.remove();
                             item.failed = true;
                             showSource(item);
                         });
@@ -833,11 +870,25 @@
         var dialog = document.querySelector('[data-members-modal-dialog]');
         if (!dialog || typeof dialog.showModal !== 'function') return;
         var opener = null;
+        var checking = false;
 
         // Signing in asks Ghost for a code too, and Portal opens its own screen for typing it in.
         // That screen can't show above an open <dialog>, so this one steps aside when it appears.
+        // It also makes way for Cloudflare's "are you human" check, which Ghost shows in a frame, and comes back after it.
         var portalWatch = new MutationObserver(function () {
-            if (document.querySelector('#ghost-portal-root iframe[title="portal-popup"]')) dialog.close();
+            if (document.querySelector('#ghost-portal-root iframe[title="portal-popup"]')) {
+                dialog.close();
+                return;
+            }
+            var frame = document.querySelector('body > iframe[src*="/members/api/"]:not([aria-hidden])');
+            if (checking === !!frame) return;
+            checking = !!frame;
+            if (checking) {
+                dialog.close();
+                frame.focus();
+            } else {
+                dialog.showModal();
+            }
         });
 
         function show(view) {
@@ -848,7 +899,7 @@
             dialog.setAttribute('aria-labelledby', 'members-title-' + view);
             if (!dialog.open) {
                 dialog.showModal();
-                portalWatch.observe(document.body, { childList: true, subtree: true });
+                portalWatch.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-hidden'] });
             }
             var input = dialog.querySelector('[data-view="' + view + '"] input');
             if (input) input.focus();
@@ -904,6 +955,7 @@
             if (e.target === dialog) dialog.close();
         });
         dialog.addEventListener('close', function () {
+            if (checking) return;
             portalWatch.disconnect();
             dialog.querySelectorAll('[data-members-form]').forEach(function (form) {
                 if (form.classList.contains('success')) form.reset();
