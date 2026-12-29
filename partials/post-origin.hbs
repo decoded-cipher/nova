@@ -1,0 +1,31 @@
+{{!-- Shown when a post's canonical URL is on another site. An http:// one may still be this site's own,
+     so it starts hidden and markOrigin() in main.js shows it if it isn't. Sites not named here get
+     their address and icon from markOrigin() too. --}}
+{{#match canonical_url "~^" @site.url}}{{else}}
+<a class="post-origin" href="{{canonical_url}}" rel="noopener" target="_blank" data-origin{{#match canonical_url "~^" "http://"}} hidden{{/match}}>
+    {{#match canonical_url "~" "medium.com/"}}<span class="post-origin-logo" aria-hidden="true">{{> icons/medium}}</span>
+    {{else match canonical_url "~" "//dev.to/"}}<span class="post-origin-logo" aria-hidden="true">DEV</span>
+    {{else match canonical_url "~" ".hashnode.dev/"}}<span class="post-origin-logo" style="background: #2962FF; color: #FFFFFF" aria-hidden="true">{{> icons/hashnode}}</span>
+    {{else match canonical_url "~" ".substack.com/"}}<span class="post-origin-logo" style="background: #FF6719; color: #FFFFFF" aria-hidden="true">{{> icons/substack}}</span>
+    {{else match canonical_url "~" "linkedin.com/"}}<span class="post-origin-logo" style="background: #0A66C2; color: #FFFFFF" aria-hidden="true">{{> icons/linkedin}}</span>
+    {{else match canonical_url "~" "//x.com/"}}<span class="post-origin-logo" aria-hidden="true">{{> icons/x}}</span>
+    {{else match canonical_url "~" "twitter.com/"}}<span class="post-origin-logo" aria-hidden="true">{{> icons/x}}</span>
+    {{else}}<span class="post-origin-logo" aria-hidden="true" data-origin-logo></span>
+    {{/match}}
+    <span class="post-origin-text">
+        <span>This post was originally published on</span>
+        <strong>
+            {{~#match canonical_url "~" "medium.com/"}}Medium
+            {{~else match canonical_url "~" "//dev.to/"}}DEV
+            {{~else match canonical_url "~" ".hashnode.dev/"}}Hashnode
+            {{~else match canonical_url "~" ".substack.com/"}}Substack
+            {{~else match canonical_url "~" "linkedin.com/"}}LinkedIn
+            {{~else match canonical_url "~" "//x.com/"}}X
+            {{~else match canonical_url "~" "twitter.com/"}}X
+            {{~else}}<span data-origin-host>another site</span>
+            {{~/match~}}
+        </strong>
+    </span>
+    <span class="post-origin-cta"><span>Read the original</span>{{> icons/arrow-up-right}}</span>
+</a>
+{{/match}}

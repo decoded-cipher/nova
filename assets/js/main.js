@@ -58,6 +58,24 @@
         });
     }
 
+    // "Originally published on …": names the sites post-origin.hbs has no name for, and hides links back to this site.
+    function markOrigin() {
+        var note = document.querySelector('[data-origin]');
+        if (!note) return;
+        note.hidden = note.host === location.host;
+        var logo = note.querySelector('[data-origin-logo]');
+        if (!logo || note.hidden) return;
+        var host = note.hostname.replace(/^www\./, '');
+        note.querySelector('[data-origin-host]').textContent = host;
+        logo.textContent = host.charAt(0).toUpperCase();
+        // Google returns the best icon a site has. One under 64px would look blurry here, so the letter stays.
+        var icon = new Image();
+        icon.alt = '';
+        icon.referrerPolicy = 'no-referrer';
+        icon.onload = function () { if (icon.naturalWidth >= 64) logo.replaceChildren(icon); };
+        icon.src = 'https://www.google.com/s2/favicons?domain=' + note.hostname + '&sz=128';
+    }
+
     // A part already under "More in this series" is dropped from the topic's list, which then fills from its spares.
     function dedupeRelated() {
         var shown = {};
@@ -1771,6 +1789,7 @@
     fillInitials(document);
     markCards(document);
     markPost();
+    markOrigin();
     readingProgress();
     dedupeRelated();
     writerTopics();
