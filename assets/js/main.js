@@ -58,6 +58,24 @@
         });
     }
 
+    // "Originally published on …": names the sites post-origin.hbs has no name for, and hides links back to this site.
+    function markOrigin() {
+        var note = document.querySelector('[data-origin]');
+        if (!note) return;
+        note.hidden = note.host === location.host;
+        var logo = note.querySelector('[data-origin-logo]');
+        if (!logo || note.hidden) return;
+        var host = note.hostname.replace(/^www\./, '');
+        note.querySelector('[data-origin-host]').textContent = host;
+        logo.textContent = host.charAt(0).toUpperCase();
+        // Google returns the best icon a site has. One under 64px would look blurry here, so the letter stays.
+        var icon = new Image();
+        icon.alt = '';
+        icon.referrerPolicy = 'no-referrer';
+        icon.onload = function () { if (icon.naturalWidth >= 64) logo.replaceChildren(icon); };
+        icon.src = 'https://www.google.com/s2/favicons?domain=' + note.hostname + '&sz=128';
+    }
+
     // A part already under "More in this series" is dropped from the topic's list, which then fills from its spares.
     function dedupeRelated() {
         var shown = {};
@@ -88,6 +106,67 @@
                 slot.appendChild(document.importNode(seen[slug].pill, true));
             });
         });
+    }
+
+    function authorTags() {
+        var nav = document.querySelector('[data-author-tags]');
+        var source = document.querySelector('template[data-author-tags-source]');
+        if (!nav || !source) return;
+        var cards = Array.prototype.slice.call(document.querySelectorAll('[data-feed] [data-card]'));
+        var seen = {};
+        var order = [];
+        Array.prototype.forEach.call(source.content.children, function (chip) {
+            var slug = chip.getAttribute('data-slug');
+            if (!seen[slug]) {
+                seen[slug] = { chip: chip, count: 0 };
+                order.push(slug);
+            }
+            seen[slug].count += 1;
+        });
+        if (order.length < 2) return;
+        var browse = (nav.getAttribute('data-browse-tags') || '').split(/[\s,]+/);
+        function isBrowse(slug) { return browse.indexOf(slug) !== -1; }
+        order.sort(function (a, b) { return isBrowse(a) - isBrowse(b) || seen[b].count - seen[a].count; });
+
+        var all = document.createElement('a');
+        all.className = 'chip';
+        all.href = location.pathname;
+        all.textContent = 'All';
+        var chips = [all];
+        order.forEach(function (slug) {
+            var chip = document.importNode(seen[slug].chip, true);
+            chip.href = location.pathname + '?tag=' + encodeURIComponent(slug);
+            chips.push(chip);
+        });
+
+        function show(slug) {
+            if (!seen[slug]) slug = '';
+            cards.forEach(function (card) {
+                var tags = (card.getAttribute('data-tags') || '').split(' ');
+                card.hidden = !!slug && tags.indexOf(slug) === -1;
+            });
+            chips.forEach(function (chip, i) {
+                var on = i === 0 ? !slug : order[i - 1] === slug;
+                chip.classList.toggle('chip-on', on);
+                if (on) chip.setAttribute('aria-current', 'true');
+                else chip.removeAttribute('aria-current');
+            });
+        }
+
+        chips.forEach(function (chip, i) {
+            chip.addEventListener('click', function (e) {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                e.preventDefault();
+                var slug = i === 0 ? '' : order[i - 1];
+                history.replaceState(null, '', chip.href);
+                show(slug);
+            });
+            nav.appendChild(chip);
+        });
+        show(new URLSearchParams(location.search).get('tag') || '');
+        nav.hidden = false;
+        var active = nav.querySelector('.chip-on');
+        if (active && active !== all) nav.scrollLeft += active.getBoundingClientRect().left - nav.getBoundingClientRect().left - 16;
     }
 
     function menu() {
@@ -1771,9 +1850,11 @@
     fillInitials(document);
     markCards(document);
     markPost();
+    markOrigin();
     readingProgress();
     dedupeRelated();
     writerTopics();
+    authorTags();
     menu();
     loadMore();
     copyLinks();

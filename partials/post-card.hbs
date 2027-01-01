@@ -1,6 +1,6 @@
 {{!-- variant: "" (grid), "lead" or "side". label: optional kicker shown before the topic pill.
      The title is a heading and the card's only link; the link stretches over the whole card. --}}
-<article class="card{{#if variant}} card--{{variant}}{{/if}}{{#if featured}} is-featured{{/if}}{{#unless feature_image}} no-cover{{/unless}}{{#foreach tags}}{{#match slug "malayalam"}} is-ml{{/match}}{{/foreach}}"{{#if primary_tag.accent_color}} style="--tag: {{primary_tag.accent_color}}"{{/if}} data-card>
+<article class="card{{#if variant}} card--{{variant}}{{/if}}{{#if featured}} is-featured{{/if}}{{#unless feature_image}} no-cover{{/unless}}{{#foreach tags}}{{#match slug "malayalam"}} is-ml{{/match}}{{/foreach}}"{{#if primary_tag.accent_color}} style="--tag: {{primary_tag.accent_color}}"{{/if}} data-card data-tags="{{#foreach tags}}{{slug}} {{/foreach}}">
     <div class="card-link">
         <span class="card-cover">
             {{#if feature_image}}
@@ -30,7 +30,7 @@
                         {{#if profile_image}}<img class="avatar" src="{{img_url profile_image size="xs"}}" alt="" loading="lazy">{{else}}<span class="avatar avatar-ini" data-initials="{{name}}"></span>{{/if}}
                     {{/foreach}}
                 </span>
-                <span class="byline-name">{{authors separator=" & " autolink="false"}}</span>
+                <span class="byline-name">{{#foreach authors}}{{#unless @first}}{{#if @last}} &amp; {{else}}, {{/if}}{{/unless}}{{name}}{{/foreach}}</span>
                 <time class="byline-date" datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time>
             </span>
         </div>

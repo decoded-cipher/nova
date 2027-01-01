@@ -13,6 +13,7 @@ A clean, quietly expressive [Ghost](https://ghost.org) theme for writing communi
 - A home page with the newest posts up top, then the rest in a grid that loads more as the reader scrolls
 - Light and dark modes that follow the reader's device, with a switch in the header
 - Authors and Tags directory pages, showing each one's post count and latest post
+- A row of tags on each author's page that shows only their posts under one; a link ending in `?tag=` and a tag's slug opens the page that way
 - Nova's own search (⌘K or Ctrl+K), share and Subscribe popups, and full-screen images and galleries
 - Code highlighting for about 40 languages and Mermaid diagrams, loaded only on posts that use them
 - Series, related posts, Previous and Next, a reading progress line and an author box below each post
@@ -57,7 +58,7 @@ These are in Ghost Admin → Settings → Design & branding → Customize, on th
 | Subscribe heading, Subscribe text | That box's heading and the line under it | "Join the conversation" and "Subscribe for free to comment on posts and talk with their authors." |
 | Notifications | Browser notifications for new posts: Off, Bell only, or Popup and bell | Off |
 | Push url | The push service's address, such as `/push` | Empty |
-| Browse tags | Tag slugs, separated by commas, that the Tags page lists apart under "More ways to browse", and the home page's row of tags leaves out | Empty: one list of all tags |
+| Browse tags | Tag slugs, separated by commas, that the Tags page lists apart under "More ways to browse", the home page's row of tags leaves out, and an author's row puts last | Empty: one list of all tags |
 | Copyright | The name after the © in the footer | The site's title |
 | Copyright link | Where that name links to | No link |
 | Footer note | A short line after the copyright | None |
@@ -116,4 +117,4 @@ Some parts come from other projects and keep their own licences, in the `.txt` f
 - [Prism](https://prismjs.com), for code highlighting, in `assets/js/prism.js` (MIT)
 - The bell icon from [Lucide](https://lucide.dev), in `partials/icons` (ISC)
 
-[Mermaid](https://mermaid.js.org) (MIT) is loaded from jsDelivr on posts with diagrams. The brand icons are their owners' logos, used to link to profiles on their sites. The photos in the demo and its screenshots are from Unsplash, under the Unsplash License.
+[Mermaid](https://mermaid.js.org) (MIT) is loaded from jsDelivr on posts with diagrams. The brand icons are their owners' logos, used to link to profiles and posts on their sites. The photos in the demo and its screenshots are from Unsplash, under the Unsplash License.

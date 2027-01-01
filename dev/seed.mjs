@@ -70,6 +70,8 @@ for (const [list, type] of [[posts, 'post'], [pages, 'page']]) {
         for (const f of POST_FIELDS) {
             if (p[f] !== undefined) item[f] = p[f];
         }
+        // The live blog's own canonical URLs would otherwise look like another site's here.
+        if (item.canonical_url) item.canonical_url = item.canonical_url.replace(/^https?:\/\/[^/]+/, (origin) => (new URL(origin).host === new URL(SOURCE).host ? LOCAL : origin));
         items.push(item);
         (p.tags || []).forEach((t, i) => {
             allTags.set(t.id, allTags.get(t.id) || t);
