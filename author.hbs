@@ -25,10 +25,12 @@
 </div>
 {{/author}}
 
+<nav class="wrap chips" aria-label="Tags" data-author-tags hidden></nav>
+
 <section class="wrap">
     <div class="post-grid" data-feed>
         {{!-- All the posts at once, up to the 100 Ghost hands out to one request. --}}
-        {{#author}}{{#get "posts" filter="authors:{{slug}}" limit="100" include="tags,authors" as |all|}}{{#foreach all}}{{> post-card}}{{/foreach}}{{/get}}{{/author}}
+        {{#author}}{{#get "posts" filter="authors:{{slug}}" limit="100" include="tags,authors" as |all|}}{{#foreach all}}{{> post-card}}{{/foreach}}<template data-author-tags-source>{{#foreach all}}{{#foreach tags}}<a class="chip" data-slug="{{slug}}"{{#if accent_color}} style="--tag: {{accent_color}}"{{/if}}><span class="dot"></span>{{name}}</a>{{/foreach}}{{/foreach}}</template>{{/get}}{{/author}}
     </div>
 </section>
 

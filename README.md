@@ -13,6 +13,7 @@ A clean, quietly expressive [Ghost](https://ghost.org) theme for writing communi
 - A home page with the newest posts up top, then the rest in a grid that loads more as the reader scrolls
 - Light and dark modes that follow the reader's device, with a switch in the header
 - Authors and Tags directory pages, showing each one's post count and latest post
+- A row of tags on each author's page that shows only their posts under one; a link ending in `?tag=` and a tag's slug opens the page that way
 - Nova's own search (⌘K or Ctrl+K), share and Subscribe popups, and full-screen images and galleries
 - Code highlighting for about 40 languages and Mermaid diagrams, loaded only on posts that use them
 - Series, related posts, Previous and Next, a reading progress line and an author box below each post
