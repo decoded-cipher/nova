@@ -2,6 +2,10 @@
 
 Nova follows [semantic versioning](https://semver.org): a major version for changes that need a site to change its setup, a minor one for new features, a patch for fixes.
 
+## Unreleased
+
+- A post whose canonical URL is on another site has a card under its byline that names the site, such as Medium or Hashnode, and links to the original
+
 ## 1.0.2 (2026-12-27)
 
 - Diagrams open full screen whole and centred on phones and computers, straight on the backdrop with no panel behind them
