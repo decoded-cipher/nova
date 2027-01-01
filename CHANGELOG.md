@@ -7,6 +7,7 @@ Nova follows [semantic versioning](https://semver.org): a major version for chan
 - A post whose canonical URL is on another site has a card under its byline that names the site, such as Medium or Hashnode, and links to the original
 - An author's page has a row of the tags on their posts, to show only the posts under one. Adding `?tag=` and a tag's slug to the page's address, such as `/author/arjun/?tag=project`, opens it that way
 - Three or more authors on a post read as a list, "A, B & C", instead of "A & B & C", and on the post's page a name moves to the next line whole
+- On phones, the photos of four or more authors sit on a row of their own above the names
 
 ## 1.0.2 (2026-12-27)
 

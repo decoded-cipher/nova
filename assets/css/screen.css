@@ -2805,9 +2805,11 @@ html:has(.search-modal[open]) { overflow: hidden; }
     .post-dek { margin-top: 12px; font-size: 17px; }
     .post-byline { margin-top: 20px; padding-block: 14px; }
     .avatars-lg { --av: 40px; }
-    /* Three or more writers' photos overlap further, so their names keep room beside them. */
-    .avatars-lg:has(.avatar:nth-child(3)) { --av: 34px; padding-right: 14px; }
-    .avatars-lg:has(.avatar:nth-child(3)) .avatar { margin-right: -14px; }
+    /* Three authors' photos overlap further, so their names keep room beside them; four or more get their own row. */
+    .avatars-lg:has(.avatar:nth-child(3):last-child) { --av: 34px; padding-right: 14px; }
+    .avatars-lg:has(.avatar:nth-child(3):last-child) .avatar { margin-right: -14px; }
+    .post-byline:has(.avatar:nth-child(4)) { flex-wrap: wrap; row-gap: 12px; }
+    .avatars-lg:has(.avatar:nth-child(4)) { flex-basis: 100%; }
     .post-byline-text { font-size: 15px; }
     .post-body { padding: 32px 16px 0; }
 
