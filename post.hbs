@@ -18,7 +18,7 @@
                     {{/foreach}}
                 </span>
                 <span class="post-byline-text">
-                    <span class="post-authors">{{authors separator=" & "}}</span>
+                    <span class="post-authors"><span>{{#foreach authors}}{{#unless @first}}{{#if @last}}</span> <span>&amp; {{else}},</span> <span>{{/if}}{{/unless}}<a href="{{url}}">{{name}}</a>{{/foreach}}</span></span>
                     <span class="post-date">
                         <span>{{> icons/calendar}}<time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time></span>
                         <span>{{> icons/clock}}{{reading_time minute="1 min read" minutes="% min read"}}</span>

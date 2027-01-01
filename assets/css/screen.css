@@ -917,6 +917,8 @@ html:not([data-theme]) .theme-btn { display: none; }
     font-size: 16px;
 }
 
+/* Each name moves to the next line whole, with its comma or "&". */
+.post-authors > span { display: inline-block; }
 .post-authors a { font-weight: 700; }
 
 .post-date {

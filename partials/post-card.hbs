@@ -30,7 +30,7 @@
                         {{#if profile_image}}<img class="avatar" src="{{img_url profile_image size="xs"}}" alt="" loading="lazy">{{else}}<span class="avatar avatar-ini" data-initials="{{name}}"></span>{{/if}}
                     {{/foreach}}
                 </span>
-                <span class="byline-name">{{authors separator=" & " autolink="false"}}</span>
+                <span class="byline-name">{{#foreach authors}}{{#unless @first}}{{#if @last}} &amp; {{else}}, {{/if}}{{/unless}}{{name}}{{/foreach}}</span>
                 <time class="byline-date" datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time>
             </span>
         </div>
