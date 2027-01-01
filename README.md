@@ -58,7 +58,7 @@ These are in Ghost Admin → Settings → Design & branding → Customize, on th
 | Subscribe heading, Subscribe text | That box's heading and the line under it | "Join the conversation" and "Subscribe for free to comment on posts and talk with their authors." |
 | Notifications | Browser notifications for new posts: Off, Bell only, or Popup and bell | Off |
 | Push url | The push service's address, such as `/push` | Empty |
-| Browse tags | Tag slugs, separated by commas, that the Tags page lists apart under "More ways to browse", and the home page's row of tags leaves out | Empty: one list of all tags |
+| Browse tags | Tag slugs, separated by commas, that the Tags page lists apart under "More ways to browse", the home page's row of tags leaves out, and an author's row puts last | Empty: one list of all tags |
 | Copyright | The name after the © in the footer | The site's title |
 | Copyright link | Where that name links to | No link |
 | Footer note | A short line after the copyright | None |

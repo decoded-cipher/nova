@@ -124,7 +124,9 @@
             seen[slug].count += 1;
         });
         if (order.length < 2) return;
-        order.sort(function (a, b) { return seen[b].count - seen[a].count; });
+        var browse = (nav.getAttribute('data-browse-tags') || '').split(/[\s,]+/);
+        function isBrowse(slug) { return browse.indexOf(slug) !== -1; }
+        order.sort(function (a, b) { return isBrowse(a) - isBrowse(b) || seen[b].count - seen[a].count; });
 
         var all = document.createElement('a');
         all.className = 'chip';
