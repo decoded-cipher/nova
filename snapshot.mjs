@@ -49,6 +49,8 @@ function enqueue(href) {
 
 async function visit(url) {
     const res = await fetch(url);
+    // A page linked without its final slash is saved only under its full address.
+    if (res.url === `${url}/`) return enqueue(res.url);
     if (!res.ok && url !== MISSING) {
         failures.push(`${res.status} ${url}`);
         return;
